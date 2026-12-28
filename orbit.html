@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit · FMZBL Lab</title>
+<meta name="description" content="Orbit is the symbolic operator of Cedron. Inside o[ ]o an unknown stays unknown: follow an expression, invert it, solve equations exactly, differentiate, integrate, discover a function from examples and find a counterexample where two rules disagree.">
+<meta property="og:title" content="Orbit · FMZBL Lab"><meta property="og:description" content="Orbit is the symbolic operator of Cedron: follow, invert, solve, expand, differentiate, integrate, discover and compare with exact rational arithmetic.">
+<link rel="canonical" href="https://fmzbl.com/orbit.html">
+<link rel="icon" href="assets/cedron.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script>
+<style>
+.orbit .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink)}
+.orbit .band h2{font-size:clamp(28px,2.6vw,44px);letter-spacing:-.04em}
+.orbit .band.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8%;align-items:start}
+.orbit .band.detail>*{min-width:0}
+.orbit .band p{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:58ch;margin-top:16px}
+.orbit .band .under{display:inline-block;margin-top:22px;font-size:16px;margin-right:20px}
+.orbit .band .kicker{font:12px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#62625c;margin-bottom:14px}
+.orbit .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:32px;border-top:1px solid var(--ink)}
+.orbit .op{padding:24px 0 26px;border-bottom:1px solid var(--rule);min-width:0}
+.orbit .op h3{font-size:clamp(21px,1.9vw,28px);line-height:1.1;margin:0 0 8px;display:flex;gap:12px;align-items:baseline}
+.orbit .op h3 code{font:clamp(14px,1.25vw,17px)/1.4 var(--mono);color:var(--action);white-space:nowrap}
+.orbit .op p{margin:0;font-size:16px;line-height:1.5;color:#494944}
+.orbit .op pre{margin:12px 0 0;background:#1c1c1b;color:var(--paper);border-radius:8px;padding:14px 16px;font:13px/1.55 var(--mono);overflow-x:auto;white-space:pre}
+.orbit .op .out{display:block;margin-top:8px;font:13px/1.5 var(--mono);color:#62625c}
+.orbit .story-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:30px 0 0}
+.orbit .story-steps>div{padding:22px 22px 26px 0}
+.orbit .story-steps>div+div{border-left:1px solid var(--rule);padding-left:22px}
+.orbit .story-steps h3{font-size:clamp(22px,2vw,29px);margin:0 0 8px}
+.orbit .story-steps p{margin:0;font-size:15px;line-height:1.5;color:#494944}
+.orbit .libs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4%;margin-top:30px;border-top:1px solid var(--ink)}
+.orbit .libs div{padding:22px 0 24px;border-bottom:1px solid var(--rule);min-width:0}
+.orbit .libs code{font:15px/1.4 var(--mono)}
+.orbit .libs p{margin:6px 0 0;font-size:15px;line-height:1.5;color:#494944}
+@media(max-width:850px){
+ .orbit .band.detail{grid-template-columns:1fr;gap:22px}
+ .orbit .ops,.orbit .libs,.orbit .story-steps{grid-template-columns:1fr}
+ .orbit .story-steps>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+}
+</style>
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.js"></script>
+</head><body class="lab-home orbit">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron.svg" width="70" height="70" alt="">Orbit</h1>
+<p class="intro">Usually a program goes one way: it takes inputs and computes an answer. Orbit, the symbolic operator inside Cedron, lets the same expression run in every direction. You hand it an unknown and it follows it, solves it, differentiates it, or discovers the rule behind two examples.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Try it in the browser →</a><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#operators">Every operator</a></div></div>
+<figure class="tryout" data-demo="orbit">
+<figcaption>Orbit · Discover a function</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<pre><code>o[(= (?f 2) 4)
+  (= (?f 3) 9)]o[
+  (discover ?f)]o[(?f 5)]o</code></pre>
+<div class="readout"><strong>5 → 25</strong></div>
+<span class="status">Example output</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="square">2 → 4, 3 → 9</button><button type="button" aria-pressed="false" data-value="cube">2 → 8, 3 → 27</button></div>
+</figure>
+</section>
+
+<section class="band detail" id="idea">
+<div><p class="kicker">The idea</p><h2>A language that can work backward.</h2></div>
+<div>
+<p>In most languages an expression is gone the moment it runs: you get a number and the structure is lost. In Cedron, <code>o[ ]o</code> opens a small world where values can stay symbolic. Each stage in the brackets is a step on the current expression. The stages share bindings and constraints, and every result is exact.</p>
+<p>That one idea unlocks things a normal formula cannot do. Write how to get from an input to an output, then ask for the input that produces a value. Describe two rules over a range, then ask for the first input where they disagree. Show two examples, then ask for the function that fits.</p>
+<p>Orbit never calls a model and never touches the network. It is deterministic, uses exact rational arithmetic, and every answer is checked before it is returned.</p>
+</div>
+</section>
+
+<section class="band" id="operators">
+<p class="kicker">Every operator</p>
+<h2>What Orbit can do.</h2>
+<div class="ops">
+<div class="op"><h3>Follow a pipeline <code>(-> x steps…)</code></h3><p>Build an expression from a value and a chain of operations. It stays symbolic.</p><pre>o[(-> x (+ 2) (* 3))]o</pre><span class="out">→ (* (+ x 2) 3)</span></div>
+<div class="op"><h3>Invert <code>(&lt;- target)</code></h3><p>Work backward from a result. Linear steps are undone directly; other expressions are solved for the unknown.</p><pre>o[(-> x (+ 2) (* 3))]o[(<- 21)]o</pre><span class="out">→ 5</span></div>
+<div class="op"><h3>Solve systems <code>(solve x y)</code></h3><p>Eliminate unknowns exactly over the rationals. A unique solution binds its variables for later stages.</p><pre>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o</pre><span class="out">→ ((x 7) (y 3))</span></div>
+<div class="op"><h3>Expand <code>(expand)</code></h3><p>Distribute products and powers into a canonical polynomial form.</p><pre>o[(-> x (+ 2) (* 3))]o[(expand)]o</pre><span class="out">→ (+ (* 3 x) 6)</span></div>
+<div class="op"><h3>Differentiate <code>(differentiate x)</code></h3><p>Symbolic derivative with the product, quotient, power, log and reciprocal rules.</p><pre>o[(expt x 3)]o[(differentiate x)]o</pre><span class="out">→ (* 3 (expt x 2))</span></div>
+<div class="op"><h3>Integrate <code>(integrate x)</code></h3><p>Antiderivatives for polynomials, sums, powers and simple rules; defers what it cannot reduce.</p><pre>o[(expt x 2)]o[(integrate x)]o</pre><span class="out">→ (/ (expt x 3) 3)</span></div>
+<div class="op"><h3>Substitute <code>(substitute x v)</code></h3><p>Replace a name with a value and reduce. Several substitutions compose in one run.</p><pre>o[(+ x y)]o[(substitute x 2)]o[(substitute y 3)]o</pre><span class="out">→ 5</span></div>
+<div class="op"><h3>Normalize <code>(normalize rule)</code></h3><p>Apply a rewrite rule, or a whole rule set, until the expression reaches a normal form.</p><pre>o[(not (and a b))]o[(normalize (=> (not (and ?a ?b)) (or (not ?a) (not ?b))))]o</pre><span class="out">→ (or (not a) (not b))</span></div>
+<div class="op"><h3>Discover <code>(discover ?f)</code></h3><p>From examples, search function families — powers, affine, quadratic, cubic, binary operators — and return the first that fits.</p><pre>o[(= (?f 2) 4) (= (?f 3) 9)]o[(discover ?f)]o[(?f 5)]o</pre><span class="out">→ 25</span></div>
+<div class="op"><h3>Witness <code>(witness domain…)</code></h3><p>Given two expressions and a domain, find the first input where they disagree, or prove they agree throughout the range.</p><pre>o[(witness ((x 0 10)) (<= x 5) (< x 5))]o</pre><span class="out">→ (((x 5)) #t #f)</span></div>
+<div class="op"><h3>Constraints <code>(inspect) (verify)</code></h3><p>Comparisons and logical forms accumulate as constraints; inequalities filter roots, and the result is verified before binding.</p><pre>o[(and (> x 0) (< x 10))]o[(= (square x) 25)]o[(solve x)]o</pre><span class="out">→ 5</span></div>
+<div class="op"><h3>Exact partial results</h3><p>An unresolved question stays visible instead of failing, and a contradiction returns the empty list.</p><pre>o[(= (+ x y) 10)]o[(solve x)]o</pre><span class="out">→ (solve x)</span></div>
+</div>
+</section>
+
+<section class="band detail" id="why">
+<div><p class="kicker">Why it matters</p><h2>Checks that prove, not guess.</h2></div>
+<div>
+<p>An agent can change one character and break a rule that holds for almost every input. Orbit compares the original and the patch over the whole domain and returns the first input where they differ — a runnable witness, not a sample.</p>
+<p>In <a href="cedron-lab.html">Cedron Lab</a> that becomes <code>cedron-lab orbit witness</code>: compare two budget rules across 65,536 inputs, download the failing test, and let a coding agent fix the rounding. In <a href="script.html">Cedron</a> the same operator powers the language itself.</p>
+<div class="story-steps">
+<div><h3>Exact</h3><p>Rational numbers, no floating-point drift, deterministic on every platform.</p></div>
+<div><h3>Offline</h3><p>No model or network call. It runs in the terminal, in the desktop app and in a browser WebAssembly tab.</p></div>
+<div><h3>Visible</h3><p>Unresolved forms stay as data; every binding is verified before it is returned.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="libraries">
+<p class="kicker">The libraries</p>
+<h2>Orbit ships with a standard library.</h2>
+<div class="libs">
+<div><code>std/orbit</code><p>The aggregate module: algebra, rules, search and everything below.</p></div>
+<div><code>std/orbit/algebra</code><p>Polynomials, quadratic roots, limits, antiderivatives, operators and evaluation.</p></div>
+<div><code>std/orbit/rules</code><p>Rewrite rules and pattern matching over expressions as data.</p></div>
+<div><code>std/orbit/search</code><p>Discover operators and expressions from examples; Orbit Witness and agreement checks.</p></div>
+<div><code>std/orbit/units</code><p>Dimension-checked quantities with exact base-unit conversions and derived units.</p></div>
+<div><code>std/orbit/rewrite</code><p>Named rule sets and stylesheets: <code>orbit-style</code>, <code>trace</code>, <code>steps</code>, convergence.</p></div>
+<div><code>std/orbit/model</code><p>Fit a line or quadratic to examples, interpolate, predict, residuals and SSE.</p></div>
+<div><code>std/orbit/formula</code><p>Formula sheets: resolve forward in dependency order and solve backward for an input.</p></div>
+<div><code>std/flow</code><p>Pipelines as data: slope, gradient, reversibility and exact evaluation.</p></div>
+</div>
+<a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="wiki-cedron-lab-getting-started.html">Getting started</a><a class="under" href="cedron.html#play">Try the playground</a>
+</section>
+</main>
+<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+</body></html>
