@@ -9,6 +9,8 @@
 | <img src="assets/cedron-plugins.svg" width="28" alt=""> [Cedron Plugins](https://github.com/fmzbl-studio/cedron-plugins) | [Build a commit title guard](https://fmzbl.com/plugins.html) |
 | <img src="assets/cedron-lite.svg" width="28" alt=""> [Cedron Lab Lite](https://fmzbl.com/lite.html) | [Open the browser workspace](https://fmzbl.com/agent.html) |
 
+[Product logos and downloads](docs/logos/)
+
 ## Site structure
 
 [Home](index.html) introduces the studio and the two main products. The
