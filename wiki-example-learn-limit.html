@@ -53,23 +53,22 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="learn-limit">Learn Limit</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Specialize a small classifier from one positive integer sample. The current program sends amounts over 100 to review. Training proposes a complete replacement source for operator review; the new program keeps only the trained threshold and no longer carries the authority to rewrite itself.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install learn-limit/manifest.cedr
-cedron plugin run learn-limit run 50
-cedron plugin run learn-limit train 25
-cedron plugin actions learn-limit</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install learn-limit/manifest.cedr
+cedron-lab plugin run learn-limit run 50
+cedron-lab plugin run learn-limit train 25
+cedron-lab plugin actions learn-limit</code></pre></div>
 <p>The last command prints the pending request with connector <code>cedron-revision</code> and a <code>revision_base</code> equal to the installed source. Inspect the payload, then approve and apply it:</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>ID=&lt;printed action id&gt;
-cedron plugin approve learn-limit "$ID"
-cedron plugin apply-revision learn-limit "$ID"
-cedron plugin run learn-limit run 50
-cedron plugin previous learn-limit
-cedron plugin rollback learn-limit</code></pre></div>
+cedron-lab plugin approve learn-limit "$ID"
+cedron-lab plugin apply-revision learn-limit "$ID"
+cedron-lab plugin run learn-limit run 50
+cedron-lab plugin previous learn-limit
+cedron-lab plugin rollback learn-limit</code></pre></div>
 <p>After applying, amounts over 25 return <code>review</code>; the original source returns <code>pass</code> for 50. Rejecting the action leaves the source unchanged. A stale proposal is refused if the installed source changed after training. Applying keeps stored data and writes one backup named <code>previous.cedr</code> inside the installation directory; rollback restores and consumes that backup. Read the <a href="wiki-plugin-api.html#reviewed-self-rewrites">self-rewrite lifecycle</a> for the full safety model.</p>
 <section><h2 id="license">License</h2>
 <p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>

@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="reply-routing-preview">Reply Routing Preview</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Preview the classifier before giving it access to local Scheduler messages.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin try manifest.cedr classify idle 'What is a closure?'
-cedron plugin try manifest.cedr classify busy 'Any update?'
-cedron plugin try manifest.cedr classify idle 'Implement checkout and run the tests'
-cedron plugin install manifest.cedr</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin try manifest.cedr classify idle 'What is a closure?'
+cedron-lab plugin try manifest.cedr classify busy 'Any update?'
+cedron-lab plugin try manifest.cedr classify idle 'Implement checkout and run the tests'
+cedron-lab plugin install manifest.cedr</code></pre></div>
 <p>Expect quick, side and delegate in that order. The classifier reads the message in memory. It saves no conversation. The host keeps its usual queue, model and acceptance rules. Previewing a classification starts no work.</p>
 <p>In Home, press Enter during a long turn to ask “Any update?”. When the side chat is free the question can be answered there while the turn continues. Use the Queue button to wait deliberately, Steer now to redirect work, or /btw to explicitly ask on the side. Side answers stay out of the main chat. An idle delegation vote selects an orchestration turn. An accepted proposal and a host receipt are required before assuming a worker has started.</p>
 <p>Settings quick, side and delegate accept yes to enable each rule. Set a rule to no to turn it off. The default max-question is 120 characters. Set project-trigger to an explicit prefix like “background job ” to request handoffs for that project. Keep it empty to use the built-in phrases alone. Host checks can override a vote, including explicit requests to work personally.</p>

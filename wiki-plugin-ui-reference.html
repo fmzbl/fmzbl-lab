@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin reference</div>
 <article><h1 id="building-an-interactive-cedron-ui">Building an interactive Cedron UI</h1>
@@ -74,16 +73,16 @@
       (list "label" (cedron-lab/get "task" "Set your next task"))
       (list "input" "save" "What matters today?" "Save")
       (list "copy" "Copy priority" (cedron-lab/get "task" "")))))</code></pre></div>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check focus.cedr
-cedron plugin try focus.cedr ui open ''
-cedron plugin install focus.cedr
-cedron plugin set focus title 'Next review'
-cedron visual</code></pre></div>
-<p>Click <strong>Focus</strong> in the strip. Enter a task, select <strong>Save</strong>, close the panel and open it again. The label should still show your task. The terminal can also send <code>cedron plugin run focus ui save 'Review checkout'</code>. Click Refresh in the app to read that change. A CLI call prints Cedron data. The visual host validates the resulting tree and draws it.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check focus.cedr
+cedron-lab plugin try focus.cedr ui open ''
+cedron-lab plugin install focus.cedr
+cedron-lab plugin set focus title 'Next review'
+cedron-lab visual</code></pre></div>
+<p>Click <strong>Focus</strong> in the strip. Enter a task, select <strong>Save</strong>, close the panel and open it again. The label should still show your task. The terminal can also send <code>cedron-lab plugin run focus ui save 'Review checkout'</code>. Click Refresh in the app to read that change. A CLI call prints Cedron data. The visual host validates the resulting tree and draws it.</p>
 </section><section><h2 id="registration-and-lifecycle">Registration and lifecycle</h2>
 <p>Declare a page whose hook is named <code>ui</code>. It must take exactly two arguments. The first page title bound to that hook supplies the strip label. Keep one such title per installation. All surfaces receive <code>"open"</code> and an empty string on first opening and manual refresh. Buttons, input submissions, canvas gestures and timer ticks produce later events. Choose event names unambiguously. For example, avoid reusing <code>open</code> for a destructive action.</p>
 <p>The strip discovers enabled plugins in the effective registry approximately every two seconds. Click a title to toggle its surface. Several panels or windows can be open at the same time. Only one surface occupies the central workspace. Opening another workspace replaces its predecessor. <strong>Back to Cedron</strong> closes all plugin surfaces. The native app chrome and approval dialogs stay under host control. Closing a surface stops its UI timer. It does not cancel a hook that was already executing.</p>
-<p>Update the installed source using the app or <code>cedron plugin update focus.cedr</code>. Discovery reopens changed code, discarding unsent form text. A scope change closes the old instance. A disabled or removed installation disappears. A project switch drops the prior window's plugin views. The worker verifies the selected scope and source before invoking a UI hook. If a hook fails, inspect the error displayed above the workspace and use Refresh after fixing it. Changes to plugin state happen during the hook, before the host validates the rendered tree. Design mutations to tolerate retries. When a page has more than one title bound to the <code>ui</code> hook, the first title in sorted order supplies the strip label; keep one such title per installation.</p>
+<p>Update the installed source using the app or <code>cedron-lab plugin update focus.cedr</code>. Discovery reopens changed code, discarding unsent form text. A scope change closes the old instance. A disabled or removed installation disappears. A project switch drops the prior window's plugin views. The worker verifies the selected scope and source before invoking a UI hook. If a hook fails, inspect the error displayed above the workspace and use Refresh after fixing it. Changes to plugin state happen during the hook, before the host validates the rendered tree. Design mutations to tolerate retries. When a page has more than one title bound to the <code>ui</code> hook, the first title in sorted order supplies the strip label; keep one such title per installation.</p>
 <p>While a hook invocation is running, controls in that surface are disabled and events are queued rather than started concurrently. A successful response replaces the tree and clears the error; a failed response shows the error and cancels the active refresh timer until the next event or manual refresh.</p>
 </section><section><h2 id="surface-grammar">Surface grammar</h2>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list "workspace"
@@ -314,7 +313,7 @@ cedron visual</code></pre></div>
 </ul>
 <p>The Plugins management page shows each plugin's version and source/bundle fingerprint, and action review shows the version/fingerprint provenance of queued and revision requests. The Advanced authoring workspace creates and opens single files or complete directory projects (<code>plugin.cedr</code> plus supporting files), lists the project file tree, adds and removes relative paths, edits and saves each file, reloads from disk, checks and reviews the whole bundle, and tries draft hooks in memory. Project templates create <code>blank</code>, Panel app (<code>panel</code>), Canvas app (<code>canvas</code>), Automation (<code>automation</code>) and Multi-module (<code>multi-module</code>) layouts. Paths are validated and symlink escapes are refused when saving. For management and authoring page controls, see <a href="wiki-plugin-api.html#the-plugins-page-in-the-app">The Plugins page in the app</a>.</p>
 </section><section><h2 id="draw-from-primitives">Draw from primitives</h2>
-<p>Save as <code>signal.cedr</code>. The canvas uses a logical coordinate system that stays the same when a panel shrinks. Click it or focus it and press an arrow key. The label shows the event payload. Change the drawing in the file, run <code>cedron plugin update signal.cedr</code>, and leave the panel open to see the change.</p>
+<p>Save as <code>signal.cedr</code>. The canvas uses a logical coordinate system that stays the same when a panel shrinks. Click it or focus it and press an arrow key. The label shows the event payload. Change the drawing in the file, run <code>cedron-lab plugin update signal.cedr</code>, and leave the panel open to see the change.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "signal"
   (version "0.1.0")
   (page "Signal" ui)

@@ -53,27 +53,26 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="release-desk">Release Desk</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Keep a release review in the same project as its runs. Install the plugin and open <strong>Release Desk</strong> in the strip above the workspace. Each installation tracks one active release.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check manifest.cedr
-cedron plugin install manifest.cedr
-cedron plugin set release-desk team Platform
-cedron plugin set release-desk connector changes</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check manifest.cedr
+cedron-lab plugin install manifest.cedr
+cedron-lab plugin set release-desk team Platform
+cedron-lab plugin set release-desk connector changes</code></pre></div>
 <p>Start a version, name an owner and add short references for the test run, code review, rollback plan and staging smoke test. Each confirmation moves the progress bar by 20 points. Reopen a check to withdraw its evidence. Use the next step to record who acts next.</p>
 <p>Three independent blocker slots take precedence over progress. One open issue makes even a fully documented release <strong>BLOCKED</strong>. With no blockers, missing evidence or an unassigned owner means <strong>HOLD</strong>. <strong>READY FOR REVIEW</strong> means all five fields are present. A person still needs to verify the evidence. This plugin never deploys.</p>
 <p>Copy the handoff at any stage or propose it to the configured connector for review. Proposing records a pending action locally. Approval and delivery are separate. An identical repeat of the most recent proposal to the same connector returns its original receipt, even after rejection. Edit the handoff to submit a revision. Undo restores one board edit, including a version change, and leaves existing proposals untouched. Copy the report before starting over.</p>
 <section><h2 id="scripts-and-scheduler">Scripts and Scheduler</h2>
 <p>The page accepts the same events through the CLI. Text fields accept one line of up to 160 characters. These commands change the active checklist.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin run release-desk ui start v1.1
-cedron plugin run release-desk ui owner Ada
-cedron plugin run release-desk ui tests 'CI 712'
-cedron plugin run release-desk ui block 'Cache regression'
-cedron plugin run release-desk handoff
-cedron plugin run release-desk evidence tests</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin run release-desk ui start v1.1
+cedron-lab plugin run release-desk ui owner Ada
+cedron-lab plugin run release-desk ui tests 'CI 712'
+cedron-lab plugin run release-desk ui block 'Cache regression'
+cedron-lab plugin run release-desk handoff
+cedron-lab plugin run release-desk evidence tests</code></pre></div>
 <p>Scheduler gets two read-only tools. Ask for the current handoff or a single evidence field. Available keys are <code>owner</code>, <code>tests</code>, <code>review</code>, <code>rollback</code>, <code>smoke</code> and <code>notes</code>. Board edits and outgoing proposals stay on the page or in explicit CLI calls.</p>
 <p>Run <code>./test.sh</code> for an isolated walkthrough using the installed Cedron binary. The script keeps the session and project in a temporary directory and only creates pending actions.</p>
 </section><section><h2 id="license">License</h2>

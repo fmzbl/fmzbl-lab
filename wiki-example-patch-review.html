@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="patch-review">Patch Review</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Summarize a pasted unified diff before applying or reviewing it. The plugin parses git-style <code>diff --git</code> headers and plain <code>---</code>/<code>+++</code> unified diffs, counts additions, deletions and hunks per file, and lists review warnings.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check patch-review
-cedron plugin try patch-review review "$(cat patch-review/input.txt)"
-cedron plugin install patch-review
-cedron plugin pipe patch-review review &lt; patch-review/input.txt</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check patch-review
+cedron-lab plugin try patch-review review "$(cat patch-review/input.txt)"
+cedron-lab plugin install patch-review
+cedron-lab plugin pipe patch-review review &lt; patch-review/input.txt</code></pre></div>
 <p>The sample report covers a modified file, a binary new file, a deleted file, a rename and a conflict marker. Warnings highlight binary files, deleted files, added conflict markers and files whose changed line count exceeds the <code>max-changes</code> setting (default <code>200</code>). Invalid settings and empty input return plain corrections. <code>expected.txt</code> matches the sample report.</p>
 <p>The plugin reads only the supplied text. It has no capabilities, does not open files, run tests, apply patches or call a model. Binary diffs are summarized from their headers rather than decoded. Directory project layout: <code>plugin.cedr</code> imports <code>lib/parse.cedr</code> and <code>lib/report.cedr</code>.</p>
 <section><h2 id="license">License</h2>

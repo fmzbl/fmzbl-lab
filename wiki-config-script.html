@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
 <article><h1 id="cedron-configuration-cedroncedr-and-configcedr">Cedron configuration: <code>cedron.cedr</code> and <code>config.cedr</code></h1>
@@ -98,7 +97,7 @@
 ; Project defaults override the global init for this project only.
 (cedron-lab/set "CEDRON_MODEL" "ollama:qwen3:14b")
 (cedron-lab/set "CEDRON_AI_MAX_CONCURRENCY" "1")</code></pre></div>
-<p>A script can define functions, use <code>let</code>, <code>cond</code>, <code>and</code>, <code>or</code>, <code>-&gt;</code>, lists, strings and vectors, and inspect values with <code>(cedron-lab/get KEY)</code>. The value of the last form is ignored by startup loading. Embedded <code>std/cedron-lab/*</code> imports also resolve without filesystem authority, so a config script can share the bundled pure system library (<code>std/cedron-lab/policy</code>, <code>std/cedron-lab/text</code>, <code>std/cedron-lab/routing</code>, <code>std/cedron-lab/validate</code>, <code>std/cedron-lab/prompt</code>, <code>std/cedron-lab/orchestrate</code>, or <code>(std cedron-lab)</code> for all of them) with plugins and other Cedron Lab policies; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CEDRON.md#the-cedron-system-library-stdfresco">Cedron</a>.</p>
+<p>A script can define functions, use <code>let</code>, <code>cond</code>, <code>and</code>, <code>or</code>, <code>-&gt;</code>, lists, strings and vectors, and inspect values with <code>(cedron-lab/get KEY)</code>. The value of the last form is ignored by startup loading. Embedded <code>std/cedron-lab/*</code> imports also resolve without filesystem authority, so a config script can share the bundled pure system library (<code>std/cedron-lab/policy</code>, <code>std/cedron-lab/text</code>, <code>std/cedron-lab/routing</code>, <code>std/cedron-lab/validate</code>, <code>std/cedron-lab/prompt</code>, <code>std/cedron-lab/orchestrate</code>, or <code>(std cedron-lab)</code> for all of them) with plugins and other Cedron Lab policies; see <a href="wiki-cedron-guide.html#the-cedron-lab-system-library-stdcedron-lab">Cedron</a>.</p>
 </section><section><h2 id="host-api">Host API</h2>
 <p>Configuration scripts receive the capability set <code>config-read</code>, <code>config-runtime</code>, <code>config-write</code>, <code>paths</code>, <code>notify</code>, <code>ai</code>, <code>policy</code>. Every argument is validated; unknown settings and invalid values are errors.</p>
 <table>

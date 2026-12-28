@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="invoice-review">Invoice review</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Submit a reference and a positive integer amount in cents. The plugin passes the amount through a local Cedron AI expression and queues an accounting request. A repeated reference returns the first ID even if the amount changes. Use a new reference for revisions. Scheduler can look up IDs.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install invoice-review/manifest.cedr
-cedron plugin run invoice-review submit INV-7 4200
-cedron plugin run invoice-review lookup INV-7
-cedron plugin actions invoice-review</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install invoice-review/manifest.cedr
+cedron-lab plugin run invoice-review submit INV-7 4200
+cedron-lab plugin run invoice-review lookup INV-7
+cedron-lab plugin actions invoice-review</code></pre></div>
 <p>Inspect the pending message before approval. The accounting connector reads CEDRON_CONNECTOR_ACCOUNTING for delivery. No invoice is paid by this plugin.</p>
 <section><h2 id="license">License</h2>
 <p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>

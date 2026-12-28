@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="log-summary">Log Summary</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Summarize pasted log text into severity counts, an error rate, normalized top ERROR/WARN patterns and first/last error lines. It complements <code>log-alerts</code>, which filters individual error lines, and <code>incident-desk</code>, which tracks alerts over time.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check log-summary
-cedron plugin try log-summary summarize "$(cat log-summary/input.txt)"
-cedron plugin install log-summary
-cedron plugin set log-summary top 5</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check log-summary
+cedron-lab plugin try log-summary summarize "$(cat log-summary/input.txt)"
+cedron-lab plugin install log-summary
+cedron-lab plugin set log-summary top 5</code></pre></div>
 <p>Severity detection is case-insensitive and word bounded. <code>FATAL</code> and <code>CRITICAL</code> map to ERROR, <code>WARNING</code> to WARN and <code>TRACE</code> to DEBUG; lines without a level go to OTHER. Messages strip the detected level prefix and replace digit runs with <code>N</code> so repeated failures group together. Blank lines are ignored. The <code>top</code> setting controls how many issue patterns appear (integer from <code>1</code> to <code>10</code>, default <code>3</code>).</p>
 <p>The plugin reads only supplied text. It has no capabilities, does not follow files or sources, stores nothing and calls no model. <code>input.txt</code> and <code>expected.txt</code> hold the sample report. Directory project layout: <code>plugin.cedr</code> imports <code>lib/log.cedr</code> and <code>lib/report.cedr</code>.</p>
 <section><h2 id="license">License</h2>

@@ -53,18 +53,17 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="cell-studio">Cell Studio</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Choose one of 256 elementary cellular automata. Each cell sees its left neighbor, itself and its right neighbor. Together their bits select one bit of the rule number. Repeat the rule to grow an image from a single dot. Off-grid neighbors stay at zero. The rule is derived as one symbolic boolean decision tree over the three neighbor bits, evaluated by Orbit at the eight triples to build the lookup table, so the rule is not hand-filled per run.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install cell-studio/manifest.cedr
-cedron plugin run cell-studio grow 90 8
-cedron plugin set cell-studio live '█'
-cedron plugin set cell-studio empty ' '
-cedron plugin run cell-studio grow 30 24
-cedron plugin reset cell-studio</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install cell-studio/manifest.cedr
+cedron-lab plugin run cell-studio grow 90 8
+cedron-lab plugin set cell-studio live '█'
+cedron-lab plugin set cell-studio empty ' '
+cedron-lab plugin run cell-studio grow 30 24
+cedron-lab plugin reset cell-studio</code></pre></div>
 <p>In Plugins choose <strong>Grow a pattern</strong>. Try rules 30, 90 and 110 with the same 16 generations. Scheduler can call grow too. Use equal-width cell glyphs and a monospaced font. The maximum image is 47 cells wide by 24 rows.</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>.......#.......
 ......#.#......

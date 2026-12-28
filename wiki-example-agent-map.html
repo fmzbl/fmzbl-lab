@@ -53,21 +53,20 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="agent-map">Agent Map</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Install in a single project. The <strong>observe</strong> permission is declared so the panel can read workspace status when embedded in Cedron; the plugin itself only stores the reports you send it. Use test data first.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install manifest.cedr
-cedron plugin set agent-map title 'Build monitor'
-cedron plugin set agent-map plan 'Design'
-cedron plugin set agent-map build 'Compiler'
-cedron plugin set agent-map verify 'QA'
-cedron plugin emit pipeline.status plan passed 'Dependencies checked'
-cedron plugin emit pipeline.status build running 'Compiling the application'
-cedron plugin emit pipeline.status verify idle 'Waiting for a build'
-cedron plugin run agent-map report</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install manifest.cedr
+cedron-lab plugin set agent-map title 'Build monitor'
+cedron-lab plugin set agent-map plan 'Design'
+cedron-lab plugin set agent-map build 'Compiler'
+cedron-lab plugin set agent-map verify 'QA'
+cedron-lab plugin emit pipeline.status plan passed 'Dependencies checked'
+cedron-lab plugin emit pipeline.status build running 'Compiling the application'
+cedron-lab plugin emit pipeline.status verify idle 'Waiting for a build'
+cedron-lab plugin run agent-map report</code></pre></div>
 <p>Open <strong>Agent Map</strong> above the Cedron workspace. Click the middle node to see the compiler's last message. Use Dock right, Workspace or Separate window. The initial mount defaults to desktop. The last selection persists.</p>
 <p>Your producer sends three strings to pipeline.status or on-agent. Valid stage IDs are plan, build and verify. Valid statuses are idle, running, passed and failed. Detail is at most 500 characters. Orbit increments the report number exactly, without starting an AI workflow. Map clicks are classified into a stage by Orbit's symbolic threshold expression derived from the card layout. The panel reads saved reports every two seconds. There is no heartbeat timeout. A stage shows its last reported status until you publish another update. The report tool reads those statuses. The on-agent tool writes a report.</p>
 <p>See the <a href="wiki-plugin-ui-reference.html">drawing API</a> and <a href="wiki-plugin-framework-reference.html">framework guide</a>.</p>
@@ -206,7 +205,7 @@ cedron plugin run agent-map report</code></pre></div>
           (list "label" (cedron-lab/get (string-append selected "-detail") "Waiting for a report."))
           (list "link" "runs" "Inspect Cedron runs"))
         (list "strong" "Recent activity")
-        (list "label" (cedron-lab/get "latest" "Send a report with cedron plugin emit on-agent plan running 'Reading requirements'"))
+        (list "label" (cedron-lab/get "latest" "Send a report with cedron-lab plugin emit on-agent plan running 'Reading requirements'"))
         (list "label" (cedron-lab/get "previous" ""))
         (list "label" (cedron-lab/get "older" ""))
         (list "row" (list "button" "right" "Dock right")

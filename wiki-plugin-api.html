@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
 <article><h1 id="cedron-plugins">Cedron plugins</h1>
@@ -62,7 +61,7 @@
 <p>This page starts with the smallest complete plugin and the commands to run it. It then covers settings, forms and tools, session, project and global installations, the full API reference, and the less common features. For a guided build, read the <a href="wiki-commit.html">hands-on workshop</a>, which builds a configurable Git title checker step by step. The <a href="wiki-plugin-framework-reference.html">framework guide</a> covers installation scopes, events, conversation routing and host integration, and the <a href="wiki-plugin-ui-reference.html">native UI reference</a> covers live plugin surfaces. Browse the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins">plugin catalog</a> for complete examples and test fixtures.</p>
 <p>In the desktop app, open <strong>Activity → Plugins</strong> or search for <strong>Plugins</strong> in the command palette. Choose a plugin, select a hook, enter arguments and run it. For a single argument you can paste several lines and run the hook once per line. The same page reviews a local file before installation, shows source and capabilities, and lets you disable, remove or restore plugins.</p>
 <section><h2 id="shared-cedron-capability-model">Shared Cedron capability model</h2>
-<p><code>cedron.cedr</code>, <code>config.cedr</code> and plugin <code>.cedr</code> files are part of one design. The broader Cedron vision is that the same capability-checked Cedron engine powers all of them: a <code>cedron.cedr</code> user configuration script holds personal Cedron settings and hooks, a <code>config.cedr</code> file configures a project or portfolio, and plugin manifests extend the running host. Scheduler tools, live UI hooks and configuration scripts use the same reader, runtime, host procedures, declarations and explicit capability grants rather than separate embedded languages or ambient authority. Choose the highest-level fitting layer: Cedron <code>.cedr</code> for policies/helpers/automation/UI, Cedron AI for workflows and language semantics, and Rust only for the authoritative engine/security/transaction/persistence boundary. Plugins are the currently implemented manifest surface documented on this page; configuration scripts must follow the same rule that a script receives only the capabilities the host grants it. This repository already implements parts of Cedron itself in <code>.cedr</code>: Scheduler's routing consensus (<code>route.cedr</code>) and turn mode policy (<code>mode.cedr</code>), the bundled plugins in <code>examples/plugins/</code>, and UI and automation hooks in plugin manifests. Rust remains the security and authority boundary; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/PLUGIN_FRAMEWORK.md#rust-host-and-fres-policy">Rust host and Cedron policy</a>.</p>
+<p><code>cedron.cedr</code>, <code>config.cedr</code> and plugin <code>.cedr</code> files are part of one design. The broader Cedron vision is that the same capability-checked Cedron engine powers all of them: a <code>cedron.cedr</code> user configuration script holds personal Cedron settings and hooks, a <code>config.cedr</code> file configures a project or portfolio, and plugin manifests extend the running host. Scheduler tools, live UI hooks and configuration scripts use the same reader, runtime, host procedures, declarations and explicit capability grants rather than separate embedded languages or ambient authority. Choose the highest-level fitting layer: Cedron <code>.cedr</code> for policies/helpers/automation/UI, Cedron AI for workflows and language semantics, and Rust only for the authoritative engine/security/transaction/persistence boundary. Plugins are the currently implemented manifest surface documented on this page; configuration scripts must follow the same rule that a script receives only the capabilities the host grants it. This repository already implements parts of Cedron itself in <code>.cedr</code>: Scheduler's routing consensus (<code>route.cedr</code>) and turn mode policy (<code>mode.cedr</code>), the bundled plugins in <code>examples/plugins/</code>, and UI and automation hooks in plugin manifests. Rust remains the security and authority boundary; see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/PLUGIN_FRAMEWORK.md#rust-host-and-cedr-policy">Rust host and Cedron policy</a>.</p>
 </section><section><h2 id="what-a-plugin-is">What a plugin is</h2>
 <p>A plugin is a <code>.cedr</code> entry file with one <code>(plugin "name" ...)</code> form, or a directory project whose entry <code>plugin.cedr</code> imports or includes supporting files. Inside that form you write:</p>
 <ul>
@@ -70,7 +69,7 @@
 <li>one or more hooks, which are named entry points that take text arguments and return a value;</li>
 <li>optional settings, a page, a tool description, event subscriptions, a schedule, or a request for a host capability.</li>
 </ul>
-<p>The file or project folder is the package. <code>cedron plugin check</code> validates it, <code>cedron plugin try</code> runs it without installing it, and <code>cedron plugin install</code> copies it into a registry and compiles its hooks. Cedron decides when each hook runs: from the command line, a form in the Plugins page, an event, a schedule or an Scheduler tool. A hook returns a value and the host decides where the result goes. Only request capabilities for host operations the program actually uses.</p>
+<p>The file or project folder is the package. <code>cedron-lab plugin check</code> validates it, <code>cedron-lab plugin try</code> runs it without installing it, and <code>cedron-lab plugin install</code> copies it into a registry and compiles its hooks. Cedron decides when each hook runs: from the command line, a form in the Plugins page, an event, a schedule or an Scheduler tool. A hook returns a value and the host decides where the result goes. Only request capabilities for host operations the program actually uses.</p>
 <p>Write the file in Cedron, a Lisp-style language with Scheme foundations. You do not need previous Lisp experience to start. A call in parentheses puts the operation first, so <code>(string-append "Hello" name)</code> joins strings. A hook such as <code>(hook greet (name) ...)</code> takes one text argument named <code>name</code>; the value of the last expression in its body is its result. The <a href="wiki-commit.html">workshop</a> explains the language as it builds a real plugin.</p>
 </section><section><h2 id="single-file-plugins-and-directory-projects">Single-file plugins and directory projects</h2>
 <p>The smallest package is one <code>.cedr</code> file. Larger plugins can be a directory project with an entry <code>plugin.cedr</code> and supporting files under the same root:</p>
@@ -79,9 +78,9 @@
   lib/*.cedr         # shared definitions and macros
   README.md          # optional supporting text
   assets/...         # optional small text assets</code></pre></div>
-<p>Single-file plugins remain fully compatible: <code>cedron plugin check FILE</code>, <code>try</code>, <code>install</code>, <code>update</code>, <code>Plugin::install(source)</code> and <code>Manifest::parse</code> work unchanged. For a directory project, pass the directory to <code>check</code>, <code>try</code>, <code>install</code> or <code>update</code>; <code>cedron plugin new --project NAME</code> scaffolds <code>NAME/</code> with <code>plugin.cedr</code> (including <code>(version "0.1.0")</code>). Shared project templates are available through both the CLI and the visual authoring workspace: <code>--template blank</code>, <code>panel</code> (stateful side panel using rich widgets), <code>canvas</code> (drawing and hit-region app), <code>automation</code> (scheduled reviewed proposals) and <code>multi-module</code> (<code>plugin.cedr</code> plus <code>lib/helpers.cedr</code>, <code>lib/ui.cedr</code> and a README). In the app, the Advanced <strong>Author a plugin</strong> workspace creates, opens, edits, saves, reloads and checks both single files and complete project directories with a file tree, add/remove supporting files, safe path handling, and in-memory <strong>Try draft hook</strong> execution. A directory project imports shared modules through the standard Cedron module form <code>(import "lib/name")</code> (or <code>(import (lib name))</code>) or an explicit <code>(include "lib/name.cedr")</code> directive. Module names resolve relative to the project root with <code>.cedr</code> appended, including imports nested inside supporting modules. Includes and top-level prelude forms are allowed alongside the single <code>(plugin ...)</code> form. Included files may declare top-level <code>(define ...)</code> and <code>(define-syntax ...)</code> definitions and macros; hook bodies can call those shared functions and macros. A module shares the plugin's capabilities exactly. Splitting a plugin into files never adds authority. Modules are a Cedron feature (<code>ModuleGraph</code>/<code>ModuleResolver</code>) resolved over the plugin bundle by the host and fingerprint adapter, conceptually shared with Cedron AI modules and fingerprints; embedded portable <code>std/*</code> modules are also available where their host bindings exist.</p>
+<p>Single-file plugins remain fully compatible: <code>cedron-lab plugin check FILE</code>, <code>try</code>, <code>install</code>, <code>update</code>, <code>Plugin::install(source)</code> and <code>Manifest::parse</code> work unchanged. For a directory project, pass the directory to <code>check</code>, <code>try</code>, <code>install</code> or <code>update</code>; <code>cedron-lab plugin new --project NAME</code> scaffolds <code>NAME/</code> with <code>plugin.cedr</code> (including <code>(version "0.1.0")</code>). Shared project templates are available through both the CLI and the visual authoring workspace: <code>--template blank</code>, <code>panel</code> (stateful side panel using rich widgets), <code>canvas</code> (drawing and hit-region app), <code>automation</code> (scheduled reviewed proposals) and <code>multi-module</code> (<code>plugin.cedr</code> plus <code>lib/helpers.cedr</code>, <code>lib/ui.cedr</code> and a README). In the app, the Advanced <strong>Author a plugin</strong> workspace creates, opens, edits, saves, reloads and checks both single files and complete project directories with a file tree, add/remove supporting files, safe path handling, and in-memory <strong>Try draft hook</strong> execution. A directory project imports shared modules through the standard Cedron module form <code>(import "lib/name")</code> (or <code>(import (lib name))</code>) or an explicit <code>(include "lib/name.cedr")</code> directive. Module names resolve relative to the project root with <code>.cedr</code> appended, including imports nested inside supporting modules. Includes and top-level prelude forms are allowed alongside the single <code>(plugin ...)</code> form. Included files may declare top-level <code>(define ...)</code> and <code>(define-syntax ...)</code> definitions and macros; hook bodies can call those shared functions and macros. A module shares the plugin's capabilities exactly. Splitting a plugin into files never adds authority. Modules are a Cedron feature (<code>ModuleGraph</code>/<code>ModuleResolver</code>) resolved over the plugin bundle by the host and fingerprint adapter, conceptually shared with Cedron AI modules and fingerprints; embedded portable <code>std/*</code> modules are also available where their host bindings exist.</p>
 <p>Resolution is sandboxed to the bundle: absolute paths, <code>..</code>, <code>.</code>, backslashes, symlinks, special files and escapes are rejected; paths are normalized to <code>/</code> and deterministic file order is used. Limits are 128 files, 256 KiB per file including the entry and imported modules, 1 MiB total, 8 directory levels and at most 64 distinct imported modules. Supporting files are UTF-8 text. Errors name the source file (and line where available) for malformed directives, missing files, cycles, depth and size violations. Included files cannot declare another <code>(plugin ...)</code>; only definitions, macros and include/import directives are allowed outside the entry plugin form. The host resolves the shared prelude before compiling hook definitions. The examples <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/demo-project">demo-project</a>, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/evolution-lab">evolution-lab</a> and the data/workflow projects (<a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/json-inspect">json-inspect</a>, <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/workflow-lint">workflow-lint</a> and others) show entries using <code>(import "lib/card")</code>, nested <code>(include "lib/upper.cedr")</code>, embedded <code>std/*</code> modules, UI modules and bundle-aware self-evolution. Template scaffolds are generated by the shared <code>cedron_plugin::templates</code> module, so CLI and visual output stay identical. For project saving in the app, every path is validated as a relative, normalized path without <code>.</code>, <code>..</code>, backslashes, absolute roots or symlink escapes; supporting files removed from the draft are deleted only when they were part of the previously opened or saved bundle.</p>
-<p>Installed single-file plugins keep their source as <code>manifest.cedr</code>. Installed directory projects use <code>&lt;plugin&gt;/source/plugin.cedr</code> plus <code>source/lib/...</code> and the same state, settings, lock, disabled marker and action files. Removal deletes only the installed manifest/source files (preserving unrelated files in the directory) and archives runtime files. <code>update</code>, self-rewrite apply and rollback replace the full source bundle under the installation lock; a single-file backup stays <code>previous.cedr</code>, while a directory project backup is a complete <code>previous/</code> directory so rollback restores all supporting files. <code>cedron plugin previous-bundle NAME</code> prints every file in the backup, and the visual preview shows the complete bundle before restore. Changing between single-file and directory layouts is supported by explicit <code>update</code> and rollback.</p>
+<p>Installed single-file plugins keep their source as <code>manifest.cedr</code>. Installed directory projects use <code>&lt;plugin&gt;/source/plugin.cedr</code> plus <code>source/lib/...</code> and the same state, settings, lock, disabled marker and action files. Removal deletes only the installed manifest/source files (preserving unrelated files in the directory) and archives runtime files. <code>update</code>, self-rewrite apply and rollback replace the full source bundle under the installation lock; a single-file backup stays <code>previous.cedr</code>, while a directory project backup is a complete <code>previous/</code> directory so rollback restores all supporting files. <code>cedron-lab plugin previous-bundle NAME</code> prints every file in the backup, and the visual preview shows the complete bundle before restore. Changing between single-file and directory layouts is supported by explicit <code>update</code> and rollback.</p>
 </section><section><h2 id="your-first-plugin">Your first plugin</h2>
 <h3 id="write-and-run-one-file">Write and run one file</h3>
 <p>Save this as <code>shout.cedr</code>:</p>
@@ -96,13 +95,13 @@ export CEDRON_BUNDLE="$lab"
 export CEDRON_PLUGIN_SESSION_DIR="$lab/sessions"
 mkdir -p "$CEDRON_BUNDLE"</code></pre></div>
 <p>Save <code>shout.cedr</code> in that directory, then check, try, install and run it:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check shout.cedr
-cedron plugin try shout.cedr run 'hello'
-cedron plugin install shout.cedr
-cedron plugin run shout run 'hello'
-cedron plugin list</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check shout.cedr
+cedron-lab plugin try shout.cedr run 'hello'
+cedron-lab plugin install shout.cedr
+cedron-lab plugin run shout run 'hello'
+cedron-lab plugin list</code></pre></div>
 <p><code>check</code> prints <code>shout ok</code>. Both <code>try</code> and <code>run</code> print <code>HELLO</code>. <code>install</code> prints nothing when it succeeds. <code>list</code> shows <code>shout</code> as enabled with the <code>run</code> hook in the project registry, alongside the bundled plugins.</p>
-<p><code>cedron plugin new NAME</code> creates a starter <code>NAME.cedr</code> with a working hook, which is useful when you want a file to edit instead of typing the form yourself:</p>
+<p><code>cedron-lab plugin new NAME</code> creates a starter <code>NAME.cedr</code> with a working hook, which is useful when you want a file to edit instead of typing the form yourself:</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "demo"
   (version "0.1.0")
   (hook run (line) line))</code></pre></div>
@@ -149,16 +148,16 @@ cedron plugin list</code></pre></div>
 </table>
 <p>You can remove the page or tool declaration without changing the calculation. A hook can also be called directly from the terminal with <code>run</code>, <code>try</code> or <code>pipe</code> regardless of whether it has a page or tool.</p>
 <p>Check the file, try it with fresh defaults, install it, change a setting and run the installed copy:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check greet.cedr
-cedron plugin try greet.cedr greet Ada
-cedron plugin install greet.cedr
-cedron plugin set greet greeting Welcome
-cedron plugin settings greet
-cedron plugin run greet greet Ada
-cedron plugin reset greet</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check greet.cedr
+cedron-lab plugin try greet.cedr greet Ada
+cedron-lab plugin install greet.cedr
+cedron-lab plugin set greet greeting Welcome
+cedron-lab plugin settings greet
+cedron-lab plugin run greet greet Ada
+cedron-lab plugin reset greet</code></pre></div>
 <p>The trial prints <code>Hello, Ada!</code>. A trial always starts with default settings and fresh in-memory data; it does not read or change an installation. After installing, <code>set</code> changes the setting for this installation, <code>settings</code> prints <code>greeting="Welcome"</code>, and <code>run</code> prints <code>Welcome, Ada!</code>. <code>reset</code> restores the declared default; run the plugin again to see <code>Hello, Ada!</code>.</p>
 <p>Settings belong to one installation and are stored as plain text in that installation's <code>state.json</code>. Each setting is editable text up to 4096 bytes. Do not store credentials or other secrets in settings.</p>
-<p>If you edit <code>greet.cedr</code> later, the installed copy keeps the old source until you run <code>cedron plugin update greet.cedr</code>. Install copies the source; saving the editable file does not update a running project. Use <code>update</code> for revisions under the same name because <code>install</code> refuses to overwrite an existing installation. Keep the editable file in version control.</p>
+<p>If you edit <code>greet.cedr</code> later, the installed copy keeps the old source until you run <code>cedron-lab plugin update greet.cedr</code>. Install copies the source; saving the editable file does not update a running project. Use <code>update</code> for revisions under the same name because <code>install</code> refuses to overwrite an existing installation. Keep the editable file in version control.</p>
 <h3 id="check-try-install-and-use">Check, try, install and use</h3>
 <p>These are the commands you will use most:</p>
 <table>
@@ -170,89 +169,89 @@ cedron plugin reset greet</code></pre></div>
 </thead>
 <tbody>
 <tr>
-<td><code>cedron plugin new [--project] [--template ID] NAME</code></td>
+<td><code>cedron-lab plugin new [--project] [--template ID] NAME</code></td>
 <td>Writes a starter <code>NAME.cedr</code>, or a project directory for <code>--project</code> / <code>--template</code> (<code>blank</code>, <code>panel</code>, <code>canvas</code>, <code>automation</code>, <code>multi-module</code>). Refuses to replace an existing path.</td>
 </tr>
 <tr>
-<td><code>cedron plugin check FILE|DIR</code></td>
+<td><code>cedron-lab plugin check FILE|DIR</code></td>
 <td>Validates a single file or directory project and prints <code>NAME ok</code>.</td>
 </tr>
 <tr>
-<td><code>cedron plugin try FILE|DIR HOOK [ARG ...]</code></td>
+<td><code>cedron-lab plugin try FILE|DIR HOOK [ARG ...]</code></td>
 <td>Runs one hook from the file or project with fresh state and default settings, without installing.</td>
 </tr>
 <tr>
-<td><code>cedron plugin install FILE|DIR</code></td>
+<td><code>cedron-lab plugin install FILE|DIR</code></td>
 <td>Installs the file or full project bundle into the active scope. Refuses to overwrite an existing name.</td>
 </tr>
 <tr>
-<td><code>cedron plugin update FILE|DIR</code></td>
+<td><code>cedron-lab plugin update FILE|DIR</code></td>
 <td>Replaces the same-name installed source/bundle and keeps its settings and stored data.</td>
 </tr>
 <tr>
-<td><code>cedron plugin run NAME HOOK [ARG ...]</code></td>
+<td><code>cedron-lab plugin run NAME HOOK [ARG ...]</code></td>
 <td>Runs a hook on the installed copy with its saved settings and state.</td>
 </tr>
 <tr>
-<td><code>cedron plugin pipe NAME HOOK</code></td>
+<td><code>cedron-lab plugin pipe NAME HOOK</code></td>
 <td>Reads stdin lines and calls the hook once per line with that line as its single argument. <code>#f</code> results are skipped.</td>
 </tr>
 <tr>
-<td><code>cedron plugin set NAME KEY VALUE</code></td>
+<td><code>cedron-lab plugin set NAME KEY VALUE</code></td>
 <td>Changes one declared setting.</td>
 </tr>
 <tr>
-<td><code>cedron plugin settings NAME</code></td>
+<td><code>cedron-lab plugin settings NAME</code></td>
 <td>Prints the effective settings.</td>
 </tr>
 <tr>
-<td><code>cedron plugin reset NAME</code></td>
+<td><code>cedron-lab plugin reset NAME</code></td>
 <td>Restores default settings.</td>
 </tr>
 <tr>
-<td><code>cedron plugin list</code></td>
+<td><code>cedron-lab plugin list</code></td>
 <td>Shows installations with status, hooks, scope, version and fingerprint.</td>
 </tr>
 <tr>
-<td><code>cedron plugin disable NAME</code> / <code>enable NAME</code></td>
+<td><code>cedron-lab plugin disable NAME</code> / <code>enable NAME</code></td>
 <td>Pauses or resumes an installed plugin.</td>
 </tr>
 <tr>
-<td><code>cedron plugin remove NAME</code></td>
+<td><code>cedron-lab plugin remove NAME</code></td>
 <td>Removes an installation and archives its state/backup.</td>
 </tr>
 <tr>
-<td><code>cedron plugin --session unload NAME</code></td>
+<td><code>cedron-lab plugin --session unload NAME</code></td>
 <td>Removes one plugin from the current run's ephemeral session.</td>
 </tr>
 <tr>
-<td><code>cedron plugin --session clear-session</code></td>
+<td><code>cedron-lab plugin --session clear-session</code></td>
 <td>Removes every plugin from the current run's ephemeral session.</td>
 </tr>
 <tr>
-<td><code>cedron plugin emit TOPIC [ARG ...]</code></td>
+<td><code>cedron-lab plugin emit TOPIC [ARG ...]</code></td>
 <td>Sends an event to every enabled subscriber.</td>
 </tr>
 <tr>
-<td><code>cedron plugin tick</code></td>
+<td><code>cedron-lab plugin tick</code></td>
 <td>Runs due scheduled hooks once.</td>
 </tr>
 <tr>
-<td><code>cedron plugin restore-defaults</code></td>
+<td><code>cedron-lab plugin restore-defaults</code></td>
 <td>Restores removed bundled plugins and enables disabled bundled plugins.</td>
 </tr>
 </tbody>
 </table>
-<p>In the app, <strong>Choose .cedr file…</strong> or <strong>Choose project folder…</strong> selects a file or directory, shows its complete source and declarations, and offers <strong>Install</strong>. Advanced mode offers the multi-file authoring workspace, project templates, draft hook tests, source and bundle views, updates and full-bundle previous-version review. Use <strong>Refresh</strong> if you installed or changed a plugin from a terminal while the page was open. The same page shows the registry path in use, so you can compare it with <code>cedron plugin list</code> when a window and terminal disagree. The full desktop control reference is in <a href="wiki-plugin-api.html#the-plugins-page-in-the-app">The Plugins page in the app</a>.</p>
+<p>In the app, <strong>Choose .cedr file…</strong> or <strong>Choose project folder…</strong> selects a file or directory, shows its complete source and declarations, and offers <strong>Install</strong>. Advanced mode offers the multi-file authoring workspace, project templates, draft hook tests, source and bundle views, updates and full-bundle previous-version review. Use <strong>Refresh</strong> if you installed or changed a plugin from a terminal while the page was open. The same page shows the registry path in use, so you can compare it with <code>cedron-lab plugin list</code> when a window and terminal disagree. The full desktop control reference is in <a href="wiki-plugin-api.html#the-plugins-page-in-the-app">The Plugins page in the app</a>.</p>
 </section><section><h2 id="try-the-included-plugins">Try the included plugins</h2>
 <p>A fresh project includes eleven bundled plugins: the stream filters <code>log-alerts</code>, <code>task-list</code> and <code>number-lines</code>, plus the directory-project tools <code>patch-review</code> (unified diff review), <code>json-inspect</code> (JSON and NDJSON inspection), <code>log-summary</code> (severity and issue summaries), <code>template-lab</code> (template rendering, checks and saved templates), <code>changelog-draft</code> (release notes), <code>csv-report</code> (CSV profiles and grouping), <code>workflow-lint</code> (workflow type and cost checks plus bounded dry-runs) and <code>notes-audit</code> (Markdown link, orphan and tag audits). Their source bundles are embedded, so they are ready to run before any local installation.</p>
 <p>Open <strong>Explore examples</strong> to preview bundled directory projects and optional plugins offline, or inspect the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins">catalog</a>. The optional examples cover routing (Fast Smart Reply), release tracking (Release Desk), live monitoring (Agent Map), Git checks (Commit Check), dependency analysis (Change Impact), CI planning (Test Shards), test reduction (Case Reducer), routing puzzles (Route Lab), cellular automata (Cell Studio), incident response (Incident Desk), invoice review, work requests, shift reports, reviewed self-rewrites (Learn Limit), dispatch budgets (Credit Budget) and the multi-file UI/self-evolution showcase (Evolution Lab). The source tree also ships <code>guide.cedr</code> (offline knowledge tool) and <code>desktop-demo.cedr</code> (mock-safe desktop automation), plus directory projects such as <code>demo-project/</code> and <code>evolution-lab/</code>. Try Route Lab with depot A1 and stops J1A9J9, Cell Studio with rule 90 and 8 generations, or Workflow Lint with its bundled sample. Select <strong>Install</strong> to add an optional example to this project.</p>
 <p>These commands run locally without a model or account.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin list
-printf 'ready\nERROR disk full\n' | cedron plugin pipe log-alerts run
-printf '%s\n' '- [ ] Review logs' '- [x] Done' | cedron plugin pipe task-list run
-printf 'alpha\nbeta\n' | cedron plugin pipe number-lines run
-cedron plugin emit on-build cedron passed</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin list
+printf 'ready\nERROR disk full\n' | cedron-lab plugin pipe log-alerts run
+printf '%s\n' '- [ ] Review logs' '- [x] Done' | cedron-lab plugin pipe task-list run
+printf 'alpha\nbeta\n' | cedron-lab plugin pipe number-lines run
+cedron-lab plugin emit on-build cedron passed</code></pre></div>
 <p>The first filter prints <code>Investigate: disk full</code>. The second extracts <code>Review logs</code>. The third numbers the lines starting at 1. The last command sends a custom event to every enabled subscriber in installation-name order. The log plugin prints the passed event text. Your build script supplies the event.</p>
 </section><section><h2 id="one-expression-is-a-plugin">One expression is a plugin</h2>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "shout"
@@ -267,7 +266,7 @@ cedron plugin emit on-build cedron passed</code></pre></div>
     (define (one-based n) (+ n 1))
     (string-append (-&gt; line cedron-lab/append one-based number-&gt;string) " " line)))</code></pre></div>
 </section><section><h2 id="write-a-plugin-by-hand">Write a plugin by hand</h2>
-<p>The <a href="wiki-commit.html">workshop</a> builds a Git commit title checker step by step. This is the finished file. Run <code>cedron plugin new commit-check</code> in a working directory and replace the contents of <code>commit-check.cedr</code> with this form. The workshop explains the language, settings, tests and optional Git integration in detail.</p>
+<p>The <a href="wiki-commit.html">workshop</a> builds a Git commit title checker step by step. This is the finished file. Run <code>cedron-lab plugin new commit-check</code> in a working directory and replace the contents of <code>commit-check.cedr</code> with this form. The workshop explains the language, settings, tests and optional Git integration in detail.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "commit-check"
   (version "0.1.0")
   (setting prefix "")
@@ -298,28 +297,28 @@ cedron plugin emit on-build cedron passed</code></pre></div>
          (string-append "Start with " prefix))
         ((string=? title prefix) "Add a summary after the prefix")
         (else "OK")))))</code></pre></div>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check commit-check.cedr
-cedron plugin try commit-check.cedr check 'Fix login'
-cedron plugin install commit-check.cedr
-cedron plugin set commit-check prefix APP-
-cedron plugin run commit-check check 'Fix login'
-cedron plugin run commit-check check 'APP-42 Fix login'</code></pre></div>
-<p>The trial accepts the first title. The installed copy asks for the configured prefix and accepts the revised title. To return to the defaults, run <code>cedron plugin reset commit-check</code>.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check commit-check.cedr
+cedron-lab plugin try commit-check.cedr check 'Fix login'
+cedron-lab plugin install commit-check.cedr
+cedron-lab plugin set commit-check prefix APP-
+cedron-lab plugin run commit-check check 'Fix login'
+cedron-lab plugin run commit-check check 'APP-42 Fix login'</code></pre></div>
+<p>The trial accepts the first title. The installed copy asks for the configured prefix and accepts the revised title. To return to the defaults, run <code>cedron-lab plugin reset commit-check</code>.</p>
 </section><section><h2 id="session-project-and-global-installations">Session, project and global installations</h2>
-<p>An installation lives in one of three scopes, chosen when you install it. Precedence is <strong>Session &gt; Project &gt; Global &gt; Bundled</strong>. A <strong>session</strong> installation (<code>cedron plugin --session</code>, <code>/plugin --session</code> in the TUI, the Session option in Plugins, or Cedron <code>std/cedron-lab/plugins</code>) is ephemeral: it exists only for the current Cedron run, is never saved into project or global registries, and shadows lower copies for the run. A running GUI, TUI, CLI child, script host or Scheduler worker shares one session directory through <code>CEDRON_PLUGIN_SESSION_DIR</code>, so a session plugin is visible live without restarting Cedron. Unload it with <code>cedron plugin --session unload NAME</code> or <code>/plugin unload NAME</code>, or clear the session with <code>--session clear-session</code>.</p>
-<p>A <strong>project</strong> installation belongs to the project selected by <code>CEDRON_BUNDLE</code>; a <strong>global</strong> installation (<code>cedron plugin --global</code>) draws on the shared registry across projects. On Explore, choose <strong>Project</strong> for per-repository settings or test inputs, <strong>Global</strong> to share one copy across projects, or <strong>Session</strong> for a temporary this-run copy.</p>
+<p>An installation lives in one of three scopes, chosen when you install it. Precedence is <strong>Session &gt; Project &gt; Global &gt; Bundled</strong>. A <strong>session</strong> installation (<code>cedron-lab plugin --session</code>, <code>/plugin --session</code> in the TUI, the Session option in Plugins, or Cedron <code>std/cedron-lab/plugins</code>) is ephemeral: it exists only for the current Cedron run, is never saved into project or global registries, and shadows lower copies for the run. A running GUI, TUI, CLI child, script host or Scheduler worker shares one session directory through <code>CEDRON_PLUGIN_SESSION_DIR</code>, so a session plugin is visible live without restarting Cedron. Unload it with <code>cedron-lab plugin --session unload NAME</code> or <code>/plugin unload NAME</code>, or clear the session with <code>--session clear-session</code>.</p>
+<p>A <strong>project</strong> installation belongs to the project selected by <code>CEDRON_BUNDLE</code>; a <strong>global</strong> installation (<code>cedron-lab plugin --global</code>) draws on the shared registry across projects. On Explore, choose <strong>Project</strong> for per-repository settings or test inputs, <strong>Global</strong> to share one copy across projects, or <strong>Session</strong> for a temporary this-run copy.</p>
 <p>Start with a project installation, or Session for a temporary tool you are building now. Use Global for a personal checker or a reusable tool that does not retain client settings or data. A global installation shares its configuration, state, pending requests and schedule history across projects. A request reviewed in a window uses that window's context.</p>
-<p>The source file or project folder is the package. Check and install compile the hooks. Use try for behavioral checks. The trial uses fresh in-memory data. Install refuses to overwrite an existing name. Use <code>cedron plugin update FILE|DIR</code> with the same name to retain data. Installation uses the active Catalog, including the project chosen by <code>CEDRON_BUNDLE</code>. A local single-file installation lives at <code>&lt;project&gt;/plugins/&lt;name&gt;/manifest.cedr</code>; a local directory project lives under <code>&lt;project&gt;/plugins/&lt;name&gt;/source/</code>. Bundled sources are embedded in Cedron, including bundled directory projects whose <code>plugin.cedr</code> and <code>lib/</code> modules are compiled into the binary. Bundled projects with settings or state keep runtime files such as <code>state.json</code> in <code>&lt;project&gt;/plugins/&lt;name&gt;/</code> while their source stays embedded. A local copy takes precedence. Disable and removal persist per Catalog. <code>cedron plugin restore-defaults</code> restores removed bundled plugins and enables disabled bundled plugins.</p>
+<p>The source file or project folder is the package. Check and install compile the hooks. Use try for behavioral checks. The trial uses fresh in-memory data. Install refuses to overwrite an existing name. Use <code>cedron-lab plugin update FILE|DIR</code> with the same name to retain data. Installation uses the active Catalog, including the project chosen by <code>CEDRON_BUNDLE</code>. A local single-file installation lives at <code>&lt;project&gt;/plugins/&lt;name&gt;/manifest.cedr</code>; a local directory project lives under <code>&lt;project&gt;/plugins/&lt;name&gt;/source/</code>. Bundled sources are embedded in Cedron, including bundled directory projects whose <code>plugin.cedr</code> and <code>lib/</code> modules are compiled into the binary. Bundled projects with settings or state keep runtime files such as <code>state.json</code> in <code>&lt;project&gt;/plugins/&lt;name&gt;/</code> while their source stays embedded. A local copy takes precedence. Disable and removal persist per Catalog. <code>cedron-lab plugin restore-defaults</code> restores removed bundled plugins and enables disabled bundled plugins.</p>
 <p>The default home location is <code>~/.cedron/sessions/agent/.project/plugins/</code>. If <code>CEDRON_PLUGIN_SESSION_DIR</code> overrides the session directory, replace <code>~/.cedron/sessions</code> with that directory. In a window, check the path shown for the active workspace. Saved settings, state and action history are plain text; treat them as private runtime data.</p>
 <h3 id="plugin-versions-fingerprints-and-provenance">Plugin versions, fingerprints and provenance</h3>
 <p>Every plugin has a semantic version declared by <code>(version "...")</code> in its manifest. Versions follow SemVer: <code>MAJOR.MINOR.PATCH</code> with optional dot-separated pre-release identifiers (<code>1.0.0-rc.1</code>) and optional <code>+build</code> metadata; numeric components and numeric pre-release identifiers have no leading zeros; a release outranks a pre-release with the same core, and build metadata alone does not increase precedence. Legacy manifests without a declaration parse as <code>0.1.0</code>. <code>Manifest::version()</code> and <code>Plugin::version()</code> expose the parsed version. The host also computes a deterministic <code>ks-&lt;16 hex&gt;</code> source/bundle fingerprint from the Cedron version module: the exact entry text for single-file plugins, or the canonical dependency fingerprint of the entry plus every sorted supporting path content for directory projects. Any change to a supporting file changes the bundle fingerprint.</p>
-<p>Installed metadata is persisted in <code>state.json</code> as <code>version</code> and <code>fingerprint</code> alongside settings, values, actions and schedule cursors, and recorded in <code>revisions</code> provenance entries whenever <code>update</code>, revision apply or rollback changes the source. Older state files without these fields stay readable: the host derives the version (defaulting to the legacy <code>0.1.0</code>) and bundle fingerprint from the installed source, and migrates the fields on the next successful state save. <code>cedron plugin list</code> prints version and fingerprint columns; <code>cedron plugin show NAME</code> and <code>cedron plugin status NAME</code> print a JSON metadata record (<code>name</code>, <code>version</code>, <code>fingerprint</code>, <code>project</code>, <code>enabled</code>, <code>bundled</code>, <code>inherited</code>, <code>scope</code>, <code>warning</code>, <code>directory</code>, <code>source_path</code>); <code>cedron plugin update FILE|DIR</code> prints the installed version and fingerprint after replacing the bundle. The Plugins page and action review show version and fingerprint metadata.</p>
+<p>Installed metadata is persisted in <code>state.json</code> as <code>version</code> and <code>fingerprint</code> alongside settings, values, actions and schedule cursors, and recorded in <code>revisions</code> provenance entries whenever <code>update</code>, revision apply or rollback changes the source. Older state files without these fields stay readable: the host derives the version (defaulting to the legacy <code>0.1.0</code>) and bundle fingerprint from the installed source, and migrates the fields on the next successful state save. <code>cedron-lab plugin list</code> prints version and fingerprint columns; <code>cedron-lab plugin show NAME</code> and <code>cedron-lab plugin status NAME</code> print a JSON metadata record (<code>name</code>, <code>version</code>, <code>fingerprint</code>, <code>project</code>, <code>enabled</code>, <code>bundled</code>, <code>inherited</code>, <code>scope</code>, <code>warning</code>, <code>directory</code>, <code>source_path</code>); <code>cedron-lab plugin update FILE|DIR</code> prints the installed version and fingerprint after replacing the bundle. The Plugins page and action review show version and fingerprint metadata.</p>
 <p><code>update</code> accepts any valid manifest version because it is an explicit operator action (including manual rollback to older code) and records the previous and new version/fingerprint in state provenance. A self-rewrite revision, by contrast, must carry a <strong>strictly greater</strong> version than the current source; equal or lower versions are rejected. Rollback restores the previous source bundle and therefore its version and fingerprint provenance; it consumes the backup and preserves data.</p>
 <h3 id="updating-an-installed-plugin">Updating an installed plugin</h3>
 <p>For a revision under the same name, edit the source file, check and try it, then update the installation:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check commit-check.cedr
-cedron plugin try commit-check.cedr check 'APP-42 Fix login'
-cedron plugin update commit-check.cedr</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check commit-check.cedr
+cedron-lab plugin try commit-check.cedr check 'APP-42 Fix login'
+cedron-lab plugin update commit-check.cedr</code></pre></div>
 <p><code>update</code> keeps stored data. A newly declared setting starts with its default unless an override is present. Existing overrides survive updates, so reset them deliberately if you want new defaults to take effect. Treat saved keys as a public format: use versioned keys and an explicit migration hook for incompatible changes. Test the old and new sources against a copy of representative data. A code rollback cannot restore overwritten data. Disable the plugin before taking a backup, and keep backup files out of the live registry. Removing an installation archives its state under a hidden timestamped JSON filename in the plugins directory.</p>
 <h3 id="when-the-same-name-exists-in-more-than-one-scope">When the same name exists in more than one scope</h3>
 <p>When the same name exists in multiple scopes the highest-precedence copy is selected: Session over Project over Global over Bundled, even when that copy is disabled or malformed. The registry selects by the presence of the selected copy's manifest, so a disabled, unreadable or invalid copy blocks lower copies rather than falling back to them. A session collision is labeled as a this-run collision; unload the session copy to return to Project or Global. The collision warning names the selection and asks you to remove the higher copy to use the lower one.</p>
@@ -640,16 +639,16 @@ cedron plugin update commit-check.cedr</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p><code>cedron plugin emit TOPIC [ARG ...]</code> is the local producer. It scans enabled installations in name order, uses an explicit <code>(on TOPIC hook)</code> binding when present, and otherwise falls back to a hook named exactly <code>TOPIC</code> (the legacy on-build style). An explicit subscription wins over a same-named hook, and one plugin receives one emission once. Arguments arrive as strings after the hook's arity check; job output is printed to standard output. <code>emit</code> is a direct local dispatch for testing and scripts and does not grant host authority or check a host topic's capability. Host-published events still enforce their permissions. <code>#f</code> is filtered only where a host publisher or <code>pipe</code> asks for abstention; <code>emit</code> prints written values. A failing subscriber stops the sweep. Different subscribers do not share a transaction. Custom topics are inert until emitted.</p>
+<p><code>cedron-lab plugin emit TOPIC [ARG ...]</code> is the local producer. It scans enabled installations in name order, uses an explicit <code>(on TOPIC hook)</code> binding when present, and otherwise falls back to a hook named exactly <code>TOPIC</code> (the legacy on-build style). An explicit subscription wins over a same-named hook, and one plugin receives one emission once. Arguments arrive as strings after the hook's arity check; job output is printed to standard output. <code>emit</code> is a direct local dispatch for testing and scripts and does not grant host authority or check a host topic's capability. Host-published events still enforce their permissions. <code>#f</code> is filtered only where a host publisher or <code>pipe</code> asks for abstention; <code>emit</code> prints written values. A failing subscriber stops the sweep. Different subscribers do not share a transaction. Custom topics are inert until emitted.</p>
 <h3 id="settings-and-configuration">Settings and configuration</h3>
-<p><code>(cedron-lab/setting "key")</code> reads the effective value. Settings are text of at most 4096 bytes and belong to one installation. The manifest default is embedded in the source. Overrides live in <code>state.json</code> and only non-default values are stored. <code>cedron plugin set NAME KEY VALUE</code> changes one declared key. <code>cedron plugin reset NAME</code> removes every override. The management API <code>plugin.configure</code> and the app's <strong>Save settings</strong> replace the override map; omitted keys revert to their defaults. Reads and writes take the installation lock so concurrent edits to different keys merge safely. Unknown keys and oversized values fail without changing saved values. On <code>update</code>, overrides for keys still declared survive, even if the new default differs; a newly declared key starts at its default, and overrides for removed keys are dropped on the next edit. Do not store secrets or credentials in settings.</p>
+<p><code>(cedron-lab/setting "key")</code> reads the effective value. Settings are text of at most 4096 bytes and belong to one installation. The manifest default is embedded in the source. Overrides live in <code>state.json</code> and only non-default values are stored. <code>cedron-lab plugin set NAME KEY VALUE</code> changes one declared key. <code>cedron-lab plugin reset NAME</code> removes every override. The management API <code>plugin.configure</code> and the app's <strong>Save settings</strong> replace the override map; omitted keys revert to their defaults. Reads and writes take the installation lock so concurrent edits to different keys merge safely. Unknown keys and oversized values fail without changing saved values. On <code>update</code>, overrides for keys still declared survive, even if the new default differs; a newly declared key starts at its default, and overrides for removed keys are dropped on the next edit. Do not store secrets or credentials in settings.</p>
 <h3 id="schedules">Schedules</h3>
-<p><code>(every seconds hook)</code> requires a zero-argument hook and a positive integer interval. The first check is due immediately because no timestamp exists yet. A successful scheduled call stores the invocation time; missed intervals coalesce into one call rather than replaying each missed period. A failed call does not save its timestamp, so it remains due on the next pass. Disabled plugins are skipped. <code>cedron plugin tick</code> or <strong>Run due schedules</strong> runs one sweep at the current time; the host also checks schedules during its passes. Each due hook runs under the installation lock, rechecks the timestamp and source, and commits its state changes and new timestamp only on success. With multiple workers, one interval still fires once. An event name such as <code>on-complete</code> only fires when a producer emits it; use <code>run</code> to target a single subscriber.</p>
+<p><code>(every seconds hook)</code> requires a zero-argument hook and a positive integer interval. The first check is due immediately because no timestamp exists yet. A successful scheduled call stores the invocation time; missed intervals coalesce into one call rather than replaying each missed period. A failed call does not save its timestamp, so it remains due on the next pass. Disabled plugins are skipped. <code>cedron-lab plugin tick</code> or <strong>Run due schedules</strong> runs one sweep at the current time; the host also checks schedules during its passes. Each due hook runs under the installation lock, rechecks the timestamp and source, and commits its state changes and new timestamp only on success. With multiple workers, one interval still fires once. An event name such as <code>on-complete</code> only fires when a producer emits it; use <code>run</code> to target a single subscriber.</p>
 <h3 id="state-files-and-limits">State, files and limits</h3>
 <p>Each installation directory contains either the legacy single-file <code>manifest.cedr</code> or a directory project under <code>source/plugin.cedr</code> plus <code>source/lib/...</code> and supporting files, an optional <code>state.json</code>, an optional <code>.disabled</code> marker and, after an update/revision, <code>previous.cedr</code> (single) or a <code>previous/</code> directory (project full bundle). Unrelated files placed in the directory are left in place on removal. The parent plugins directory also holds a lock file <code>.&lt;name&gt;.lock</code> and hidden timestamped archives from removal (<code>previous/</code> archives as <code>.name-STAMP.previous/</code>).</p>
 <p><code>state.json</code> stores <code>settings</code> overrides, <code>values</code> from <code>cedron-lab/get</code> and <code>cedron-lab/put</code>, <code>actions</code> (review records), <code>last</code> schedule timestamps, the installed <code>version</code>/<code>fingerprint</code>, and <code>revisions</code> history entries (<code>time</code>, <code>kind</code> = <code>update</code>/<code>apply</code>/<code>rollback</code>, optional <code>action</code> ID, and <code>previous_version</code>, <code>previous_fingerprint</code>, <code>version</code>, <code>fingerprint</code>). Writes are serialized per plugin and committed together after a successful hook. A failing hook rolls back its staged values, actions and schedule timestamp. Earlier successful <code>pipe</code> lines remain committed because each line is its own transaction. Keys take 1 to 256 bytes; values and action bodies are at most 64 KiB. The serialized state file must stay under 16 MiB. On Unix the state file is created with mode <code>0600</code>, written through a temporary file and renamed atomically. Treat <code>state.json</code>, action history, provenance and backups as plaintext private runtime data; keep secrets out of settings and payloads. <code>disable</code> pauses execution but keeps files; <code>reset</code> restores setting defaults; <code>remove</code> archives <code>state.json</code> and any previous bundle to hidden <code>.name-STAMP.json</code>, <code>.name-STAMP.previous.cedr</code> or <code>.name-STAMP.previous/</code> siblings and deletes the installed manifest/source and disabled marker. A fresh install starts with initial version/fingerprint metadata and no actions or backup. Disable the plugin before taking a backup, and keep backups out of the live registry.</p>
 <h3 id="actions-review-and-delivery">Actions, review and delivery</h3>
-<p><code>cedron-lab/propose</code>, <code>cedron-lab/app</code>, <code>cedron-lab/rewrite</code> and <code>cedron-lab/rewrite-bundle</code> append a pending action to state; each returns an opaque ID. <code>cedron plugin actions NAME</code> prints one JSON object per line, and the Plugins page shows pending requests and the latest ten decided actions. Action fields are <code>id</code>, <code>connector</code>, <code>payload</code>, <code>status</code>, <code>created</code>, <code>decided</code> (null until decided), <code>hook</code> (the hook that queued it), <code>version</code> and <code>fingerprint</code> (installed plugin version and bundle fingerprint when queued), and for revision proposals <code>target_version</code>, <code>target_fingerprint</code>, <code>revision_base</code> (cleared when applied) and, for a complete bundle proposal, <code>revision_files</code> mapping each supporting relative path to its proposed text (an entry-only <code>cedron-lab/rewrite</code> action omits that field and keeps the installed supporting files). Status transitions:</p>
+<p><code>cedron-lab/propose</code>, <code>cedron-lab/app</code>, <code>cedron-lab/rewrite</code> and <code>cedron-lab/rewrite-bundle</code> append a pending action to state; each returns an opaque ID. <code>cedron-lab plugin actions NAME</code> prints one JSON object per line, and the Plugins page shows pending requests and the latest ten decided actions. Action fields are <code>id</code>, <code>connector</code>, <code>payload</code>, <code>status</code>, <code>created</code>, <code>decided</code> (null until decided), <code>hook</code> (the hook that queued it), <code>version</code> and <code>fingerprint</code> (installed plugin version and bundle fingerprint when queued), and for revision proposals <code>target_version</code>, <code>target_fingerprint</code>, <code>revision_base</code> (cleared when applied) and, for a complete bundle proposal, <code>revision_files</code> mapping each supporting relative path to its proposed text (an entry-only <code>cedron-lab/rewrite</code> action omits that field and keeps the installed supporting files). Status transitions:</p>
 <table>
 <thead>
 <tr>
@@ -660,7 +659,7 @@ cedron plugin update commit-check.cedr</code></pre></div>
 <tbody>
 <tr>
 <td><code>pending</code></td>
-<td>Awaiting a person. Approve or reject with <code>cedron plugin approve NAME ID</code> or <code>reject</code>, or the equivalent buttons.</td>
+<td>Awaiting a person. Approve or reject with <code>cedron-lab plugin approve NAME ID</code> or <code>reject</code>, or the equivalent buttons.</td>
 </tr>
 <tr>
 <td><code>approved</code></td>
@@ -688,7 +687,7 @@ cedron plugin update commit-check.cedr</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p><code>cedron plugin deliver NAME ID CONNECTOR</code> (and <strong>Send via HTTPS</strong>) is separate from approval. It requires an API-enabled build, an approved action whose connector matches, and an HTTPS endpoint in the environment variable <code>CEDRON_CONNECTOR_&lt;CONNECTOR&gt;</code> where the connector name is uppercased and <code>-</code> becomes <code>_</code>. The URL must start with <code>https://</code>, be longer than 8 characters and contain no whitespace. Delivery POSTs UTF-8 text with the action ID as <code>Idempotency-Key</code>, a 15-second timeout and redirects disabled. A 2xx response marks <code>delivered</code>; any other result marks <code>uncertain</code>. The <code>cedron-app</code> connector is run by <strong>Run reviewed operation</strong> in the app, not over HTTPS. The <code>cedron-revision</code> connector is reserved for <code>cedron-lab/rewrite</code> and cannot be delivered, and <code>cedron-lab/propose</code> refuses it so plugins cannot spoof revisions. <code>cedron-lab/rewrite</code>, <code>cedron-lab/rewrite-bundle</code> and <code>cedron-lab/app</code> are likewise refused through generic proposal connectors. The management API deliberately omits approve, reject, deliver and remove.</p>
+<p><code>cedron-lab plugin deliver NAME ID CONNECTOR</code> (and <strong>Send via HTTPS</strong>) is separate from approval. It requires an API-enabled build, an approved action whose connector matches, and an HTTPS endpoint in the environment variable <code>CEDRON_CONNECTOR_&lt;CONNECTOR&gt;</code> where the connector name is uppercased and <code>-</code> becomes <code>_</code>. The URL must start with <code>https://</code>, be longer than 8 characters and contain no whitespace. Delivery POSTs UTF-8 text with the action ID as <code>Idempotency-Key</code>, a 15-second timeout and redirects disabled. A 2xx response marks <code>delivered</code>; any other result marks <code>uncertain</code>. The <code>cedron-app</code> connector is run by <strong>Run reviewed operation</strong> in the app, not over HTTPS. The <code>cedron-revision</code> connector is reserved for <code>cedron-lab/rewrite</code> and cannot be delivered, and <code>cedron-lab/propose</code> refuses it so plugins cannot spoof revisions. <code>cedron-lab/rewrite</code>, <code>cedron-lab/rewrite-bundle</code> and <code>cedron-lab/app</code> are likewise refused through generic proposal connectors. The management API deliberately omits approve, reject, deliver and remove.</p>
 <h3 id="ui-surfaces-pages-and-tools">UI surfaces, pages and tools</h3>
 <p>A <code>(page "Title" hook)</code> row becomes a form whose fields are the hook parameter names. A <code>(tool hook "Description")</code> entry is visible to an Scheduler session when plugin tools are available and permissions allow. A live UI is declared as a page bound to a two-argument <code>ui</code> hook; it receives <code>event</code> and <code>value</code> and returns a validated widget tree. See <a href="wiki-plugin-ui-reference.html">Building an interactive Cedron UI</a> for the mount strings (including workspace, panels, windows, desktop, modal, popup, notification and toast), the widget set (text, Markdown, code blocks, sections, collapsible groups, tabs, tables, lists, badges, icons, inline images, progress, charts, inputs, checkbox/toggle/slider/select, buttons, copy, links and layout containers), canvas primitives (rect, circle, path, polygon, text, rotated text, arc, cubic bezier, hit regions, inline pixels and layers), event payloads, refresh timer, budgets and rendering behavior. Native UI, canvas primitives, links and panels do not grant extra capabilities: the hook runs with the same manifest permissions whether invoked by the terminal, an event, a schedule, Scheduler or a surface.</p>
 <h3 id="the-plugins-page-in-the-app">The Plugins page in the app</h3>
@@ -706,7 +705,7 @@ cedron plugin update commit-check.cedr</code></pre></div>
 <li><strong>Review actions</strong> shows each pending action with <strong>Approve</strong> and <strong>Reject</strong>; approved actions show <strong>Apply approved revision</strong> (<code>cedron-revision</code>), <strong>Run reviewed operation</strong> (<code>cedron-app</code>) or <strong>Send via HTTPS</strong> (other connectors). The payload and version/fingerprint provenance are shown as monospace text. <strong>Recent actions</strong> lists the latest ten decided records. Approval records the decision and does not itself send, run or apply anything.</li>
 </ul>
 <h3 id="command-line-reference">Command-line reference</h3>
-<p><code>cedron plugin [--session|--global] COMMAND ...</code> reads the active project chosen by <code>CEDRON_BUNDLE</code> and <code>CEDRON_PLUGIN_SESSION_DIR</code>. <code>--session</code> manages only the ephemeral current-run store, <code>--global</code> manages only the shared registry, and the default view selects Session over Project over Global over Bundled. Either flag may appear before the command or immediately after it (except <code>emit</code>). The CLI prints results to standard output, sends collision warnings to standard error, and exits non-zero on errors. <code>cedron plugin help</code>, <code>-h</code> and <code>--help</code> print the command list. In the TUI, <code>/plugin</code> provides the same commands including <code>/plugin install --session FILE</code>, <code>/plugin run --session NAME HOOK ...</code>, <code>/plugin list --session</code>, <code>/plugin unload NAME</code> and <code>/plugin clear-session</code>.</p>
+<p><code>cedron-lab plugin [--session|--global] COMMAND ...</code> reads the active project chosen by <code>CEDRON_BUNDLE</code> and <code>CEDRON_PLUGIN_SESSION_DIR</code>. <code>--session</code> manages only the ephemeral current-run store, <code>--global</code> manages only the shared registry, and the default view selects Session over Project over Global over Bundled. Either flag may appear before the command or immediately after it (except <code>emit</code>). The CLI prints results to standard output, sends collision warnings to standard error, and exits non-zero on errors. <code>cedron-lab plugin help</code>, <code>-h</code> and <code>--help</code> print the command list. In the TUI, <code>/plugin</code> provides the same commands including <code>/plugin install --session FILE</code>, <code>/plugin run --session NAME HOOK ...</code>, <code>/plugin list --session</code>, <code>/plugin unload NAME</code> and <code>/plugin clear-session</code>.</p>
 <table>
 <thead>
 <tr>
@@ -821,7 +820,7 @@ cedron plugin update commit-check.cedr</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p><code>cedron plugin</code> commands write to <code>&lt;project&gt;/plugins/&lt;name&gt;/</code>; the default home project is <code>~/.cedron/sessions/agent/.project/plugins/</code>, and the Global registry defaults to <code>~/.cedron/sessions/plugins/</code>. <code>CEDRON_PLUGIN_SESSION_DIR</code> replaces <code>~/.cedron/sessions</code>. Session plugins live in the per-run directory named by <code>CEDRON_PLUGIN_SESSION_DIR</code> (or derived from the running host/window when unset). Other environment inputs are <code>CEDRON_BUNDLE</code> for the project selection, <code>CEDRON_CONNECTOR_*</code> for HTTPS delivery and <code>CEDRON_CREDIT_REMAINING_CENTS</code> for the credit gate.</p>
+<p><code>cedron-lab plugin</code> commands write to <code>&lt;project&gt;/plugins/&lt;name&gt;/</code>; the default home project is <code>~/.cedron/sessions/agent/.project/plugins/</code>, and the Global registry defaults to <code>~/.cedron/sessions/plugins/</code>. <code>CEDRON_PLUGIN_SESSION_DIR</code> replaces <code>~/.cedron/sessions</code>. Session plugins live in the per-run directory named by <code>CEDRON_PLUGIN_SESSION_DIR</code> (or derived from the running host/window when unset). Other environment inputs are <code>CEDRON_BUNDLE</code> for the project selection, <code>CEDRON_CONNECTOR_*</code> for HTTPS delivery and <code>CEDRON_CREDIT_REMAINING_CENTS</code> for the credit gate.</p>
 </section><section><h2 id="dispatch-policy">Dispatch policy</h2>
 <p><code>gate-dispatch (charge)</code> runs before claiming queued work, even with no balance. <code>gate-charge (charge remaining)</code> additionally needs a known balance in cents from <code>CEDRON_CREDIT_REMAINING_CENTS</code> or the project's <code>credits.json</code> field <code>remaining_cents</code>. A missing balance skips that hook. The CLI and UI convert its second argument to nonnegative integer cents.</p>
 <p>Return a string or symbol. The strictest decision wins across enabled policies. <code>allow</code> permits normal work, <code>plan</code> limits work to high priority, direct or Scheduler requests, and <code>deny</code> leaves it queued. Invalid policies, unrecognized decisions and malformed configured balances block the claim. Disable a broken plugin to isolate it. The optional credit-budget example keeps limits in a Cedron let expression. Test the boundaries before installing. No default plugin changes dispatch or spends money.</p>
@@ -853,23 +852,23 @@ cedron plugin update commit-check.cedr</code></pre></div>
 <p>Save as <code>handoff.cedr</code>. Use a disposable project for this exercise.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>export CEDRON_BUNDLE="$(mktemp -d)"
 export CEDRON_PLUGIN_SESSION_DIR="$CEDRON_BUNDLE/sessions"
-cedron plugin check handoff.cedr
-cedron plugin try handoff.cedr on-complete A
-cedron plugin install handoff.cedr
-cedron plugin set handoff team Dispatch
-cedron plugin settings handoff
-cedron plugin emit on-complete B
-cedron plugin run handoff count
-cedron plugin tick
-cedron plugin actions handoff</code></pre></div>
+cedron-lab plugin check handoff.cedr
+cedron-lab plugin try handoff.cedr on-complete A
+cedron-lab plugin install handoff.cedr
+cedron-lab plugin set handoff team Dispatch
+cedron-lab plugin settings handoff
+cedron-lab plugin emit on-complete B
+cedron-lab plugin run handoff count
+cedron-lab plugin tick
+cedron-lab plugin actions handoff</code></pre></div>
 <p>The count is one. The trial used fresh in-memory data. Only B appears in the pending report. The count resets when the report is queued, even if the reviewer later rejects it. Use a unique job ID and store a receipt if your event producer can send duplicates. Keep the project path so you can inspect the results. Unset CEDRON_BUNDLE and CEDRON_PLUGIN_SESSION_DIR to return to your usual project.</p>
 <h3 id="review-and-delivery">Review and delivery</h3>
 <p>Open Plugins to inspect the exact request, then approve or reject it. Approval alone sends nothing. For HTTPS delivery, a trusted operator sets the destination in the environment of the app or an API-enabled CLI. Select <strong>Send via HTTPS</strong> on the approved request or use deliver. Replace the example endpoint and ID with your own after checking the destination.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>export CEDRON_CONNECTOR_REPORTS=https://example.invalid/reports
-cedron plugin actions handoff
-cedron plugin approve handoff ID
-cedron plugin deliver handoff ID reports</code></pre></div>
-<p>Use <code>cedron plugin reject handoff ID</code> to decline a pending request. Connector names become uppercase with hyphens mapped to underscores after the CEDRON_CONNECTOR_ prefix. Delivery sends a UTF-8 text POST with the action ID as Idempotency-Key, a 15-second timeout and no redirects. Deduplicate IDs at the receiver. A request moves from approved through sending to delivered or uncertain. If delivery is uncertain or a crash leaves sending behind, automatic retries are disabled and there is no retry command that reopens the action; reconcile with the destination before arranging any external recovery. The <code>cedron-revision</code> reserved connector cannot be delivered and <code>cedron-app</code> operations run through <strong>Run reviewed operation</strong> in the app.</p>
+cedron-lab plugin actions handoff
+cedron-lab plugin approve handoff ID
+cedron-lab plugin deliver handoff ID reports</code></pre></div>
+<p>Use <code>cedron-lab plugin reject handoff ID</code> to decline a pending request. Connector names become uppercase with hyphens mapped to underscores after the CEDRON_CONNECTOR_ prefix. Delivery sends a UTF-8 text POST with the action ID as Idempotency-Key, a 15-second timeout and no redirects. Deduplicate IDs at the receiver. A request moves from approved through sending to delivered or uncertain. If delivery is uncertain or a crash leaves sending behind, automatic retries are disabled and there is no retry command that reopens the action; reconcile with the destination before arranging any external recovery. The <code>cedron-revision</code> reserved connector cannot be delivered and <code>cedron-app</code> operations run through <strong>Run reviewed operation</strong> in the app.</p>
 <p>For app control, declare app and supply an operation from the app's operation catalog. The work-requests example uses this expression inside a hook.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(cedron-lab/app
   (string-append "{\"op\":\"run.start\",\"source\":"
@@ -941,7 +940,7 @@ cedron plugin deliver handoff ID reports</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p>All plugin operations accept an optional <code>scope</code> of <code>session</code>, <code>project</code> or <code>global</code>. Project is the effective view (session copies shadow lower scopes); Session manages only the ephemeral store; Global manages only the shared registry. Manage inherited copies explicitly through Global; mutating an inherited plugin in Project scope fails with a message to switch to Global. Scheduler can author a plugin and install it with <code>{"op":"plugin.install","scope":"session",...}</code>, refresh exports with <code>plugin_catalog()</code> and invoke it immediately; <code>plugin.unload</code> and <code>plugin.remove</code> accept only session scope and never remove project or global copies through this API. The sender supplies the JSON operation through the window's structured dispatcher (<code>cedron app call</code>) or the attached app transport. The management API omits approval, rejection and delivery, and allows removal only for session scope. Approval, revision apply and project/global removal stay in the human Plugins page or explicit CLI commands. Keep review with a person. Access to a general shell carries the authority of its operating-system account.</p>
+<p>All plugin operations accept an optional <code>scope</code> of <code>session</code>, <code>project</code> or <code>global</code>. Project is the effective view (session copies shadow lower scopes); Session manages only the ephemeral store; Global manages only the shared registry. Manage inherited copies explicitly through Global; mutating an inherited plugin in Project scope fails with a message to switch to Global. Scheduler can author a plugin and install it with <code>{"op":"plugin.install","scope":"session",...}</code>, refresh exports with <code>plugin_catalog()</code> and invoke it immediately; <code>plugin.unload</code> and <code>plugin.remove</code> accept only session scope and never remove project or global copies through this API. The sender supplies the JSON operation through the window's structured dispatcher (<code>cedron-lab app call</code>) or the attached app transport. The management API omits approval, rejection and delivery, and allows removal only for session scope. Approval, revision apply and project/global removal stay in the human Plugins page or explicit CLI commands. Keep review with a person. Access to a general shell carries the authority of its operating-system account.</p>
 <h3 id="shipping-a-plugin">Shipping a plugin</h3>
 <p>Keep one folder per plugin with manifest.cedr or <code>plugin.cedr</code> plus supporting files, a README, representative inputs and expected outputs. Test invalid values, repeat events, an empty queue and a disabled installation. Check and try the file or directory project, then install in a fresh project to exercise persistence. Inspect pending actions before connecting a live service. Use update for same-name revisions and retain the previous source or complete bundle for rollback. See the catalog's test.sh for a runnable example. No separate SDK is needed.</p>
 </section><section><h2 id="reviewed-self-rewrites">Reviewed self-rewrites</h2>
@@ -953,24 +952,24 @@ cedron plugin deliver handoff ID reports</code></pre></div>
 <li><code>(cedron-lab/rewrite-bundle files)</code> queues a complete new bundle, so a proposal can add files, change supporting modules or remove files by omitting them.</li>
 </ul>
 <p>The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/learn-limit/manifest.cedr">learn-limit example</a> specializes a classifier from one sample and drops its training hook and rewrite authority. The multi-file <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/evolution-lab">evolution-lab example</a> builds its candidate from <code>(cedron-lab/files)</code>, bumps the entry version, edits a helper, adds <code>lib/generation.cedr</code> and removes <code>notes/scratch.txt</code>:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install learn-limit/manifest.cedr
-cedron plugin run learn-limit run 50       # pass
-cedron plugin run learn-limit train 25     # prints the action ID
-cedron plugin actions learn-limit          # inspect payload and revision_base
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install learn-limit/manifest.cedr
+cedron-lab plugin run learn-limit run 50       # pass
+cedron-lab plugin run learn-limit train 25     # prints the action ID
+cedron-lab plugin actions learn-limit          # inspect payload and revision_base
 # Set ID to the printed value after reviewing the entire candidate.
-cedron plugin approve learn-limit "$ID"
-cedron plugin apply-revision learn-limit "$ID"
-cedron plugin run learn-limit run 50       # review
-cedron plugin previous learn-limit
-cedron plugin rollback learn-limit</code></pre></div>
+cedron-lab plugin approve learn-limit "$ID"
+cedron-lab plugin apply-revision learn-limit "$ID"
+cedron-lab plugin run learn-limit run 50       # review
+cedron-lab plugin previous learn-limit
+cedron-lab plugin rollback learn-limit</code></pre></div>
 <p>The complete bundle form is used the same way:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install evolution-lab
-cedron plugin run evolution-lab evolve 1   # prints the action ID
-cedron plugin actions evolution-lab        # inspect payload, revision_files and targets
-cedron plugin approve evolution-lab "$ID"
-cedron plugin apply-revision evolution-lab "$ID"
-cedron plugin previous-bundle evolution-lab
-cedron plugin rollback evolution-lab</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install evolution-lab
+cedron-lab plugin run evolution-lab evolve 1   # prints the action ID
+cedron-lab plugin actions evolution-lab        # inspect payload, revision_files and targets
+cedron-lab plugin approve evolution-lab "$ID"
+cedron-lab plugin apply-revision evolution-lab "$ID"
+cedron-lab plugin previous-bundle evolution-lab
+cedron-lab plugin rollback evolution-lab</code></pre></div>
 <p>Rules are checked immediately before an action is queued:</p>
 <ul>
 <li>The candidate must differ from the current entry and supporting files.</li>

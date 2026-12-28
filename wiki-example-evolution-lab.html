@@ -53,19 +53,18 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="evolution-lab">Evolution Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">A complete multi-file example project: <code>plugin.cedr</code> imports <code>lib/helpers.cedr</code> and includes <code>lib/views.cedr</code>, while <code>notes/scratch.txt</code> is a removable asset. It demonstrates the richer UI widgets and canvas primitives, inline pixels, offline knowledge and storage reads, the computer binding, and bundle-aware reviewed self-evolution.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check evolution-lab
-cedron plugin try evolution-lab summary
-cedron plugin try evolution-lab guide plugins
-cedron plugin install evolution-lab
-cedron plugin run evolution-lab ui open ''
-cedron plugin run evolution-lab evolve 1      # queues a complete bundle revision
-cedron plugin actions evolution-lab
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check evolution-lab
+cedron-lab plugin try evolution-lab summary
+cedron-lab plugin try evolution-lab guide plugins
+cedron-lab plugin install evolution-lab
+cedron-lab plugin run evolution-lab ui open ''
+cedron-lab plugin run evolution-lab evolve 1      # queues a complete bundle revision
+cedron-lab plugin actions evolution-lab
 # review, approve and apply with the printed ID</code></pre></div>
 <p><code>evolve 1</code> proposes version 0.2.0 with an updated <code>lib/helpers.cedr</code>, a new <code>lib/generation.cedr</code>, and <code>notes/scratch.txt</code> removed. Rollback restores every file of version 0.1.0.</p>
 <section><h2 id="license">License</h2>

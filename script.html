@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/cedron.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
 <link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
-<script defer src="commons.js"></script><script defer src="inverse.js"></script>
+<script defer src="commons.js"></script>
 <style>
 .script-bites{margin:clamp(48px,6vw,96px) 0 clamp(56px,7vw,104px)}
 .script-bites .bite-body{max-width:860px}
@@ -25,25 +25,9 @@
 .script-bites .story-steps>div+div{border-left:1px solid var(--rule);padding-left:22px}
 .script-bites .story-steps h3{font-size:clamp(23px,2.1vw,30px);margin-bottom:10px}
 .script-bites .story-steps p{color:#494944;font-size:15px;line-height:1.55;margin:0}
-.script-bites .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:8px 0 0}
-.script-bites .directory a{border-bottom:0;padding:22px 0 24px}
-.script-bites .directory a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;align-items:start;padding:22px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
-.script-bites .directory a:hover h3{color:var(--action)}
-.script-bites .directory .glyph{grid-row:1 / span 2;width:22px;height:22px;margin-top:6px;border-radius:50%;border:2px solid var(--ink);position:relative}
-.script-bites .directory .glyph::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink)}
-.script-bites .directory .g1{border-radius:0 50% 50% 50%;border-color:var(--coral)}
-.script-bites .directory .g1::after{background:var(--coral);inset:6px}
-.script-bites .directory .g2{border-radius:50% 0 0 0;border-color:var(--ink)}
-.script-bites .directory .g2::after{border-radius:50% 0 0 0;inset:5px}
-.script-bites .directory .g3{border-color:var(--ink);border-radius:0 0 50% 50%}
-.script-bites .directory .g3::after{border-radius:0 50% 50% 50%;background:var(--coral);inset:5px}
-.script-bites .directory h3{font-size:clamp(22px,2vw,29px);line-height:1.05}
-.script-bites .directory p{font-size:15px;line-height:1.5;color:#494944;margin:5px 0 0}
-.script-bites .directory .arrow{grid-column:3;grid-row:1 / span 2;align-self:center;font:20px/1 Arial}
 @media(max-width:760px){
-.script-bites .story-steps,.script-bites .directory{grid-template-columns:1fr}
+.script-bites .story-steps{grid-template-columns:1fr}
 .script-bites .story-steps>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
-.script-bites .directory a{grid-template-columns:26px minmax(0,1fr) auto}
 }
 </style>
 <link rel="stylesheet" href="showcase.css">
@@ -74,11 +58,8 @@
 <summary><span class="num">01</span><span class="bite-title">Solve backward.</span><span class="bite-note">Orbit</span><i class="plus" aria-hidden="true"></i></summary>
 <div class="bite-body">
 <p>Most programs start with an input and calculate an answer. Orbit runs the same expression the other way. Inside <code>o[ ]o</code> an unknown stays symbolic: the engine follows the pipeline, simplifies it, differentiates it, or solves it and hands back the input.</p>
-<div class="specimen"><div class="source-bar">Orbit <span>Live example</span></div>
-<form id="inverse"><label for="goal">Desired output</label><input type="number" id="goal" value="21" required min="-1000000" max="1000000">
-<pre><code>o[(-&gt; x (+ 2) (* 3))]o[
-  (&lt;- <span id="target">21</span>)]o</code></pre>
-<button class="solid" type="submit">Solve for x →</button><output aria-live="polite">x = 5</output></form></div>
+<div class="sample"><figcaption>Orbit · solve backward</figcaption><pre><code>o[(-> x (+ 2) (* 3))]o[(<- 21)]o
+; 5</code></pre></div>
 <p>That is the smallest example. The same interpreter discovers an operator from two examples (<code>o[(discover ?f)]o</code>), keeps systems of equations exact as rationals, checks a proposed answer with <code>(!)</code> and teaches rewrites with <code>(=&gt; pattern replacement)</code>. <code>std/orbit</code> exposes all of it to ordinary functions.</p>
 <p class="bite-more"><span>Harder questions</span><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#beyond">Constraints, discovery, derivatives</a></p>
 </div>
@@ -101,8 +82,7 @@ o[(= (?f 2) 4)
 (slope-at '(expt x 3) 'x 2)      ; derivative at a value: 12
 (orbit-predict '((2 4) (3 9)) 5) ; examples to answer: 25</code></pre>
 <p>Three distinct mechanisms. <code>(solve x y)</code> eliminates unknowns exactly over the rationals and verifies the solution before binding it. <code>(discover ?f)</code> searches for a rule that satisfies every example, then <code>(?f 5)</code> applies it. <code>std/orbit</code> and the <code>std/math</code> derivative expose the same algebra to ordinary functions: a line through two points, a slope, a prediction from examples.</p>
-<p>Nothing in Orbit calls a model or a network, and every result is exact rational arithmetic.</p>
-<p class="bite-more"><span>Read the vocabulary</span><a class="under" href="wiki-orbit.html">Operator reference</a><a class="under" href="wiki-script-reference-complete.html">Complete reference</a></p>
+<p class="bite-more"><span>Read the vocabulary</span><a class="under" href="wiki-script-reference-complete.html">Complete reference</a></p>
 </div>
 </details></li>
 
@@ -131,19 +111,14 @@ o[(= (?f 2) 4)
 <div class="story-steps">
 <div><h3>Terminal</h3><p><code>cedr</code> runs a file, passes arguments as <code>args</code>, pipes a report or starts a REPL. The CLI grants OS capabilities by default; <code>--safe</code> withholds them all.</p></div>
 <div><h3>Cedron Lab plugins</h3><p>Hooks, native panels and Scheduler tools are Cedron. A plugin declares its capabilities, and the same hook answers from the UI and from <code>cedron-lab plugin run</code>.</p></div>
-<div><h3>Browser</h3><p>The WebAssembly build runs the playground, Cedron Lab Lite and the workbench in this tab. No install, no account, the same symbolic engine.</p></div>
+<div><h3>Browser</h3><p>The WebAssembly build runs the playground and Cedron Lab Lite in this tab. No install, no account, the same symbolic engine.</p></div>
 </div>
 <p>The Rust crate is the fourth host. It embeds the same runtime with an empty capability set by default, so the host decides which files, processes and networks a program can reach.</p>
 <p class="bite-more"><span>Reference</span><a class="under" href="wiki-embedding.html">Embed in Rust</a><a class="under" href="wiki-cli.html">Command line</a></p>
 </div>
 </details></li>
 
-<li><details class="bite" id="reference">
-<summary><span class="num">05</span><span class="bite-title">Explore Cedron.</span><span class="bite-note">Spec and reference</span><i class="plus" aria-hidden="true"></i></summary>
-<div class="bite-body">
-<div class="directory"><a href="wiki-script-spec.html"><span class="glyph g0" aria-hidden="true"></span><h3>Language specification</h3><p>Grammar, evaluation rules, Orbit semantics and resource limits.</p><span class="arrow" aria-hidden="true">→</span></a><a href="wiki-script-reference-complete.html"><span class="glyph g1" aria-hidden="true"></span><h3>Complete reference</h3><p>Every form, standard module, CLI option and embedding API.</p><span class="arrow" aria-hidden="true">→</span></a><a href="wiki-cookbook.html"><span class="glyph g2" aria-hidden="true"></span><h3>Cookbook</h3><p>Runnable recipes: globals, graphs, parser combinators, events and more.</p><span class="arrow" aria-hidden="true">→</span></a><a href="wiki-learn.html"><span class="glyph g3" aria-hidden="true"></span><h3>Your first program</h3><p>Start from zero and write a tool with tests.</p><span class="arrow" aria-hidden="true">→</span></a></div>
-</div>
-</details></li>
+
 </ol>
 </nav></main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>

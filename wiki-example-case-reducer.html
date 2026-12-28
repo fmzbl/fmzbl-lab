@@ -53,21 +53,20 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="case-reducer">Case Reducer</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Minimize a failing text fixture. Start from an input known to reproduce a failure. Each trial removes a contiguous block of lines. Keep the deletion when the same failure remains. Otherwise test the next block and eventually shrink the block size to one line. The result is locally minimal under single-line deletion when the reproducer is deterministic.</p>
 <section><h2 id="in-cedron">In Cedron</h2>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install case-reducer/manifest.cedr
-cedron plugin run case-reducer start "$(cat case-reducer/input.txt)"
-cedron plugin run case-reducer status
-cedron plugin run case-reducer candidate</code></pre></div>
-<p>The first candidate is empty. Run your reproducer on it. Use <code>cedron plugin run case-reducer verdict 1 pass</code> with the actual step number. Use fail only for the target failure. Repeat with the next step and candidate. A stale step is rejected. On done, read <code>cedron plugin run case-reducer best</code>. Scheduler can read status, candidate and best and record verdicts. Starting a new reduction replaces the current one. State is local plaintext. Use one installation per simultaneous reduction.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install case-reducer/manifest.cedr
+cedron-lab plugin run case-reducer start "$(cat case-reducer/input.txt)"
+cedron-lab plugin run case-reducer status
+cedron-lab plugin run case-reducer candidate</code></pre></div>
+<p>The first candidate is empty. Run your reproducer on it. Use <code>cedron-lab plugin run case-reducer verdict 1 pass</code> with the actual step number. Use fail only for the target failure. Repeat with the next step and candidate. A stale step is rejected. On done, read <code>cedron-lab plugin run case-reducer best</code>. Scheduler can read status, candidate and best and record verdicts. Starting a new reduction replaces the current one. State is local plaintext. Use one installation per simultaneous reduction.</p>
 </section><section><h2 id="automatic-trials">Automatic trials</h2>
-<p>The optional Cedron helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>fres</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>). No Cedron installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres case-reducer/reduce.cedr case-reducer/input.txt mismatch -- \
+<p>The optional Cedron helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>cedr</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>). No Cedron installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr case-reducer/reduce.cedr case-reducer/input.txt mismatch -- \
   sh -c 's=$(cat); case "$s" in *OPEN*CLOSE*) echo mismatch &gt;&amp;2; exit 7;; *) exit 0;; esac'</code></pre></div>
 <p>The output matches expected.txt. Use a separate output path to preserve the original. Cedron strings are UTF-8 text; the helper rejects NUL and inputs larger than 65,536 bytes. Unlike shell command substitution, the helper keeps trailing newlines. A very long fixture or slow command can exceed the process and invocation limits. Source: <code>reduce.cedr</code>.</p>
 </section><section><h2 id="license">License</h2>

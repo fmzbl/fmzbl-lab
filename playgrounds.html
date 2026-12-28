@@ -69,8 +69,8 @@
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main">
 <section class="mast showcase"><div><h1>Playgrounds</h1>
-<p class="intro">Start with two examples. Cedron finds a power that fits them and predicts the next result. Switch pairs here or edit the program in your browser.</p>
-<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Edit the examples →</a><a class="under" href="agent.html#workspace">Open a project</a></div></div>
+<p class="intro">Cedron runs in your browser. Give it two examples and it finds the rule that fits them; then edit the program and try your own.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Open the playground →</a><a class="under" href="agent.html#workspace">Open a project</a></div></div>
 <figure class="tryout" data-demo="orbit">
 <figcaption>Orbit · Discover a function</figcaption>
 <div aria-live="polite" aria-atomic="true">
@@ -84,60 +84,30 @@
 </figure>
 </section>
 
-<section class="band detail prove">
-<div><h2>Solve backward with Orbit.</h2>
-<p>Orbit keeps expressions symbolic. Inside <code>o[ ]o</code> it follows a pipeline, expands it, solves constraints for the unknowns and runs the whole thing backward. Give the pipeline the output 21 and it finds 5.</p>
-<a class="under" href="cedron.html#orbit">Try Orbit live</a></div>
-<div class="specimen"><div class="source-bar">Orbit</div>
-<pre><code>o[(-&gt; x (+ 2) (* 3))]o
-; (* (+ x 2) 3)
-
-o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o
-; 5
-
-o[(= (+ x y) 10)]o[(= (- x y) 4)]o
-; ((x 7) (y 3))  after (solve x y)</code></pre>
-</div>
-</section>
-
 <section class="band"><h2>Choose a starting point</h2>
 <div class="directory">
-<a href="cedron.html#play"><h3><span>Solve</span>Orbit and scripts</h3><p>Solve equations, expand a rewrite rule, discover an expression from examples or run a whole program.</p></a>
 <a href="cedron.html#play"><h3><span>Write</span>Script editor</h3><p>Pick a preset, edit the source and run it in the WebAssembly runtime. Download the .cedr file when it works.</p></a>
 <a href="cedron.html?mode=workflow#play"><h3><span>Check</span>Typed AI workflows</h3><p>Inspect a prompt tree, validate its types and cost, and run its deterministic gate without calling a model.</p></a>
 <a href="cedron.html?mode=visual#play"><h3><span>Render</span>Visual apps</h3><p>Edit a program that returns a JSON interface and interact with the metrics, panels and actions it produces.</p></a>
 <a href="agent.html#workspace"><h3><span>Build</span>Project editor</h3><p>Work across multiple files, run programs, preview an app document and export the project.</p></a>
-<a href="multiverse.html"><h3><span>Chat</span>Local chat</h3><p>Download an optional model and compare responses from three roles, without an account.</p></a>
 </div></section>
 
-<section class="band"><h2>What you can do here</h2>
-<div class="range">
-<div><h3><span>Orbit</span>Work backward.</h3><p>Keep unknowns symbolic through a pipeline, expand it, then solve or check constraints. Rewrite rules and operator discovery search for an expression that matches your examples.</p><a class="under" href="wiki-orbit.html">Orbit guide</a></div>
-<div><h3><span>Workflows</span>Type the route.</h3><p>A typed AI workflow is a checked tree of prompts. See the route a prompt takes, validate its types and cost, then run the local gate to confirm the result.</p><a class="under" href="wiki-workflows.html">Typed workflows</a></div>
-<div><h3><span>Interface</span>Program the screen.</h3><p>Return a JSON document with metrics and actions. The preview renders it and sends clicks back to your program as events, so one file is both logic and interface.</p><a class="under" href="wiki-example-release-desk.html">Release panel example</a></div>
-<div><h3><span>Receipts</span>Check the result.</h3><p>Every proof receipt pairs a real .cedr file and its SHA-256 hash with exact inputs and expected output, run in the browser or with the cedr command.</p><a class="under" href="proofs.html">Proof receipts</a></div>
-</div>
-</div></section>
-
-<section class="band"><h2>Explore working examples</h2>
+<section class="band"><h2>Things to run</h2>
 <div class="directory">
+<a href="orbit.html"><h3>Orbit</h3><p>The symbolic operator: follow, invert, solve, differentiate, discover and find a counterexample.</p></a>
 <a href="pantry.html"><h3>Pantry</h3><p>Split a delivery across food pantries and see how many boxes would cover every location.</p></a>
-<a href="proofs.html"><h3><span>Run</span>Test bench</h3><p>Compare real outputs against saved expectations, in the browser and on the command line.</p></a>
-<a href="plugins.html"><h3><span>Build</span>Plugin workshop</h3><p>Build a commit title guard as a Cedron plugin and install it in a project.</p></a>
-<a href="wiki-catalog.html"><h3><span>Pick</span>Plugin catalog</h3><p>30 working plugins: commit checks, release desks, log summaries, route optimizers, a cellular automaton studio.</p></a>
-<a href="inspect.html"><h3><span>Read</span>Plugin inspector</h3><p>Read a plugin manifest, its hooks and capabilities before you install it.</p></a>
-<a href="wiki-recipes.html"><h3><span>Copy</span>Code examples</h3><p>Four short references: a typed AI workflow, a visual app, a commit hook and a panel hook.</p></a>
-<a href="wiki-library.html"><h3><span>Look up</span>Documentation index</h3><p>The full wiki, reference and specification behind every example.</p></a>
+<a href="proofs.html"><h3>Proof receipts</h3><p>Compare real outputs against saved expectations, in the browser and on the command line.</p></a>
+<a href="inspect.html"><h3>Plugin inspector</h3><p>Read a plugin manifest, its hooks and capabilities before you install it.</p></a>
 </div></section>
 
 <section class="band"><h2>Start from the source.</h2>
 <div class="range">
 <div><h3><span>Language</span>Specification</h3><p>Grammar, evaluation rules, Orbit state and runtime limits.</p><a class="under" href="wiki-script-spec.html">Read the spec</a></div>
 <div><h3><span>Reference</span>Complete reference</h3><p>Syntax, modules, procedures and embedding APIs.</p><a class="under" href="wiki-script-reference-complete.html">Open the reference</a></div>
-<div><h3><span>Orbit</span>Orbit reference</h3><p>Stages, constraints, rewrites, normalization and discovery.</p><a class="under" href="wiki-orbit.html">Open Orbit</a></div>
-<div><h3><span>Check</span>Compatibility</h3><p>How language versions and runtimes agree on behavior.</p><a class="under" href="wiki-script-compatibility.html">Read compatibility</a></div>
+<div><h3><span>Orbit</span>Orbit guide</h3><p>Stages, constraints, rewrites, normalization and discovery.</p><a class="under" href="wiki-orbit.html">Open Orbit</a></div>
+<div><h3><span>Look up</span>Documentation index</h3><p>The full wiki, reference and specification behind every example.</p><a class="under" href="wiki-library.html">Open the index</a></div>
 </div>
-</div></section>
+</section>
 </main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
 </body></html>

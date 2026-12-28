@@ -53,18 +53,17 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="changelog-draft">Changelog Draft</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Turn conventional commit lines or Markdown bullets into grouped release notes. Sections are Added, Changed, Fixed, Security and Other; duplicates are removed and input order is preserved within each section.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check changelog-draft
-cedron plugin try changelog-draft draft "$(cat changelog-draft/input.txt)"
-cedron plugin install changelog-draft
-cedron plugin set changelog-draft version v1.2.0
-cedron plugin set changelog-draft date 2026-12-21
-cedron plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check changelog-draft
+cedron-lab plugin try changelog-draft draft "$(cat changelog-draft/input.txt)"
+cedron-lab plugin install changelog-draft
+cedron-lab plugin set changelog-draft version v1.2.0
+cedron-lab plugin set changelog-draft date 2026-12-21
+cedron-lab plugin run changelog-draft draft "$(cat changelog-draft/input.txt)"</code></pre></div>
 <p>Conventional prefixes (<code>feat</code>, <code>fix</code>, <code>docs</code>, <code>chore</code>, <code>security</code>, <code>perf</code>, <code>refactor</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>style</code>, <code>revert</code>) map to sections, optional <code>(scope)</code> is kept in parentheses and <code>!</code> adds a <code>**BREAKING**</code> marker. Plain bullets or text go to Other. Blank lines, comments beginning <code>#</code> and fence lines are skipped. <code>version</code> defaults to <code>Unreleased</code>; <code>date</code> is empty by default and both must be single-line settings.</p>
 <p>The plugin has no capabilities and does not inspect Git history, edit files or call a model. Supply output from <code>git log</code>, a file or a form. <code>input.txt</code> and <code>expected.txt</code> hold the sample draft. Directory project layout: <code>plugin.cedr</code> imports <code>lib/parse.cedr</code> and <code>lib/render.cedr</code>.</p>
 <section><h2 id="license">License</h2>

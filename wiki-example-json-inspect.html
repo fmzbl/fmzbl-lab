@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="json-inspect">JSON Inspect</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Validate JSON or newline-delimited JSON and inspect its shape without leaving Cedron. The strict parser accepts RFC 8259 numbers (including fractions and exponents), escapes, surrogate pairs, nested objects and arrays.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check json-inspect
-cedron plugin try json-inspect inspect "$(cat json-inspect/input.txt)"
-cedron plugin try json-inspect required "$(cat json-inspect/input.txt)" 'id, name, owner, email'
-cedron plugin install json-inspect</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check json-inspect
+cedron-lab plugin try json-inspect inspect "$(cat json-inspect/input.txt)"
+cedron-lab plugin try json-inspect required "$(cat json-inspect/input.txt)" 'id, name, owner, email'
+cedron-lab plugin install json-inspect</code></pre></div>
 <p><code>inspect</code> first tries the complete input as one JSON value. If that fails and the input has several nonblank lines, it validates each line as NDJSON and aggregates record and field counts. Errors include line and column. Duplicate object keys are reported instead of silently hidden. <code>required</code> checks that a root object contains every comma- or whitespace-separated key and lists missing and extra keys.</p>
 <p>The plugin has no capabilities and never reads files or calls a model. It reports shape and counts, not a full JSON Schema validator. Directory project layout: <code>plugin.cedr</code> imports <code>lib/json.cedr</code> (the parser) and <code>lib/report.cedr</code> (summaries and checks). <code>input.txt</code> and <code>expected.txt</code> hold the sample report.</p>
 <section><h2 id="license">License</h2>

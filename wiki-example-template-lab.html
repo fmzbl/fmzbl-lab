@@ -53,20 +53,19 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="template-lab">Template Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Render and check <code>{{variable}}</code> prompt or message templates, and optionally keep reusable templates in plugin state. Variables arrive as <code>key=value</code> lines.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check template-lab
-cedron plugin try template-lab render "$(cat template-lab/input.txt)" "$(cat template-lab/vars.txt)"
-cedron plugin try template-lab check "$(cat template-lab/input.txt)" 'name=Ada
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check template-lab
+cedron-lab plugin try template-lab render "$(cat template-lab/input.txt)" "$(cat template-lab/vars.txt)"
+cedron-lab plugin try template-lab check "$(cat template-lab/input.txt)" 'name=Ada
 extra=1'
-cedron plugin install template-lab
-cedron plugin run template-lab save welcome "$(cat template-lab/input.txt)"
-cedron plugin run template-lab list
-cedron plugin run template-lab load welcome</code></pre></div>
+cedron-lab plugin install template-lab
+cedron-lab plugin run template-lab save welcome "$(cat template-lab/input.txt)"
+cedron-lab plugin run template-lab list
+cedron-lab plugin run template-lab load welcome</code></pre></div>
 <p><code>render</code> refuses templates with missing variables or unclosed <code>{{</code> braces and otherwise substitutes values. A placeholder may also be an arithmetic expression over the key=value variables, such as <code>{{qty * price}}</code>, which is parsed and evaluated exactly with Orbit (fractions stay exact); <code>check</code> lists the variables an expression depends on as used. <code>check</code> reports used, missing and unused variables and the exact status. Use <code>expected.txt</code> for the rendered sample and <code>expected_check.txt</code> for the incomplete check sample.</p>
 <p>Saved templates require <code>(capability state)</code>. <code>save</code> validates a 1-64 character name (<code>letters</code>, digits, <code>_</code>, <code>-</code>) and a template up to 16 KiB, stores it in this installation's private state and updates an index. <code>load</code> reads one by name; <code>list</code> prints saved names. State is plaintext runtime data shared by a Global installation, so do not save secrets. Rendering and checking need no model call and read no files. Directory project layout: <code>plugin.cedr</code> imports <code>lib/templates.cedr</code> (using embedded <code>std/template</code>) and <code>lib/report.cedr</code>.</p>
 <section><h2 id="license">License</h2>

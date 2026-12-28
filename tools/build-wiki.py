@@ -44,8 +44,8 @@ groups = {
                       ('plugin-api','Plugin API'), ('framework','Hooks and events'), ('panels','Native panels'),
                       ('config-script','Script configuration'), ('core','Core API'), ('graphics','Graphics')],
     'Quick links': [('agent.html','Cedron Lab Lite'), ('handbook.html','Command handbook'), ('cedron.html#play','Playground'),
-                    ('plugins.html','Plugin workshop'), ('wiki-recipes.html','Examples'), ('inspect.html','Plugin triage'),
-                    ('museum.html','Debugging exhibits'), ('versions.html','Releases')],
+                    ('plugins.html','Plugin workshop'), ('wiki-recipes.html','Examples'), ('inspect.html','Plugin inspector'),
+                    ('versions.html','Releases')],
 }
 pages = {key:(group,title) for group, entries in groups.items() for key,title in entries if '.html' not in key}
 sources = {}

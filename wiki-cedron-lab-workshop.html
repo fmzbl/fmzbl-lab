@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
 <article><h1 id="build-a-plugin-you-can-use-on-your-next-commit">Build a plugin you can use on your next commit</h1>
@@ -301,7 +300,7 @@ cedron-lab plugin reset commit-check</code></pre></div>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>#!/bin/sh
 set -eu
 title=$(sed -n '1p' "$1")
-answer=$("${FRESCO:-cedron-lab}" plugin run commit-check check "$title")
+answer=$("${CEDRON_BIN:-cedron-lab}" plugin run commit-check check "$title")
 if [ "$answer" != OK ]; then
     printf '%s\n' "$answer" &gt;&amp;2
     exit 1

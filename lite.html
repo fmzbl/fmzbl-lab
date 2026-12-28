@@ -23,24 +23,9 @@
 .lite-bites .lite-models li+li{border-left:1px solid var(--rule);padding-left:18px}
 .lite-bites .lite-models strong{display:block;font-size:clamp(21px,1.8vw,27px);line-height:1.1;letter-spacing:-.03em}
 .lite-bites .lite-models span{display:block;margin-top:5px;font:11px/1.5 var(--mono);color:#62625c}
-.lite-bites .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:8px 0 0}
-.lite-bites .directory a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;align-items:start;padding:22px 0 24px;color:inherit;text-decoration:none}
-.lite-bites .directory a:hover h3{color:var(--action)}
-.lite-bites .directory .glyph{grid-row:1 / span 2;width:22px;height:22px;margin-top:6px;border-radius:50%;border:2px solid var(--ink);position:relative}
-.lite-bites .directory .glyph::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink)}
-.lite-bites .directory .g1{border-radius:0 50% 50% 50%;border-color:var(--coral)}
-.lite-bites .directory .g1::after{background:var(--coral);inset:6px}
-.lite-bites .directory .g2{border-radius:50% 0 0 0;border-color:var(--ink)}
-.lite-bites .directory .g2::after{border-radius:50% 0 0 0;inset:5px}
-.lite-bites .directory .g3{border-radius:0 0 50% 50%;border-color:var(--ink)}
-.lite-bites .directory .g3::after{border-radius:0 50% 50% 50%;background:var(--coral);inset:5px}
-.lite-bites .directory h3{font-size:clamp(22px,2vw,29px);line-height:1.05}
-.lite-bites .directory p{font-size:15px;line-height:1.5;color:#494944;margin:5px 0 0}
-.lite-bites .directory .arrow{grid-column:3;grid-row:1 / span 2;align-self:center;font:20px/1 Arial}
 @media(max-width:760px){
-.lite-bites .lite-models,.lite-bites .directory{grid-template-columns:1fr}
+.lite-bites .lite-models{grid-template-columns:1fr}
 .lite-bites .lite-models li+li{border-left:0;border-top:1px solid var(--rule);padding-left:0}
-.lite-bites .directory a{grid-template-columns:26px minmax(0,1fr) auto}
 }
 </style>
 <link rel="stylesheet" href="showcase.css">
@@ -85,11 +70,11 @@
 <summary><span class="num">02</span><span class="bite-title">See what the program draws.</span><span class="bite-note">Visual previews</span><i class="plus" aria-hidden="true"></i></summary>
 <div class="bite-body">
 <p>A Cedron file can return an interface: metrics, panels, actions and charts as JSON with <code>std/json</code>. Cedron Lab Lite renders it next to the source and sends every click or form value back to the program as data. Change a line, preview again.</p>
-<div class="sample"><figcaption>visual-app.cedr, rendered</figcaption><pre><code>(import "std/json")
+<div class="sample"><figcaption>visual-app.cedr</figcaption><pre><code>(import "std/json")
 (json-encode
-  (json-parse "{"title":"Release checks",
-    "metrics":[{"label":"Tests","value":"42 / 42"}],
-    "actions":[{"id":"rerun","label":"Run checks"}]}"))</code></pre></div>
+  (json-parse "{\"title\":\"Release checks\",
+    \"metrics\":[{\"label\":\"Tests\",\"value\":\"42 / 42\"}],
+    \"actions\":[{\"id\":\"rerun\",\"label\":\"Run checks\"}]}"))</code></pre></div>
 <p>It is the same idea as a Cedron Lab desktop page: plain data out of a program, drawn natively by the host. The JSON document runs anywhere; only the host that draws it changes.</p>
 <p class="bite-more"><span>More to read</span><a class="under" href="wiki-recipes.html">Visual app recipe</a><a class="under" href="cedron-lab.html">Cedron Lab for desktop</a></p>
 </div>
@@ -105,16 +90,11 @@
 <li><strong>Full</strong> <span>Qwen2.5-1.5B · 986 MB</span></li>
 </ul>
 <p>The workspace adds review and repair modes, a workflow tree preview and a run ledger that records each local run at $0.00. During the download you can keep editing; the model loads into the page when it is ready.</p>
-<p class="bite-more"><span>Compare</span><a class="under" href="multiverse.html">Local model chat</a><a class="under" href="agent.html">Cedron Lab Lite</a></p>
+<p class="bite-more"><span>Open the workspace</span><a class="under" href="agent.html">Cedron Lab Lite</a></p>
 </div>
 </details></li>
 
-<li><details class="bite" id="explore">
-<summary><span class="num">04</span><span class="bite-title">Explore Cedron Lab Lite.</span><span class="bite-note">Where to go</span><i class="plus" aria-hidden="true"></i></summary>
-<div class="bite-body">
-<div class="directory"><a href="agent.html"><span class="glyph g0" aria-hidden="true"></span><h3>Browser workspace</h3><p>Open the editor with the sample project or your saved files.</p><span class="arrow" aria-hidden="true">→</span></a><a href="multiverse.html"><span class="glyph g1" aria-hidden="true"></span><h3>Local model chat</h3><p>One question, three roles, one device.</p><span class="arrow" aria-hidden="true">→</span></a><a href="cedron-lab.html"><span class="glyph g2" aria-hidden="true"></span><h3>Cedron Lab for desktop</h3><p>Projects, plugins and agents in the full workspace.</p><span class="arrow" aria-hidden="true">→</span></a><a href="cedron.html#play"><span class="glyph g3" aria-hidden="true"></span><h3>Playground</h3><p>Run one script without creating a project.</p><span class="arrow" aria-hidden="true">→</span></a></div>
-</div>
-</details></li>
+
 </ol>
 </nav></main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>

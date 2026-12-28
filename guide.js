@@ -38,38 +38,6 @@ function markChapter() {
 markChapter()
 addEventListener('scroll', markChapter, {passive:true})
 
-const lab = document.querySelector('#lab')
-if (lab) {
-  const advance = (row, matrix) => row.map((_, column) =>
-    row.reduce((sum, value, i) => sum + value * matrix[i][column], 0))
-  function forecast() {
-    let hours = Number(lab.elements.hours.value)
-    const recovery = Number(lab.elements.recovery.value) / 100
-    let matrix = [[.97, .03, 0], [.2, .7, .1], [recovery, 0, 1 - recovery]]
-    let row = [1, 0, 0]
-    document.querySelector('#rate').value = lab.elements.recovery.value + '%'
-    document.querySelector('#matrix').textContent =
-      'Final row (' + recovery.toFixed(2) + ' 0.00 ' + (1 - recovery).toFixed(2) + ')'
-    while (hours > 0) {
-      if (hours % 2) row = advance(row, matrix)
-      hours = Math.floor(hours / 2)
-      if (hours) matrix = matrix.map(r => advance(r, matrix))
-    }
-    const labels = ['Healthy', 'Degraded', 'Offline']
-    const bars = lab.querySelectorAll('.meter i')
-    document.querySelector('#distribution').replaceChildren(...row.map((value, i) => {
-      bars[i].style.width = (100 * value) + '%'
-      const label = document.createElement('span')
-      label.textContent = labels[i] + ' ' + (100 * value).toFixed(2) + '%'
-      return label
-    }))
-  }
-  lab.hidden = false
-  lab.addEventListener('input', forecast)
-  lab.addEventListener('reset', () => requestAnimationFrame(forecast))
-  forecast()
-}
-
 const trial = document.querySelector('#trial')
 if (trial) {
   const title = trial.querySelector('input')

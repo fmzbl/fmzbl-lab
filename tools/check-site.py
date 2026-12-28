@@ -59,8 +59,6 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     for name in docs:
-        if name in {"learn.html", "recipes.html"}:
-            continue
         page.goto(base + name)
         page.evaluate('document.fonts.ready')
         for width in [320, 390, 760, 851, 1280]:

@@ -53,13 +53,12 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="test-shards">Test Shards</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Plan 1–32 CI workers using measured durations. Provide one line per test with a positive integer duration in milliseconds, a space and a test name. Test names may contain spaces. Use LF line endings.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin try test-shards/manifest.cedr plan 2 "$(cat test-shards/input.txt)"</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin try test-shards/manifest.cedr plan 2 "$(cat test-shards/input.txt)"</code></pre></div>
 <p>The sample's total is 1100 ms. Worker 1 gets 600 ms and worker 2 gets 500 ms. Jobs are sorted longest first. Equal durations preserve input order. Each job goes to the worker with the least assigned time, breaking ties by worker number. Repeated rows represent separate jobs. An unused worker has a zero load.</p>
 <p>Use a recent successful run for timings. This is a heuristic for independent tests with comparable workers. Shared setup and contention can change actual times. It returns a plan and never executes test names. For large suites plan groups of tests together to keep inputs and runtime bounded.</p>
 <section><h2 id="license">License</h2>

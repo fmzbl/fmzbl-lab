@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron integration</div>
 <article><h1 id="cedron-ai-in-cedron-lab">Cedron AI in Cedron Lab</h1>
@@ -100,7 +99,7 @@ cedron-lab ai check program.cedr</code></pre></div>
           ([Ok] value value)
           ([Failed] unused "unavailable")))</code></pre></div>
 <p>Inside <code>__</code>, text is literal data, products/sums/functions are structurally checked, and equations require checked certificates. The pure core has bounded normalization and proof work; its rules do not justify rearranging model calls or active invariants. Named effectful contracts assume semantic content; cost floors can refute ceilings but do not certify upper bounds. See <a href="wiki-cedron-guide.html">the Cedron AI reference</a>.</p>
-<p>Loki uses <code>loki check</code> to verify host capabilities and check all its sources, including imported contracts. Repairs and diagnostics use the same selected host (<code>LOKI_FRESCO</code>, adjacent release binary, then PATH).</p>
+<p>Loki uses <code>loki check</code> to verify host capabilities and check all its sources, including imported contracts. Repairs and diagnostics use the same selected host (<code>CEDRON_BIN</code>, adjacent release binary, then PATH).</p>
 <p><code>CEDRON_AI_KNOWLEDGE</code> optionally attaches the linked library's Markdown reference, including the type guide and category paper. It is compiled at build time, so source updates require rebuilding Cedron Lab. Rendered PDFs and HTML are local documentation and are not added to model prompts. The toggle remains off by default, with a per-conversation override.</p>
 <p>The integrated editor uses direct mode by default: each quoted prompt receives exactly one tool agent that can inspect the launch directory and perform requested file edits and commands after the run-level authority gate — a native Claude agent when the selected model is the Claude CLI, a single node-scoped Conductor agent on every other backend. A routing form chooses that same execution path with its local model for every prompt beneath it. <code>/orchestration on</code> gives each prompt a full Cedron Lab pipeline agent instead; <code>/orchestration off</code> returns to direct mode. The non-interactive CLI is completion-only by default: <code>--allow-tools</code> enables direct tool agents, and adding <code>--orchestration</code> selects the pipeline. <code>--dry</code> performs no model work and needs no permission.</p>
 <p><code>/orchestration</code> is no longer a setting on runs alone. It is one stance the host adopts, and it also changes what a <strong>chat</strong> is: in orchestration mode a typed line is composed into a Cedron program rather than answered, and the program is registered as a queued run. The reason is cost readability — a program states its price on the page, an agent discovers it by running. <code>CEDRON_ORCHESTRATION = true</code> in the config makes the stance the default, and every child process inherits it.</p>

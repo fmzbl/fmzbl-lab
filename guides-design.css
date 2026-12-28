@@ -85,7 +85,6 @@ body:has(.guide-shell) :focus-visible, body:has(.script-guide) :focus-visible {
 .script-guide { width: min(1440px, 89%); margin: 0 auto; }
 .script-hero { position: relative; min-height: 600px; padding: clamp(84px, 11vw, 160px) 34% 78px 0; border-bottom: 1px solid var(--guide-ink); isolation: isolate; }
 .script-hero::after { content: ""; position: absolute; width: min(27vw, 360px); aspect-ratio: 1; right: 2%; top: 50%; transform: translateY(-50%); background: url("assets/lab-tiles.svg") center / contain no-repeat; z-index: -1; }
-.script-kicker { color: #b33725; margin: 0 0 24px; font: 11px/1.5 PlexMono, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .script-hero h1 { max-width: 12ch; margin: 0; font-size: clamp(62px, 10vw, 142px); line-height: .84; letter-spacing: -.075em; font-weight: 500; text-wrap: balance; }
 .script-hero .lede { max-width: 54ch; margin: 28px 0 0; color: #393833; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.45; }
 .script-hero .hero-actions { margin-top: 34px; display: flex; gap: 12px 23px; flex-wrap: wrap; align-items: center; }
@@ -102,25 +101,17 @@ body:has(.guide-shell) :focus-visible, body:has(.script-guide) :focus-visible {
 .script-example pre { grid-column: 2; grid-row: 1 / span 4; align-self: start; min-width: 0; max-width: 100%; overflow: auto; margin: 0; padding: 19px; background: #1d1d1b; border-left: 3px solid var(--guide-red); color: var(--guide-paper); font: 12px/1.7 PlexMono, monospace; }
 .script-example pre code { font: inherit; }
 .script-example p:last-child { grid-column: 2; max-width: none; align-self: start; font-size: 13px; }
-.script-example code, .script-guide .fs-inline { font-family: PlexMono, monospace; }
+.script-example code { font-family: PlexMono, monospace; }
 .script-guide :is(.script-playground, .fs-example) { min-width: 0; max-width: none; border: 0; border-top: 1px solid var(--guide-ink); border-radius: 0; background: transparent; padding: 25px 0 36px; margin: 0; }
 .script-playground { display: grid; grid-template-columns: minmax(200px, .62fr) minmax(0, 1.38fr); gap: 20px 44px; align-items: start; }
 .script-playground .playground-copy { grid-column: 1; }
 .script-playground .playground-copy h3 { margin: 0 0 12px; font-size: clamp(26px, 3vw, 40px); line-height: .98; letter-spacing: -.05em; font-weight: 500; }
 .script-playground .playground-copy p { margin: 0; max-width: 39ch; color: #4c4a45; font-size: 15px; }
-.playground-controls { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 16px; }
-.playground-controls label { display: grid; gap: 6px; color: var(--guide-muted); font: 10px/1.4 PlexMono, monospace; text-transform: uppercase; }
-.playground-controls input { width: 100%; min-width: 0; border: 1px solid var(--guide-rule); background: #fffef9; padding: 11px; color: var(--guide-ink); font: 19px PlexMono, monospace; }
-.playground-result { grid-column: 1; display: flex; align-items: baseline; gap: 12px; margin: 0; border-top: 1px solid var(--guide-rule); padding-top: 13px; }
-.playground-result span { color: var(--guide-muted); font: 10px/1.4 PlexMono, monospace; text-transform: uppercase; }
-.playground-result output { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em; }
 .playground-code { grid-column: 2; grid-row: 1 / span 4; min-width: 0; }
 .playground-code .bar { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; color: #d5d1c7; background: #292927; font: 10px PlexMono, monospace; letter-spacing: .06em; text-transform: uppercase; }
 .playground-code button { border: 1px solid #b8b5ae; color: var(--guide-paper); background: transparent; padding: 3px 8px; font: inherit; cursor: pointer; }
 .playground-code pre { max-width: 100%; margin: 0; padding: 17px; overflow: auto; color: var(--guide-paper); background: #1d1d1b; border-left: 3px solid var(--guide-red); font: 12px/1.7 PlexMono, monospace; }
-.script-guide .fs-inline { display: inline-block; overflow-wrap: anywhere; background: #1d1d1b; color: var(--guide-paper); border-radius: 0; padding: 7px 9px; font-size: 11px; }
 .script-guide .fs-anchor { position: absolute; width: 1px; height: 1px; overflow: hidden; }
-.script-guide + .site-footer, body:has(.script-guide) .site-footer { width: min(1440px, 89%); margin: auto; }
 
 @media (max-width: 900px) {
   .guide-masthead { grid-template-columns: 1fr; padding-top: 78px; }
@@ -134,7 +125,6 @@ body:has(.guide-shell) :focus-visible, body:has(.script-guide) :focus-visible {
   .script-example, .script-playground { grid-template-columns: 1fr; gap: 14px; }
   .script-example pre, .playground-code { grid-column: 1; grid-row: auto; }
   .script-example p:last-child { grid-column: 1; }
-  .playground-controls, .playground-result { grid-column: 1; }
 }
 @media (max-width: 600px) {
   .guide-shell, .script-guide { width: 90%; }
@@ -150,7 +140,6 @@ body:has(.guide-shell) :focus-visible, body:has(.script-guide) :focus-visible {
   .script-hero::after { width: 125px; right: -5%; top: 18%; opacity: .22; }
   .script-guide .section { padding: 62px 0; }
   .script-guide .section-wash { margin-left: -5vw; margin-right: -5vw; padding-left: 5vw; padding-right: 5vw; }
-  .playground-controls { grid-template-columns: 1fr 1fr; }
 }
 .guide-article .guide-section-top { margin: 0 0 14px; font: inherit; }
 .guide-article .guide-section-top .guide-eyebrow { margin: 0; font: 11px/1.45 PlexMono, monospace; letter-spacing: .09em; text-transform: uppercase; }
@@ -159,11 +148,7 @@ body:has(.guide-shell) :focus-visible, body:has(.script-guide) :focus-visible {
 #trial input { width: 100%; border: 1px solid var(--guide-rule); padding: 12px; background: var(--guide-paper); font: 17px PlexMono, monospace; }
 #trial output { display: inline-block; margin: 13px 15px 0 0; font: 20px PlexMono, monospace; }
 #trial button { margin-top: 12px; border: 1px solid var(--guide-ink); background: transparent; padding: 8px 11px; font-size: 12px; cursor: pointer; }
-.playground-controls select { width: 100%; border: 1px solid var(--guide-rule); border-radius: 0; background: #fffef9; padding: 11px; color: var(--guide-ink); font: 12px PlexMono, monospace; }
-.playground-controls input:disabled { opacity: .48; }
 .guide-product-mark { width: 56px; height: 56px; object-fit: contain; margin-bottom: 19px; }
-.script-kicker { display: flex; align-items: center; gap: 13px; }
-.script-product-mark { width: 42px; height: 42px; object-fit: contain; }
 .playground-field { display: grid; gap: 7px; margin-top: 13px; color: var(--guide-muted); font: 10px/1.4 PlexMono, monospace; letter-spacing: .06em; text-transform: uppercase; }
 .playground-field select, .playground-field textarea { width: 100%; border: 1px solid var(--guide-rule); border-radius: 0; background: #fffef9; padding: 10px; color: var(--guide-ink); font: 12px/1.6 PlexMono, monospace; text-transform: none; letter-spacing: 0; resize: vertical; }
 .playground-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }

@@ -90,7 +90,6 @@
 .fl-agent-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .fl-hint{font:10px/1.4 var(--mono);color:#66696b}
 .fl-agent-buttons .action{padding:8px 14px;font-size:13px}
-.fl-btn-ghost{background:#212225;color:#f8f9f8;border-color:#212225}
 .fl-about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
 .fl-about-grid article{background:var(--paper);padding:20px;min-width:0}
 .fl-about-grid h3{font-size:20px;font-weight:500;letter-spacing:-.03em;margin:0 0 8px}
@@ -162,8 +161,6 @@
 .fl-ledger .ledger-req{font-size:11px;line-height:1.4;color:#55585a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl-ledger-actions{display:flex;gap:8px;padding:6px 10px;border-top:1px solid var(--rule)}
 .fl-tree{margin:0;padding:12px;border-radius:8px;background:#fff;border:1px solid var(--rule);font:11px/1.55 var(--mono);white-space:pre;overflow:auto;max-height:360px}
-.fl-full-only{display:none}
-body.is-full .fl-full-only{display:block}
 @media(max-width:1180px){
   .fl-usage{grid-template-columns:repeat(4,minmax(0,1fr))}
 }

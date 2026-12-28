@@ -1,6 +1,5 @@
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html'
-  const name = document.querySelector('h1')?.textContent.trim()
   // The same landmarks and link order apply to tools, guides and generated docs.
   const header = document.querySelector('body > header')
   const products = [
@@ -69,43 +68,6 @@
     <div><strong>Resources</strong><a href="wiki-library.html">Documentation index</a><a href="wiki-script-spec.html">Language specification</a><a href="playgrounds.html">Playgrounds</a><a href="plugins.html">Plugins</a><a href="handbook.html">Command handbook</a></div>
     <div><strong>Studio</strong><a href="about.html">About us</a><a href="platform.html">Site map</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub <i class="lab-diagonal" aria-hidden="true"></i></a><a href="about.html#contact">Contact</a></div>
   </div>`
-  const store = 'fmzbl.desk.v2'
-  const desk = document.getElementById('desk')
-  const history = () => {
-    try {
-      const data = JSON.parse(localStorage.getItem(store) || '[]')
-      return data.filter(x=>/^[a-z0-9-]+\.html$/.test(x.path) && typeof x.name === 'string').slice(0,5)
-    } catch {return []}
-  }
-  function link(path, title, hint) {
-    const a = document.createElement('a')
-    a.href = path
-    a.textContent = title
-    if (hint) {
-      const small = document.createElement('small')
-      small.textContent = hint
-      a.append(small)
-    }
-    return a
-  }
-  if (desk) {
-    const render = () => {
-      const items = history()
-      desk.hidden = !items.length
-      document.getElementById('recent').replaceChildren(...items.map(item=>link(item.path,item.name)))
-    }
-    render()
-    window.addEventListener('storage',render)
-    document.getElementById('clear-desk').onclick=()=>{
-      try {localStorage.removeItem(store)} catch {}
-      render()
-    }
-  } else if (name && page !== 'index.html') {
-    try {
-      const next = [{name,path:page}, ...history().filter(x=>x.path!==page)].slice(0,5)
-      localStorage.setItem(store,JSON.stringify(next))
-    } catch {}
-  }
   const dialog = document.createElement('dialog')
   dialog.className = 'lab-finder'
   dialog.setAttribute('aria-label','Search the lab')
@@ -125,16 +87,14 @@
     ['about.html','About FMZBL Lab','Independent software studio in Montevideo, Uruguay'],
     ['script.html#orbit','Symbolic programming','Orbit examples and standard library'],
     ['platform.html','Platform map','Product documentation, tools and integrations'],
-    ['cedron.html#play','Playground','Editable Cedron examples in the browser'],
-    ['wiki-recipes.html','Examples','Short Cedron Lab and Cedron references'],
+    ['wiki-recipes.html','Code examples','Short Cedron Lab and Cedron references'],
     ['agent.html','Cedron Lab Lite workspace','Browser agent workspace for files, scripts and visual apps'],
     ['wiki-review-route.html#make-it-yours','Plugin builder','Customize a review rule and export my-review.cedr'],
     ['cedron-start.html','Cedron Lab guide','First project and agent review'],
-    ['cedron.html#play','Cedron playground','Ten programs with editable inputs'],
+    ['cedron.html#play','Cedron playground','Editable Orbit, workflow and visual app examples'],
     ['wiki-catalog.html','Plugin library','30 examples with source'],
     ['inspect.html','Plugin inspector','Review a file on your computer'],
-    ['proofs.html','Test bench','Verify outputs'],
-    ['multiverse.html','Local multiverse','Optional browser chat with three agents'],
+    ['proofs.html','Proof receipts','Verify outputs'],
     ['versions.html','Downloads','Platforms and releases'],
     ['handbook.html','Command handbook','Troubleshooting and installation']
   ]

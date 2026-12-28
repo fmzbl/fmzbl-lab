@@ -31,9 +31,10 @@ local assets.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and [language specification](wiki-script-spec.html) alongside the [documentation index](wiki-library.html) and plugin catalog.
 - [Cedron playground](cedron.html#play) runs Orbit examples, typed AI workflows and visual apps in the browser.
+- [Orbit](orbit.html) is the narrative page for the symbolic operator, with a live discovery demo in the hero.
 - [Cedron Lab Lite](agent.html) is the full browser agent workspace: project files, local folder access, WebAssembly runs, visual previews, workflow inspection, project review and repair loops. It offers Lite LFM2.5-350M (229 MB), Balanced Qwen2.5-0.5B (398 MB) and Full Qwen2.5-1.5B (986 MB) local model downloads. Full sandbox adds import/export, templates, view controls, workflow tree previews, Fix/Review modes, token usage and a persistent $0.00 local run ledger. Its reusable module lives in `~/code/cedron-lab/cedron-lab-lite`.
-- [Proof receipts](proofs.html), [plugin triage](inspect.html) and the [debugging exhibits](museum.html) make claims runnable, plugins inspectable before install and language failures teachable.
-- [Local multiverse](multiverse.html) is an optional small-model chat: after an explicit opt-in download it runs LFM2.5-350M locally through WebAssembly with visible Planner, Reviewer and Tester roles.
+- [Proof receipts](proofs.html) and the [plugin inspector](inspect.html) make claims runnable and plugins inspectable before install.
+- [Pantry](pantry.html) plans a delivery across food pantries with Orbit; [reparto](reparto.html) is the Spanish version with per-centre limits.
 
 ## Wiki build
 
@@ -45,8 +46,8 @@ documentation, the plugin catalog or the guides under `wiki-src/`.
 
 ## Orbit
 
-The homepage workbench, product demo, wiki examples, Lite editor and
-playground run the same WebAssembly build. Rebuild from the current source
+The product demos, wiki examples, Lite editor and playground run the same
+WebAssembly build. Rebuild from the current source
 with `sh browser/build.sh /absolute/path/to/fmzbl-studio/assets/play`
 in the Cedron checkout. The runtime includes the symbolic interpreter
 and the `std/orbit` algebra, rules and search modules.
@@ -60,19 +61,12 @@ receipts against a local `cedr` binary; `.github/workflows/proofs.yml` builds
 receipts through the WASM worker.
 
 `inspect.html` performs local static triage of a plugin file or project folder
-without uploading or executing it. `museum.html` links three debugging cases to their technical guides.
+without uploading or executing it.
 
-The homepage workbench (`bench.js`) has four modes: Script, AI workflows, Visual
-app and Local chat. Visual apps are Cedron programs using `(std json)`
-whose JSON output renders through `assets/play/visual-preview.js`; actions and
-form values return to the program as a JSON argument. Local chat mounts
-`assets/play/local-chat.js` on first open and downloads nothing until setup is
-chosen.
-
-`multiverse.html` asks before downloading anything. On opt-in it loads the
-wllama 4.1.0 runtime (MIT, jsDelivr) and LFM2.5-350M Q4_K_M (229 MB, LFM Open
-License 1.0, Hugging Face, cached in browser storage), then streams replies
-from Planner, Reviewer and Tester. No prompt or model output leaves the tab.
+Visual apps are Cedron programs using `(std json)` whose JSON output renders
+through `assets/play/visual-preview.js`; actions and form values return to the
+program as a JSON argument. The [Cedron Lab Lite workspace](agent.html) runs
+the same renderer in the browser and offers an opt-in local model.
 
 ## Motion
 
@@ -99,12 +93,8 @@ Commercial licensing: hello@fmzbl.com.
 ## Browser checks
 
 With Python Playwright and Chromium installed, run
-`python3 tools/check-site.py`, `python3 tools/check-hub.py` and `python3 tools/check-lab.py` against the local preview. Pass a site
-URL as the first argument to check a deployment. `python3 tools/check-multiverse.py`
-is an optional live check for the full-page local chat; `tools/check-visual.py`
-checks the visual templates and renderer; `tools/check-local-chat.py` checks the
-workbench chat module. The live model checks download the model once into a
-reusable browser profile unless cached already.
+`python3 tools/check-site.py` and `python3 tools/check-showcase.py` against the
+local preview. Pass a site URL as the first argument to check a deployment.
 
 The guides also have executable checks:
 

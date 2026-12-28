@@ -36,39 +36,27 @@ body.support-page{background:var(--paper);color:var(--ink)}
 .support-page .sample code{padding:0;background:none;white-space:pre}
 .support-page details{border-block:1px solid var(--rule);padding:13px 0;margin:18px 0}
 .support-page details summary{cursor:pointer;font:11px/1.5 var(--mono);color:var(--action)}
-.support-page footer:not(.site-footer){width:min(88%,1280px);margin:0 auto;padding:22px 0 35px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.support-page footer{width:min(88%,1280px);margin:0 auto;padding:22px 0 35px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
 .support-page footer nav{display:flex;gap:22px;flex-wrap:wrap}
 
 /* Newer interactive and index pages keep their original DOM and controls. */
 .support-page .page-hero{padding:clamp(64px,10vw,138px) 0 clamp(44px,6vw,82px);border-bottom:1px solid var(--rule)}
 .support-page .page-hero h1{max-width:14ch}
-.support-page .section,.support-page .triage-section,.support-page .mv-section{width:min(88%,1280px);margin:0 auto;padding:clamp(52px,7vw,94px) 0;border-bottom:1px solid var(--rule)}
+.support-page .section,.support-page .triage-section{width:min(88%,1280px);margin:0 auto;padding:clamp(52px,7vw,94px) 0;border-bottom:1px solid var(--rule)}
 .support-page .section-head{margin-bottom:34px}
-.support-page .section-head h2,.support-page .mv-section h2{font-size:clamp(36px,5.4vw,76px);line-height:.92;letter-spacing:-.07em}
+.support-page .section-head h2{font-size:clamp(36px,5.4vw,76px);line-height:.92;letter-spacing:-.07em}
 .support-page .section-head .lede{font-size:16px;line-height:1.6;color:#514f48}
 .support-page .action{background:var(--coral);color:var(--ink);border-radius:2px;padding:12px 17px;font-size:13px}
 .support-page .action-quiet{background:transparent;border-color:var(--ink)}
-.support-page .proof-card,.support-page .power,.support-page .region,.support-page .read-card,.support-page .mv-consent,.support-page .mv-role{background:transparent;border-radius:0;border-color:var(--rule)}
+.support-page .proof-card,.support-page .power,.support-page .region,.support-page .read-card{background:transparent;border-radius:0;border-color:var(--rule)}
 .support-page .proof-card{padding:20px}
 .support-page .proof-head,.support-page .proof-meta dt,.support-page .read-card small{color:var(--action)}
 .support-page .dropzone{border:1px solid var(--ink);border-radius:0;background:rgba(255,255,255,.27)}
-.support-page :is(.mv-pill,.mv-ready-meta,.mv-composer,.mv-empty,.mv-chip){border-radius:2px}
-.support-page .mv-honest{border-radius:0;background:rgba(255,81,53,.09);border-left-color:var(--coral)}
-.support-page .site-footer{background:var(--ink);color:var(--paper)}
-.support-page .site-footer a:hover{color:var(--coral)}
 .support-page .read-grid{background:transparent;border-color:var(--ink);gap:0}
 .support-page .read-card{border-right:1px solid var(--rule);padding:24px;background:transparent}
 .support-page .read-card:last-child{border-right:0}
-.museum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.museum-card{padding:20px 22px 24px 0;min-width:0}
-.museum-card+.museum-card{border-left:1px solid var(--rule);padding-left:22px}
-.museum-number{font:10px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--action)}
-.museum-card h3{font-size:clamp(23px,2.2vw,31px);line-height:1.05;letter-spacing:-.045em;margin:28px 0 12px}
-.museum-card p{font-size:14px;line-height:1.6;color:#514f48;min-height:90px}
-.museum-card>a{display:inline-block;margin-top:12px;font-size:13px;text-decoration:underline;text-decoration-color:rgba(187,50,31,.42);text-underline-offset:4px}
 @media(max-width:760px){.support-page .layout{grid-template-columns:1fr;gap:34px}.support-page .layout aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.support-page .layout aside>p{grid-column:1/-1}.support-page .hero h1,.support-page .page-hero h1{font-size:clamp(52px,15vw,94px)}.support-page .proof-meta div{grid-template-columns:1fr;gap:3px}}
 @media(max-width:480px){.support-page .layout aside{grid-template-columns:1fr}.support-page article table{font-size:12px}.support-page article :is(th,td){padding-right:6px}}
-@media(max-width:720px){.museum-grid{grid-template-columns:1fr}.museum-card,.museum-card+.museum-card{border-left:0;border-bottom:1px solid var(--rule);padding:20px 0}.museum-card:last-child{border-bottom:0}.museum-card h3{margin-top:14px}.museum-card p{min-height:0}}
 .support-page .hero h1,.support-page .page-hero h1{font-size:clamp(44px,6.4vw,100px);line-height:1;letter-spacing:-.057em;max-width:16ch}
 .support-page .hero,.support-page .page-hero{padding-block:clamp(48px,6vw,100px)}
 @media(min-width:1024px){.support-page .hero::after{content:"";background:url(assets/lab-tiles.svg) center/contain no-repeat;position:absolute;top:50%;right:2%;transform:translateY(-50%) rotate(90deg);width:18%;aspect-ratio:1}.support-page .hero>div:first-child{max-width:75%}}

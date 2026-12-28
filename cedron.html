@@ -49,21 +49,6 @@
       <div class="playground-console"><span id="status" aria-live="polite">Ready</span><pre id="result" aria-live="polite">Run the program to see its result.</pre></div>
     </div>
   </div>
-  <div class="section-head">
-    <h2>How the examples work</h2>
-    <p class="lede">Each example starts with the idea, shows the source and gives you the command to run it. Use <a href="agent.html">Cedron Lab Lite</a> to work with a local agent.</p>
-  </div>
-  <span id="agenda" class="fs-anchor" aria-hidden="true"></span><span id="agents" class="fs-anchor" aria-hidden="true"></span><span id="amounts" class="fs-anchor" aria-hidden="true"></span><span id="clean" class="fs-anchor" aria-hidden="true"></span><span id="dispatch" class="fs-anchor" aria-hidden="true"></span><span id="distribution" class="fs-anchor" aria-hidden="true"></span><span id="first" class="fs-anchor" aria-hidden="true"></span><span id="forecast" class="fs-anchor" aria-hidden="true"></span><span id="functions" class="fs-anchor" aria-hidden="true"></span><span id="lab" class="fs-anchor" aria-hidden="true"></span><span id="matrix" class="fs-anchor" aria-hidden="true"></span><span id="next" class="fs-anchor" aria-hidden="true"></span><span id="rate" class="fs-anchor" aria-hidden="true"></span><span id="restock" class="fs-anchor" aria-hidden="true"></span><span id="seating" class="fs-anchor" aria-hidden="true"></span><span id="snapshot" class="fs-anchor" aria-hidden="true"></span><span id="terminal" class="fs-anchor" aria-hidden="true"></span>
-  <article class="fs-example script-example" id="stock">
-    <h3>How many packs should the shop buy?</h3>
-    <p>A shop with 17 notebooks needs 23 more to reach 40. Packs contain six notebooks, so the shop needs four packs. The program uses <code>ceiling</code> to round up to a whole pack. Try changing the stock to 34.</p>
-    <p>The service recovery example uses the same rounding rule. It estimates the number of services still offline after each hour of recovery.</p>
-  </article>
-  <article class="fs-example script-example" id="decision">
-<h3>When should a worker start?</h3>
-    <p>The queue example compares the number of busy workers with a limit of five. Three is below the limit, so the program returns <code>start</code>. Change 3 to 5 in the editor to see the other branch.</p>
-    <pre><code>(if (&lt; 3 5) "start" "wait")</code></pre>
-  </article>
   <article class="fs-example script-example" id="orbit">
     <h3>Build a transformation, then reverse it.</h3>
     <p>Orbit keeps expressions symbolic while you compose, expand and solve them. Here, the pipeline adds two and multiplies by three. Given 21, its inverse finds 5. These forms run inside ordinary <code>.cedr</code> programs and require no model or external service.</p>
@@ -123,39 +108,6 @@ cedr --version</code></pre>
   </div>
 </section>
 </main>
-<footer class="site-footer" id="contact">
-  <div class="footer-brand">
-    <a class="studio" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">FMZBL Lab</a>
-    <p>Montevideo, Uruguay</p>
-    <p class="footer-small">Software and language tools from Montevideo, Uruguay.</p>
-  </div>
-  <nav aria-label="Learn">
-    <h2>Learn</h2>
-    <a href="cedron-start.html">Release readiness</a>
-    <a href="cedron.html">Cedron course</a>
-    <a href="plugins.html">Plugin workshop</a>
-    <a href="agent.html">Cedron Lab Lite</a>
-  </nav>
-  <nav aria-label="Reference">
-    <h2>Reference</h2>
-    <a href="wiki.html">Wiki home</a>
-    <a href="handbook.html">Handbook</a>
-    <a href="versions.html">Releases</a>
-    <a href="wiki-catalog.html">Plugin catalog</a>
-    <a href="wiki-cli.html">CLI reference</a>
-    <a href="proofs.html">Proof receipts</a>
-    <a href="inspect.html">Plugin triage</a>
-    <a href="museum.html">Debugging exhibits</a>
-    <a href="multiverse.html">Local multiverse</a>
-  </nav>
-  <nav aria-label="Source">
-    <h2>Source</h2>
-    <a href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/cedron" target="_blank" rel="noopener">Cedron <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/cedron-plugins" target="_blank" rel="noopener">Cedron Lab Plugins <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="https://github.com/fmzbl-studio/fmzbl-studio.github.io" target="_blank" rel="noopener">Site source <i class="lab-diagonal" aria-hidden="true"></i></a>
-    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a>
-  </nav>
-</footer>
+<footer class="lab-end" id="company"></footer>
 
 </body></html>

@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="csv-report">CSV Report</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Profile pasted CSV or count rows by a named column. The parser handles quoted fields, doubled quotes, embedded delimiters and newlines, and CRLF or LF input through the embedded <code>std/csv</code> module.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check csv-report
-cedron plugin try csv-report profile "$(cat csv-report/input.txt)"
-cedron plugin try csv-report group "$(cat csv-report/input.txt)" team
-cedron plugin install csv-report</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check csv-report
+cedron-lab plugin try csv-report profile "$(cat csv-report/input.txt)"
+cedron-lab plugin try csv-report group "$(cat csv-report/input.txt)" team
+cedron-lab plugin install csv-report</code></pre></div>
 <p><code>profile</code> returns row, column and ragged-row counts plus a Markdown table for each column. Columns whose nonempty values are all integers get sum, minimum, maximum, truncated integer mean and median. Other columns get unique and top value counts, and every column reports present and missing counts. <code>group</code> counts rows per value of the requested column, lists missing values as <code>(missing)</code> and returns available column names for an unknown column.</p>
 <p>The plugin has no capabilities, reads no files and calls no model. Statistics use portable integer arithmetic and truncate toward zero; values with decimals or mixed text are treated as text. <code>input.txt</code> and <code>expected.txt</code> hold the sample profile. Directory project layout: <code>plugin.cedr</code> imports <code>lib/report.cedr</code>, which uses embedded <code>std/csv</code> and <code>std/statistics</code>.</p>
 <section><h2 id="license">License</h2>

@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
 <article><h1 id="build-a-plugin-you-can-use-on-your-next-commit">Build a plugin you can use on your next commit</h1>
@@ -63,7 +62,7 @@
 <p>Imagine a project where the first line of every Git commit starts with a ticket identifier. One team uses APP-, another uses OPS-, and you prefer no prefix on your own projects. Some review screens cut off long titles. A person should be able to change those rules without learning Cedron or editing the source.</p>
 <p>You will build <strong>Commit Check</strong>, a single file with three ways in.</p>
 <ul>
-<li>Paste a proposed title in a form in Cedron.</li>
+<li>Paste a proposed title in a form in Cedron Lab.</li>
 <li>Pass a title or a whole history through the command line.</li>
 <li>Ask Scheduler to check a draft before committing.</li>
 </ul>
@@ -77,18 +76,18 @@ export CEDRON_BUNDLE="$lab"
 export CEDRON_PLUGIN_SESSION_DIR="$lab/sessions"
 mkdir -p "$CEDRON_BUNDLE"
 printf '%s\n' "$lab"
-cedron plugin list</code></pre></div>
-<p>The list shows the bundled plugins in a fresh registry: the stream filters <code>log-alerts</code>, <code>task-list</code> and <code>number-lines</code>, plus the directory-project tools <code>patch-review</code>, <code>json-inspect</code>, <code>log-summary</code>, <code>template-lab</code>, <code>changelog-draft</code>, <code>csv-report</code>, <code>workflow-lint</code> and <code>notes-audit</code>. A window opened earlier keeps its existing environment. Launch <code>cedron visual</code> from this same shell to inspect the lab. Exit the shell when finished. The temporary folder remains on disk for inspection.</p>
+cedron-lab plugin list</code></pre></div>
+<p>The list shows the bundled plugins in a fresh registry: the stream filters <code>log-alerts</code>, <code>task-list</code> and <code>number-lines</code>, plus the directory-project tools <code>patch-review</code>, <code>json-inspect</code>, <code>log-summary</code>, <code>template-lab</code>, <code>changelog-draft</code>, <code>csv-report</code>, <code>workflow-lint</code> and <code>notes-audit</code>. A window opened earlier keeps its existing environment. Launch <code>cedron-lab visual</code> from this same shell to inspect the lab. Exit the shell when finished. The temporary folder remains on disk for inspection.</p>
 </section><section><h2 id="find-your-plugins">Find your plugins</h2>
-<p>In the terminal lab shell from above, <code>cedron plugin list</code> shows what is installed. You can also open <strong>Activity → Plugins</strong> or search for <strong>Plugins</strong> in the command palette. Read the path printed below the heading. It identifies the registry you are editing. Keep that path in mind if a second window shows different settings.</p>
+<p>In the terminal lab shell from above, <code>cedron-lab plugin list</code> shows what is installed. You can also open <strong>Activity → Plugins</strong> or search for <strong>Plugins</strong> in the command palette. Read the path printed below the heading. It identifies the registry you are editing. Keep that path in mind if a second window shows different settings.</p>
 <p>Select <strong>number-lines</strong>. Choose <code>run</code>, enable <strong>Run once per line and skip #f results</strong>, and paste two lines. The output starts at 1. Run the same experiment in a terminal.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin list
-printf 'build\ntest\n' | cedron plugin pipe number-lines run</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin list
+printf 'build\ntest\n' | cedron-lab plugin pipe number-lines run</code></pre></div>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>1 build
 2 test</code></pre></div>
 <p>The first command lists installation names, status and hooks. The next command loads one plugin instance, calls one hook for each input line and prints each result. Start a new pipe and the numbering starts over. Later you will see how settings and durable data can survive a new process.</p>
 <h3 id="source-package-and-installation">Source, package and installation</h3>
-<p>A plugin can stay a single <code>.cedr</code> file or grow into a directory project: <code>my-project/plugin.cedr</code> plus supporting files such as <code>lib/*.cedr</code> imported with <code>(import "lib/name")</code> or <code>(include "lib/name.cedr")</code>. <code>cedron plugin new --project NAME</code> scaffolds that layout; add <code>--template panel</code>, <code>canvas</code>, <code>automation</code> or <code>multi-module</code> to start from a working project. <code>cedron plugin check|try|install|update DIR</code> accepts the directory directly. In <strong>Activity → Plugins → Advanced → Author a plugin</strong>, you can create a project from the same templates, open a folder, edit <code>plugin.cedr</code> and supporting files from the file tree, add or remove files, save, reload, check the whole project and try hooks on the draft. Paths stay relative and safe inside the project folder. Modules share the plugin's capabilities. See <a href="wiki-plugin-api.html#single-file-plugins-and-directory-projects">Single-file plugins and directory projects</a>.</p>
+<p>A plugin can stay a single <code>.cedr</code> file or grow into a directory project: <code>my-project/plugin.cedr</code> plus supporting files such as <code>lib/*.cedr</code> imported with <code>(import "lib/name")</code> or <code>(include "lib/name.cedr")</code>. <code>cedron-lab plugin new --project NAME</code> scaffolds that layout; add <code>--template panel</code>, <code>canvas</code>, <code>automation</code> or <code>multi-module</code> to start from a working project. <code>cedron-lab plugin check|try|install|update DIR</code> accepts the directory directly. In <strong>Activity → Plugins → Advanced → Author a plugin</strong>, you can create a project from the same templates, open a folder, edit <code>plugin.cedr</code> and supporting files from the file tree, add or remove files, save, reload, check the whole project and try hooks on the draft. Paths stay relative and safe inside the project folder. Modules share the plugin's capabilities. See <a href="wiki-plugin-api.html#single-file-plugins-and-directory-projects">Single-file plugins and directory projects</a>.</p>
 <table>
 <thead>
 <tr>
@@ -111,7 +110,7 @@ printf 'build\ntest\n' | cedron plugin pipe number-lines run</code></pre></div>
 </tr>
 <tr>
 <td>Your working directory</td>
-<td>The editable .cedr file you create with <code>cedron plugin new</code></td>
+<td>The editable .cedr file you create with <code>cedron-lab plugin new</code></td>
 </tr>
 <tr>
 <td>The Plugins heading path</td>
@@ -128,12 +127,12 @@ printf 'build\ntest\n' | cedron plugin pipe number-lines run</code></pre></div>
     state.json</code></pre></div>
 <p>The default home location is <code>~/.cedron/sessions/agent/.project/plugins/</code>. If <code>CEDRON_PLUGIN_SESSION_DIR</code> overrides the session directory, replace <code>~/.cedron/sessions</code> with that directory. In a window, always check the path shown for the active workspace.</p>
 <p>The file named <code>manifest.cedr</code> inside a single-file installation contains the Cedron source. Directory projects are stored as <code>source/plugin.cedr</code> plus supporting files under <code>source/</code>. The state file is created when needed. Install copies the source or complete bundle. Saving the original file or project does not update a running installation. Keep the original in version control. Treat installation state as private runtime data.</p>
-<p>Use <strong>Global</strong> in Plugins or <code>cedron plugin --global install FILE</code> to share one installation across projects. Its settings and data are shared too. A project copy with the same name takes priority even if you disable it. Cedron shows a warning when both exist. For a temporary plugin that disappears when the run ends, use <strong>Session</strong> in Plugins, <code>cedron plugin --session install FILE</code>, or <code>/plugin install --session FILE</code> in the TUI; session copies shadow lower scopes only for this run and are never persisted. See <a href="wiki-plugin-framework-reference.html#installation-and-data">installation and data</a>.</p>
+<p>Use <strong>Global</strong> in Plugins or <code>cedron-lab plugin --global install FILE</code> to share one installation across projects. Its settings and data are shared too. A project copy with the same name takes priority even if you disable it. Cedron shows a warning when both exist. For a temporary plugin that disappears when the run ends, use <strong>Session</strong> in Plugins, <code>cedron-lab plugin --session install FILE</code>, or <code>/plugin install --session FILE</code> in the TUI; session copies shadow lower scopes only for this run and are never persisted. See <a href="wiki-plugin-framework-reference.html#installation-and-data">installation and data</a>.</p>
 </section><section><h2 id="build-the-checker">Build the checker</h2>
 <h3 id="1-scaffold-one-file">1. Scaffold one file</h3>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin new commit-check</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin new commit-check</code></pre></div>
 <p>The command writes <code>commit-check.cedr</code> and refuses to replace an existing file. The generated hook simply returns its input. Try it before editing.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin try commit-check.cedr run 'Fix login'</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin try commit-check.cedr run 'Fix login'</code></pre></div>
 <p>You should see <code>Fix login</code>. The file is already a valid package. No compilation toolchain or dependency manifest is required from the author.</p>
 <h3 id="2-make-the-first-decision">2. Make the first decision</h3>
 <p>Replace the file contents with the following and save it.</p>
@@ -144,8 +143,8 @@ printf 'build\ntest\n' | cedron plugin pipe number-lines run</code></pre></div>
         "Shorten the title"
         "OK")))</code></pre></div>
 <p>Read the innermost expression first. <code>string-length</code> counts the characters. The comparison asks whether that count exceeds 72. The <code>if</code> expression evaluates one of its two branches. Its result becomes the result of the hook. The symbol <code>check</code> is the new entry point. The old <code>run</code> hook has gone.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check commit-check.cedr
-cedron plugin try commit-check.cedr check 'Fix login'</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check commit-check.cedr
+cedron-lab plugin try commit-check.cedr check 'Fix login'</code></pre></div>
 <p>Here the first <code>check</code> is a CLI command that validates the package. In the second command, <code>check</code> is the hook name you chose. A successful validation does not prove the rules are right. For example, try an empty title. This first version accepts it.</p>
 <h3 id="3-give-the-user-control">3. Give the user control</h3>
 <p>Replace the <strong>entire file</strong> with the version below. It adds a form, a tool description, two editable settings and useful feedback.</p>
@@ -233,21 +232,21 @@ cedron plugin try commit-check.cedr check 'Fix login'</code></pre></div>
 <p>Cedron procedure calls put the operation first. <code>(+ i 1)</code> advances one character. <code>substring</code> includes its starting position and stops before its ending position. The length check before the prefix comparison prevents a short title from requesting an invalid slice. The <code>or</code> expression stops when one condition is true. The same short-circuit behavior keeps a nonnumeric limit out of numeric comparisons.</p>
 <p>The example checks a <strong>literal, case-sensitive prefix</strong>. A prefix of <code>APP-</code> does not enforce a numeric issue ID. Define a separate rule if you require one. Length includes the prefix. The edge checks reject ASCII spaces, tabs and line breaks. A character count can differ from the width on screen.</p>
 <h3 id="5-check-and-install">5. Check and install</h3>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check commit-check.cedr
-cedron plugin try commit-check.cedr check ''
-cedron plugin try commit-check.cedr check 'Fix login'
-cedron plugin install commit-check.cedr
-cedron plugin run commit-check check 'Fix login'</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check commit-check.cedr
+cedron-lab plugin try commit-check.cedr check ''
+cedron-lab plugin try commit-check.cedr check 'Fix login'
+cedron-lab plugin install commit-check.cedr
+cedron-lab plugin run commit-check check 'Fix login'</code></pre></div>
 <p>Expected output, excluding any shell prompt, is <code>commit-check ok</code>, <code>Write a title</code>, <code>OK</code> and <code>OK</code>. Installation is silent on success. <code>try</code> creates a fresh instance from the file. <code>run</code> loads the installation and its saved settings. An existing ID requires an intentional update.</p>
 <p>In the app, the equivalent path is <strong>Choose file…</strong>, select the .cedr file, inspect the source and declarations, then <strong>Install</strong>. Use <strong>Refresh</strong> if you installed from a terminal while the page was open.</p>
 </section><section><h2 id="set-your-rules">Set your rules</h2>
 <p>In <strong>Configuration</strong>, enter <code>APP-</code> for prefix and <code>20</code> for limit. Save the settings. Choose <strong>Check a commit title</strong>, paste <code>APP-42 Fix login</code> and run it. The result should be <code>OK</code>. Here is the same experiment in a terminal.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin set commit-check prefix APP-
-cedron plugin set commit-check limit 20
-cedron plugin settings commit-check
-cedron plugin run commit-check check 'APP-42 Fix login'
-cedron plugin run commit-check check 'Fix login'
-cedron plugin run commit-check check 'APP-12345678901234567'</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin set commit-check prefix APP-
+cedron-lab plugin set commit-check limit 20
+cedron-lab plugin settings commit-check
+cedron-lab plugin run commit-check check 'APP-42 Fix login'
+cedron-lab plugin run commit-check check 'Fix login'
+cedron-lab plugin run commit-check check 'APP-12345678901234567'</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -287,21 +286,21 @@ cedron plugin run commit-check check 'APP-12345678901234567'</code></pre></div>
 </tbody>
 </table>
 <p>Try a personal prefix like <code>docs/</code> or leave it empty. For an open-source project you might want just a length rule. Settings belong to this installation. These commands leave the source untouched.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin set commit-check prefix ''
-cedron plugin set commit-check limit 60
-cedron plugin reset commit-check</code></pre></div>
-<p>Reset restores defaults. To distribute different defaults to a team, change the two setting declarations in the source file and use <code>cedron plugin update commit-check.cedr</code>. Existing overrides survive updates. Reset them deliberately if you want the new defaults to take effect.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin set commit-check prefix ''
+cedron-lab plugin set commit-check limit 60
+cedron-lab plugin reset commit-check</code></pre></div>
+<p>Reset restores defaults. To distribute different defaults to a team, change the two setting declarations in the source file and use <code>cedron-lab plugin update commit-check.cedr</code>. Existing overrides survive updates. Reset them deliberately if you want the new defaults to take effect.</p>
 </section><section><h2 id="connect-git">Connect Git</h2>
 <h3 id="check-recent-history-without-changing-it">Check recent history without changing it</h3>
 <p>From a Git repository that uses this installation, send the last ten titles through the checker.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log -10 --format=%s | cedron plugin pipe commit-check check</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git log -10 --format=%s | cedron-lab plugin pipe commit-check check</code></pre></div>
 <p>Each result corresponds to one title in input order. A rejected title is a normal hook result. A broken installation or a runtime exception is a command error. A CI job must check both cases.</p>
 <h3 id="make-the-decision-enforceable">Make the decision enforceable</h3>
 <p>The optional <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/commit-check/commit-msg">commit-msg adapter</a> reads the first line of the file Git supplies and exits unsuccessfully if the plugin reports a correction. It never edits a message.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>#!/bin/sh
 set -eu
 title=$(sed -n '1p' "$1")
-answer=$("${CEDRON:-cedron}" plugin run commit-check check "$title")
+answer=$("${CEDRON:-cedron-lab}" plugin run commit-check check "$title")
 if [ "$answer" != OK ]; then
     printf '%s\n' "$answer" &gt;&amp;2
     exit 1
@@ -317,25 +316,25 @@ sh commit-check/commit-msg sample-message.txt</code></pre></div>
 </blockquote>
 <p>The plugin sees a string. Scheduler supplies the judgment to rewrite the title. After an update ask it to refresh its plugin catalog so it sees the new source. Expose only hooks you want the agent to discover. Describe any persistent changes or proposed actions in the tool description.</p>
 </section><section><h2 id="programming-tools">Programming tools</h2>
-<p>Three catalog examples extend the same model. Install each from <strong>Explore examples</strong> or run the commands below from the catalog checkout. A working installation of Cedron is enough for the plugin hooks; the optional helper programs are standalone Cedron <code>.cedr</code> tools run with the <code>fres</code> CLI from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron">Cedron repository</a> (with its OS host enabled).</p>
+<p>Three catalog examples extend the same model. Install each from <strong>Explore examples</strong> or run the commands below from the catalog checkout. A working installation of Cedron is enough for the plugin hooks; the optional helper programs are standalone Cedron <code>.cedr</code> tools run with the <code>cedr</code> CLI from the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron">Cedron repository</a> (with its OS host enabled).</p>
 <h3 id="trace-a-change-through-packages">Trace a change through packages</h3>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install change-impact/manifest.cedr
-cedron plugin run change-impact trace core "$(cat change-impact/input.txt)"</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install change-impact/manifest.cedr
+cedron-lab plugin run change-impact trace core "$(cat change-impact/input.txt)"</code></pre></div>
 <p>Each line means that the first package depends on the second. The output starts at core, reaches api and cli, then reaches web through api. A breadth-first search visits each package once and keeps a shortest explanation. A cycle does not cause an infinite walk. An absent name produces just the root. This finds possible dependents based on the supplied graph. It cannot see undeclared runtime relationships.</p>
 <p>For a Rust workspace, run the Cedron helper from that workspace with the catalog path and a built Cedron binary:</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>catalog=/path/to/cedron-plugins
-fres "$catalog/change-impact/cargo-impact.cedr" PACKAGE</code></pre></div>
-<p>The helper reads offline Cargo metadata, resolves local workspace edges and runs the same breadth-first trace directly in Cedron. The standalone <code>fres</code> CLI defaults to a 30-second invocation timeout; use <code>--timeout SECS</code> or its documented environment override for a larger workspace. It includes development, target-specific and optional dependencies conservatively. It does not run tests.</p>
+cedr "$catalog/change-impact/cargo-impact.cedr" PACKAGE</code></pre></div>
+<p>The helper reads offline Cargo metadata, resolves local workspace edges and runs the same breadth-first trace directly in Cedron. The standalone <code>cedr</code> CLI defaults to a 30-second invocation timeout; use <code>--timeout SECS</code> or its documented environment override for a larger workspace. It includes development, target-specific and optional dependencies conservatively. It does not run tests.</p>
 <h3 id="spread-a-test-suite-across-ci-workers">Spread a test suite across CI workers</h3>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install test-shards/manifest.cedr
-cedron plugin run test-shards plan 2 "$(cat test-shards/input.txt)"</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install test-shards/manifest.cedr
+cedron-lab plugin run test-shards plan 2 "$(cat test-shards/input.txt)"</code></pre></div>
 <p>Supply one positive integer duration in milliseconds, a space and a test name per line. Jobs are placed longest first on the least loaded worker. For 500, 300, 200 and 100 milliseconds the two workers get 600 and 500. Use a recent representative timing sample. Setup costs, shared resources and parallel interference can change actual wall time. The output is a plan. The runner still chooses how to execute each test.</p>
 <h3 id="reduce-a-failing-input">Reduce a failing input</h3>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install case-reducer/manifest.cedr
-cedron plugin run case-reducer start "$(cat case-reducer/input.txt)"
-cedron plugin run case-reducer status
-cedron plugin run case-reducer candidate</code></pre></div>
-<p>Start with a fixture you know fails. The first candidate is empty on purpose. If the empty input passes, record <code>cedron plugin run case-reducer verdict 1 pass</code> using the actual step number returned by start. Get the next candidate and repeat. Use <code>fail</code> only for the same failure. Other outcomes count as <code>pass</code>. When the status is <code>done</code>, read <code>cedron plugin run case-reducer best</code>.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install case-reducer/manifest.cedr
+cedron-lab plugin run case-reducer start "$(cat case-reducer/input.txt)"
+cedron-lab plugin run case-reducer status
+cedron-lab plugin run case-reducer candidate</code></pre></div>
+<p>Start with a fixture you know fails. The first candidate is empty on purpose. If the empty input passes, record <code>cedron-lab plugin run case-reducer verdict 1 pass</code> using the actual step number returned by start. Get the next candidate and repeat. Use <code>fail</code> only for the same failure. Other outcomes count as <code>pass</code>. When the status is <code>done</code>, read <code>cedron-lab plugin run case-reducer best</code>.</p>
 <p>The algorithm removes blocks of lines, reducing the block width down to one. With a repeatable failure it finds a case where no single remaining line can be deleted while preserving that failure. A different deletion order might find a smaller case. Only one reduction is active per installation. Starting over replaces it. Fixtures persist as plaintext. Shell command substitution strips trailing newlines. Use the catalog's byte-preserving adapter for newline-sensitive fixtures.</p>
 </section><section><h2 id="troubleshooting">Troubleshooting</h2>
 <table>
@@ -364,7 +363,7 @@ cedron plugin run case-reducer candidate</code></pre></div>
 </tr>
 <tr>
 <td>The hook name is unknown</td>
-<td>Read the entry points printed by <code>cedron plugin list</code>. The page title and hook symbol can differ.</td>
+<td>Read the entry points printed by <code>cedron-lab plugin list</code>. The page title and hook symbol can differ.</td>
 </tr>
 <tr>
 <td>The agent cannot find the plugin</td>

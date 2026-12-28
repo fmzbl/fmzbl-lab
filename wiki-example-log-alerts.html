@@ -53,16 +53,15 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="log-alerts">log-alerts</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Report lines starting with ERROR and ignore other output. The on-build hook also formats project and status arguments.</p>
-<p>Ships enabled in Cedron. Use <code>cedron plugin restore-defaults</code> to bring back removed defaults.</p>
+<p>Ships enabled in Cedron. Use <code>cedron-lab plugin restore-defaults</code> to bring back removed defaults.</p>
 <p>Run from this folder.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin check manifest.cedr
-cedron plugin pipe log-alerts run &lt; input.txt</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check manifest.cedr
+cedron-lab plugin pipe log-alerts run &lt; input.txt</code></pre></div>
 <p>See <a href="wiki-plugin-api.html">API 1</a> and the input and expected output fixtures.</p>
 <section><h2 id="license">License</h2>
 <p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>

@@ -53,14 +53,13 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="route-lab">Route Lab</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Give a dispatcher up to six stops and find the shortest round trip on a grid. Each address is one column A–J and one row 0–9. Enter the stops in a single string with no separators. Repeated stops at one address collapse into one visit. Distances count horizontal and vertical blocks.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install route-lab/manifest.cedr
-cedron plugin run route-lab solve A1 J1A9J9</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install route-lab/manifest.cedr
+cedron-lab plugin run route-lab solve A1 J1A9J9</code></pre></div>
 <p>The listed order takes 52 blocks. Route Lab finds a 34-block trip. Inside Plugins choose <strong>Find shortest round trip</strong>. Scheduler can call solve with the same two arguments.</p>
 <p>The recursive search keeps the shortest complete route it has seen and abandons branches that cannot improve it. The first optimum wins ties. The six-stop bound keeps factorial search small. This grid ignores traffic, obstacles and one-way roads. No network, model or map service is involved.</p>
 <section><h2 id="license">License</h2>

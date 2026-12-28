@@ -53,20 +53,19 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="incident-desk">Incident Desk</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
 <p class="lead">Connect an existing monitor by emitting on-health with a service name and either fail or ok. A form accepts the same inputs. State persists across invocations. Each service gets its own consecutive failure count.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install incident-desk/manifest.cedr
-cedron plugin set incident-desk threshold 2
-cedron plugin emit on-health api fail
-cedron plugin emit on-health api fail
-cedron plugin run incident-desk status api
-cedron plugin run incident-desk investigate api
-cedron plugin emit on-health api ok
-cedron plugin actions incident-desk</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install incident-desk/manifest.cedr
+cedron-lab plugin set incident-desk threshold 2
+cedron-lab plugin emit on-health api fail
+cedron-lab plugin emit on-health api fail
+cedron-lab plugin run incident-desk status api
+cedron-lab plugin run incident-desk investigate api
+cedron-lab plugin emit on-health api ok
+cedron-lab plugin actions incident-desk</code></pre></div>
 <p>By default the third failure opens an incident. Further failures stay quiet until recovery. The first healthy check closes the incident and queues a recovery linked to the first alert. Scheduler can inspect status and draft an investigation. Each investigation request creates a separate run proposal.</p>
 <p>Review requests in Plugins. The on-call connector uses CEDRON_CONNECTOR_ON_CALL for approved HTTPS messages. A reviewed investigation uses the Cedron app and can incur model costs. An incident records local checks independently of message delivery. Check whether the alert is still current before sending. This example needs an external health-check producer.</p>
 <section><h2 id="license">License</h2>

@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
 <article><h1 id="programming-tools-in-cedron-lab">Programming tools in Cedron Lab</h1>
@@ -305,7 +304,7 @@ cedron-lab plugin run evolution-lab evolve 1
 cedron-lab plugin actions evolution-lab</code></pre></div>
 <p><code>evolve 1</code> uses <code>(cedron-lab/files)</code> and <code>(cedron-lab/rewrite-bundle ...)</code> to propose version 0.2.0: an updated helper, a new <code>lib/generation.cedr</code> and removal of <code>notes/scratch.txt</code>. Review the pending action, approve it, apply it with <code>apply-revision</code>, inspect <code>previous-bundle</code>, then roll back to restore every file. See <a href="wiki-cedron-plugins-reference.html#reviewed-self-rewrites">Reviewed self-rewrites</a> and <a href="wiki-cedron-lab-ui-reference.html">Building an interactive UI</a>.</p>
 </section><section><h2 id="verify-and-adapt">Verify and adapt</h2>
-<p>Run <code>./test.sh</code> from the catalog root to compare the examples with their fixtures in disposable registries. Set <code>FRESCO</code> to the absolute path of a local build if needed. Exit the lab shell to restore the original environment. The directory printed by <code>printf '%s\n' "$lab"</code> remains available for inspection.</p>
+<p>Run <code>./test.sh</code> from the catalog root to compare the examples with their fixtures in disposable registries. Set <code>CEDRON_BIN</code> to the absolute path of a local build if needed. Exit the lab shell to restore the original environment. The directory printed by <code>printf '%s\n' "$lab"</code> remains available for inspection.</p>
 <p>For a team-specific fork, change the manifest ID, write fixtures for valid and invalid inputs and test both <code>try</code> and an installed copy. Keep the source under version control. The <a href="wiki-cedron-lab-workshop.html">workshop</a> builds a complete checker from scratch. The <a href="wiki-cedron-plugins-reference.html">API reference</a> covers persistence, events, scheduling, permissions and action review.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-plugins-reference.html"><small>Previous</small>Plugin reference</a><a href="wiki-cedron-lab-ui-reference.html"><small>Next</small>UI reference</a></nav>

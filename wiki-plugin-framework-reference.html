@@ -53,8 +53,7 @@
 <a href="cedron.html#play">Playground</a>
 <a href="plugins.html">Plugin workshop</a>
 <a href="wiki-recipes.html">Examples</a>
-<a href="inspect.html">Plugin triage</a>
-<a href="museum.html">Debugging exhibits</a>
+<a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin reference</div>
 <article><h1 id="the-cedron-plugin-framework">The Cedron plugin framework</h1>
@@ -144,7 +143,7 @@
 </tr>
 <tr>
 <td>Bundled and example plugins</td>
-<td><code>examples/plugins/**</code> (bundled and Explore examples embedded in Cedron)</td>
+<td><code>examples/plugins/**</code> (bundled and Explore examples embedded in Cedron Lab)</td>
 <td>Bundled <code>log-alerts</code>, <code>task-list</code>, <code>number-lines</code>, plus bundled directory projects <code>patch-review</code> (diff review), <code>json-inspect</code> (JSON/NDJSON inspection), <code>log-summary</code>, <code>template-lab</code>, <code>changelog-draft</code>, <code>csv-report</code>, <code>workflow-lint</code> (workflow type/cost checks and bounded dry-runs) and <code>notes-audit</code>. Optional Explore examples cover automation, findings, budgets, routing previews, live UI and multi-file projects such as <code>evolution-lab/</code> and <code>demo-project/</code>; the source tree also ships <code>guide.cedr</code> (knowledge) and <code>desktop-demo.cedr</code> (mock-safe computer). Their authority is exactly the capabilities they declare.</td>
 </tr>
 <tr>
@@ -154,7 +153,7 @@
 </tr>
 <tr>
 <td>Configuration and init scripts</td>
-<td><code>cedron-project/src/config_script.rs</code> + <code>cedron config</code></td>
+<td><code>cedron-project/src/config_script.rs</code> + <code>cedron-lab config</code></td>
 <td>The same Cedron runtime, declarations, host procedures and capability checks for personal user configuration and project or portfolio configuration.</td>
 </tr>
 <tr>
@@ -194,14 +193,14 @@
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>lab=$(mktemp -d)
 export CEDRON_BUNDLE="$lab/project" CEDRON_PLUGIN_SESSION_DIR="$lab/sessions"
 mkdir -p "$CEDRON_BUNDLE" "$CEDRON_PLUGIN_SESSION_DIR"
-cedron plugin check handoff-note.cedr
-cedron plugin try handoff-note.cedr format-note Ada 'Verify the migration'
-cedron plugin install handoff-note.cedr
-cedron plugin set handoff-note team Commerce
-cedron plugin run handoff-note format-note Ada 'Verify the migration'</code></pre></div>
-<p>The trial prints <code>[Platform] Ada → Verify the migration</code>. The installed copy prints <code>[Commerce] Ada → Verify the migration</code>. A trial has no saved settings. Launch <code>cedron visual</code> from the same shell, open <strong>Activity → Plugins</strong>, select <strong>handoff-note</strong>, and use <strong>Write a handoff</strong>. Check the path on the page if your terminal and window show different installations. Closing the shell restores your usual environment. The temporary folder remains for inspection.</p>
+cedron-lab plugin check handoff-note.cedr
+cedron-lab plugin try handoff-note.cedr format-note Ada 'Verify the migration'
+cedron-lab plugin install handoff-note.cedr
+cedron-lab plugin set handoff-note team Commerce
+cedron-lab plugin run handoff-note format-note Ada 'Verify the migration'</code></pre></div>
+<p>The trial prints <code>[Platform] Ada → Verify the migration</code>. The installed copy prints <code>[Commerce] Ada → Verify the migration</code>. A trial has no saved settings. Launch <code>cedron-lab visual</code> from the same shell, open <strong>Activity → Plugins</strong>, select <strong>handoff-note</strong>, and use <strong>Write a handoff</strong>. Check the path on the page if your terminal and window show different installations. Closing the shell restores your usual environment. The temporary folder remains for inspection.</p>
 </section><section><h2 id="installation-and-data">Installation and data</h2>
-<p><strong>Project</strong> is the default. Use it for a single client, queue, release or pipeline. <strong>Session</strong> is ephemeral for the current Cedron run (<code>cedron plugin --session</code>, <code>/plugin --session</code> in the TUI, the Session option in Plugins, or Cedron <code>std/cedron-lab/plugins</code>). Session copies shadow lower copies, are never persisted and disappear on unload, clear-session or host exit. A running GUI, TUI, script host or Scheduler worker shares one session directory through <code>CEDRON_PLUGIN_SESSION_DIR</code>, so session plugins load live without restarting. <strong>Global</strong> shares one installation across projects using the same session store. It is useful for a personal checker or a reusable tool that does not retain client information. A global installation shares configuration, state, pending requests, and the last run of each schedule. A request reviewed in a window uses that window's context. Inspect the target before delivery.</p>
+<p><strong>Project</strong> is the default. Use it for a single client, queue, release or pipeline. <strong>Session</strong> is ephemeral for the current Cedron run (<code>cedron-lab plugin --session</code>, <code>/plugin --session</code> in the TUI, the Session option in Plugins, or Cedron <code>std/cedron-lab/plugins</code>). Session copies shadow lower copies, are never persisted and disappear on unload, clear-session or host exit. A running GUI, TUI, script host or Scheduler worker shares one session directory through <code>CEDRON_PLUGIN_SESSION_DIR</code>, so session plugins load live without restarting. <strong>Global</strong> shares one installation across projects using the same session store. It is useful for a personal checker or a reusable tool that does not retain client information. A global installation shares configuration, state, pending requests, and the last run of each schedule. A request reviewed in a window uses that window's context. Inspect the target before delivery.</p>
 <p>The home project and the global store are separate. The project lookup uses the active Catalog, then the home fallback. Check these paths when debugging.</p>
 <table>
 <thead>
@@ -229,28 +228,28 @@ cedron plugin run handoff-note format-note Ada 'Verify the migration'</code></pr
 </tr>
 </tbody>
 </table>
-<p>A custom <code>CEDRON_PLUGIN_SESSION_DIR</code> replaces the session directory. Session scope is independent of <code>CEDRON_PLUGIN_SESSION_DIR</code>; set <code>CEDRON_PLUGIN_SESSION_DIR</code> only for an explicit ephemeral directory in tests or embedders. Precedence is Session &gt; Project &gt; Global &gt; Bundled. A single-file manifest is copied to <code>&lt;id&gt;/manifest.cedr</code>; its contents are Cedron. Directory projects are stored under <code>&lt;id&gt;/source/plugin.cedr</code> plus supporting files, with the same state, settings, actions, lock and markers. Every manifest has an explicit semantic version (legacy manifests default to <code>0.1.0</code>) and a deterministic source or bundle fingerprint persisted in <code>state.json</code>; updates and reviewed revisions record previous/current version and fingerprint provenance and back up the full bundle (<code>previous.cedr</code> or <code>previous/</code>). <code>cedron plugin previous-bundle</code> and the visual previous-version preview expose every backed-up file, and rollback restores added, changed and removed files as one reviewed unit. Keep the editable source or project directory in version control. Local saved data and settings are plain text. Do not use them to store credentials.</p>
+<p>A custom <code>CEDRON_PLUGIN_SESSION_DIR</code> replaces the session directory. Session scope is independent of <code>CEDRON_PLUGIN_SESSION_DIR</code>; set <code>CEDRON_PLUGIN_SESSION_DIR</code> only for an explicit ephemeral directory in tests or embedders. Precedence is Session &gt; Project &gt; Global &gt; Bundled. A single-file manifest is copied to <code>&lt;id&gt;/manifest.cedr</code>; its contents are Cedron. Directory projects are stored under <code>&lt;id&gt;/source/plugin.cedr</code> plus supporting files, with the same state, settings, actions, lock and markers. Every manifest has an explicit semantic version (legacy manifests default to <code>0.1.0</code>) and a deterministic source or bundle fingerprint persisted in <code>state.json</code>; updates and reviewed revisions record previous/current version and fingerprint provenance and back up the full bundle (<code>previous.cedr</code> or <code>previous/</code>). <code>cedron-lab plugin previous-bundle</code> and the visual previous-version preview expose every backed-up file, and rollback restores added, changed and removed files as one reviewed unit. Keep the editable source or project directory in version control. Local saved data and settings are plain text. Do not use them to store credentials.</p>
 <h3 id="see-a-collision-without-losing-data">See a collision without losing data</h3>
 <p>Continue in the isolated shell with the project copy from above.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin --global install handoff-note.cedr
-cedron plugin --global set handoff-note team Studio
-cedron plugin list
-cedron plugin run handoff-note format-note Ada Test
-cedron plugin --global run handoff-note format-note Ada Test
-cedron plugin disable handoff-note
-cedron plugin run handoff-note format-note Ada Test
-cedron plugin enable handoff-note</code></pre></div>
-<p>Look for a conflict warning. The ordinary call uses Commerce. Explicit Global uses Studio. The call after disable should fail. An installed project manifest wins even if it is disabled, unreadable or invalid. This protects a project from unexpectedly switching policies. A session copy takes precedence over both for the current run; unload it with <code>cedron plugin --session unload NAME</code> or <code>/plugin unload NAME</code> to reveal the lower copy. The CLI sends warnings to standard error. The app marks a conflict in each view. Use the Global view or put <code>--global</code> before the command to change shared settings.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin --global install handoff-note.cedr
+cedron-lab plugin --global set handoff-note team Studio
+cedron-lab plugin list
+cedron-lab plugin run handoff-note format-note Ada Test
+cedron-lab plugin --global run handoff-note format-note Ada Test
+cedron-lab plugin disable handoff-note
+cedron-lab plugin run handoff-note format-note Ada Test
+cedron-lab plugin enable handoff-note</code></pre></div>
+<p>Look for a conflict warning. The ordinary call uses Commerce. Explicit Global uses Studio. The call after disable should fail. An installed project manifest wins even if it is disabled, unreadable or invalid. This protects a project from unexpectedly switching policies. A session copy takes precedence over both for the current run; unload it with <code>cedron-lab plugin --session unload NAME</code> or <code>/plugin unload NAME</code> to reveal the lower copy. The CLI sends warnings to standard error. The app marks a conflict in each view. Use the Global view or put <code>--global</code> before the command to change shared settings.</p>
 <p>If you want the global version back in this project, preserve any project data you need, then remove the local installation. To run both independently, change one plugin's name and install it as a separate plugin. Changing a page title alone has no effect on identity.</p>
 <h3 id="upgrade-and-rollback">Upgrade and rollback</h3>
-<p>Use <code>cedron plugin update handoff-note.cedr</code> (or a project directory path) for a revision under the same name. The update retains stored data and saves the previous complete bundle; <code>cedron plugin previous-bundle NAME</code> inspects it, and <code>cedron plugin rollback NAME</code> restores it. A newly declared setting starts with its default unless an override is present. Treat saved keys as a public format. Use versioned keys and an explicit migration hook for incompatible changes. Test the old and new sources against a copy of representative data. A code rollback cannot restore overwritten data. Disable the plugin before taking a backup, and keep backup files out of the live registry.</p>
+<p>Use <code>cedron-lab plugin update handoff-note.cedr</code> (or a project directory path) for a revision under the same name. The update retains stored data and saves the previous complete bundle; <code>cedron-lab plugin previous-bundle NAME</code> inspects it, and <code>cedron-lab plugin rollback NAME</code> restores it. A newly declared setting starts with its default unless an override is present. Treat saved keys as a public format. Use versioned keys and an explicit migration hook for incompatible changes. Test the old and new sources against a copy of representative data. A code rollback cannot restore overwritten data. Disable the plugin before taking a backup, and keep backup files out of the live registry.</p>
 <h3 id="work-in-a-multi-file-project">Work in a multi-file project</h3>
 <p>Create a project from a template in the terminal or in <strong>Activity → Plugins → Advanced → Author a plugin</strong>:</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin new --project --template multi-module handoff-project
-cedron plugin check handoff-project
-cedron plugin try handoff-project summary
-cedron plugin install handoff-project
-cedron plugin update handoff-project</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin new --project --template multi-module handoff-project
+cedron-lab plugin check handoff-project
+cedron-lab plugin try handoff-project summary
+cedron-lab plugin install handoff-project
+cedron-lab plugin update handoff-project</code></pre></div>
 <p>The workspace opens both single <code>.cedr</code> files and project folders, lists <code>plugin.cedr</code> and supporting files, adds or removes relative paths, edits and saves each file, reloads from disk, checks and tries the whole bundle, and previews the resulting layout and files (which can be installed or updated in one step). Saving rejects absolute paths, <code>.</code>/<code>..</code>, backslashes, symlink escapes and oversized files. Examples of template output and module imports are in <code>cedron_plugin::templates</code>, <code>examples/plugins/demo-project/</code> and <code>examples/plugins/evolution-lab/</code>.</p>
 <h3 id="evolve-a-complete-project-bundle">Evolve a complete project bundle</h3>
 <p>With <code>(capability rewrite)</code>, a plugin can inspect the loaded bundle with <code>(cedron-lab/files)</code> and propose a complete replacement with <code>(cedron-lab/rewrite-bundle files)</code>, where <code>files</code> is a list of <code>(path text)</code> pairs including the <code>"plugin.cedr"</code> entry. Proposals can add, change or remove supporting files. The host validates identity, capability subset, strictly greater version, path safety and project limits before queueing; apply rechecks the exact bundle fingerprint and requires approval; stale proposals fail. <code>previous</code>/<code>previous-bundle</code> and rollback preserve the full bundle, and <code>learn-limit</code> plus <code>evolution-lab</code> demonstrate entry-only and multi-file evolution. The separate <code>cedron-revision</code> connector cannot be delivered.</p>
@@ -331,9 +330,9 @@ cedron plugin update handoff-project</code></pre></div>
   (hook record (build outcome)
     (cedron-lab/put "latest" (string-append build " · " outcome)))
   (hook latest () (cedron-lab/get "latest" "Waiting for a build")))</code></pre></div>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install build-feed.cedr
-cedron plugin emit ci.finished 712 passed
-cedron plugin run build-feed latest</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install build-feed.cedr
+cedron-lab plugin emit ci.finished 712 passed
+cedron-lab plugin run build-feed latest</code></pre></div>
 <p>Both calls print <code>712 · passed</code>. Producers can be local scripts or CI wrappers with access to the same installation. Emit checks enabled plugins in name order. An explicit subscription wins over a hook named exactly like the topic, and a hook whose name equals the topic is the fallback when no explicit binding exists. The same plugin receives a given emission once. CLI <code>emit</code> is a local test and script producer and does not enforce a host topic's capability; host publishers do. Different subscribers do not share a transaction. If one fails, earlier effects can remain. Include a stable event ID in workflows that retry. A custom topic is inert until a producer emits it. Emitting a built-in topic from the CLI exercises the subscribers with supplied test data. It does not start a real host operation.</p>
 <h3 id="subwriter-to-the-visual-host">Subwriter to the visual host</h3>
 <p>The visual host publishes these read-only events to enabled subscribers. Declare <code>(capability observe)</code>. Opening a plugin surface is optional. The arguments are strings. A subscriber can store a summary, update counters, or draft an action if it also declares the corresponding permission.</p>
@@ -382,7 +381,7 @@ cedron plugin run build-feed latest</code></pre></div>
     (string-append (cedron-lab/get "place" "No tab event") " · "
                    (cedron-lab/get "work" "No activity event") " · "
                    (cedron-lab/get "last" "No operation event"))))</code></pre></div>
-<p>Save as <code>activity-log.cedr</code>. Install it, allow discovery to refresh, switch tabs and run the summary hook. For a deterministic trial without the desktop use <code>cedron plugin emit app.activity 2 1</code> then <code>cedron plugin run activity-log summary</code>. The middle field reads <code>2 runs, 1 actions</code>.</p>
+<p>Save as <code>activity-log.cedr</code>. Install it, allow discovery to refresh, switch tabs and run the summary hook. For a deterministic trial without the desktop use <code>cedron-lab plugin emit app.activity 2 1</code> then <code>cedron-lab plugin run activity-log summary</code>. The middle field reads <code>2 runs, 1 actions</code>.</p>
 <p>Events are best-effort notifications. The window processes them on a worker in arrival order. It can buffer 128 waiting notifications. Overflow is shown in the strip and excess updates can be skipped. The queue does not survive window closure. Keep authoritative audit data with the source system. Use a UI hook for fresh snapshot reads. Background subscribers receive only the event arguments.</p>
 <h3 id="how-to-add-a-host-integration">How to add a host integration</h3>
 <p>Cedron owns the point where an operation starts. Define a <code>Topic</code> with its name, required permission and input count in the owning subsystem. Publish through <code>cedron_plugin::extensions::Topic</code> using the active project's registry. Pass the minimum data needed. The dispatcher resolves enabled copies, loads the selected source, checks the permission and invokes the declared hook. A result of <code>#f</code> abstains. Other values become text paired with the installation ID. The host must interpret those values using a closed set of allowed decisions and choose a fallback for disagreements, invalid input and errors. See <code>cedron-project/src/scheduler/routing.rs</code> for a complete implementation.</p>
@@ -440,11 +439,11 @@ invokes the policy directly and reads its answer, which is deterministic:
 </table>
 <p>Use lowercase <code>idle</code> and <code>busy</code> when previewing. In the Home composer, Enter while busy queues the message first. A worker checks for a side route. The host moves the queued item only if its identity and model still match, the main turn is still active, and the side chat is free. An explicit Queue click keeps work queued. Steer and /btw retain their existing meanings. The side answer uses recent context and live status. It does not run tools, edit files, or become another main conversation turn.</p>
 <p>Explicit personal-work instructions and existing delegation decisions take precedence over plugin advice. Local idle routing also excludes plan-only matches, ordinary chatter, Telegram, scheduled turns identified by the scheduler and turns already in a plane. Invalid decisions, incompatible votes or failed routing calls leave normal routing in place. A delegation decision selects an orchestration path. The agent still has to produce a valid proposal. Normal acceptance and Auto-accept settings apply. Verify receipts before assuming any child started. No fixed response time is promised.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin run fast-smart-reply classify busy 'Any update?'
-cedron plugin run fast-smart-reply classify idle 'What is a closure?'
-cedron plugin run fast-smart-reply classify idle 'Implement the parser and run the tests'
-cedron plugin set fast-smart-reply delegate no
-cedron plugin run fast-smart-reply classify idle 'Implement the parser and run the tests'</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin run fast-smart-reply classify busy 'Any update?'
+cedron-lab plugin run fast-smart-reply classify idle 'What is a closure?'
+cedron-lab plugin run fast-smart-reply classify idle 'Implement the parser and run the tests'
+cedron-lab plugin set fast-smart-reply delegate no
+cedron-lab plugin run fast-smart-reply classify idle 'Implement the parser and run the tests'</code></pre></div>
 <p>Expect <code>side</code>, <code>quick</code>, <code>delegate</code>, then <code>pass</code>. You can also change <code>side</code>, <code>quick</code>, <code>max-question</code> and <code>project-trigger</code>. A nonempty trigger selects requests beginning with your phrase for delegation. Preview tests the classifier alone. The host can still apply its precedence rules.</p>
 </section><section><h2 id="two-languages-in-one-hook">Two languages in one hook</h2>
 <p>Use Cedron to manage state, decisions, forms and graphics. Use the existing Cedron AI interpreter for a deterministic calculation or data transformation inside a hook. Source and input cross separate arguments. Supply the input through the inlet <code>(&amp;)</code> so pasted text stays data.</p>
@@ -453,16 +452,16 @@ cedron plugin run fast-smart-reply classify idle 'Implement the parser and run t
   (capability ai)
   (hook add-buffer (minutes)
     (cedron-lab/ai "(= x (&amp;) |(+ x 15)|)" minutes)))</code></pre></div>
-<p>Save as <code>estimate.cedr</code>. Running <code>cedron plugin try estimate.cedr add-buffer 40</code> prints <code>55</code>. The return value is text. Check <code>string-&gt;number</code> before using a number in Cedron. Each call creates a fresh Cedron AI run with a fresh record. Source, input and output each have a 64 KiB limit. This bridge disables model calls, imports and external resources. For work that needs the full host, propose a reviewed app operation. A Cedron AI diagnostic fails the hook.</p>
+<p>Save as <code>estimate.cedr</code>. Running <code>cedron-lab plugin try estimate.cedr add-buffer 40</code> prints <code>55</code>. The return value is text. Check <code>string-&gt;number</code> before using a number in Cedron. Each call creates a fresh Cedron AI run with a fresh record. Source, input and output each have a 64 KiB limit. This bridge disables model calls, imports and external resources. For work that needs the full host, propose a reviewed app operation. A Cedron AI diagnostic fails the hook.</p>
 <p>The Steel Scheme engine behind Cedron is private to the adapter in <code>cedron</code>. Write against the <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/procedures.txt">procedure list</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/base.cedr">base library</a>. The supported language is a bounded Cedron subset with integers, recursion, closures, pairs, vectors and higher-order procedures. A complete R7RS system or the host filesystem is not part of the contract. Keep recursive traversals bounded, supply both branches of <code>if</code>, and test non-ASCII inputs.</p>
 </section><section><h2 id="a-live-desktop-monitor">A live desktop monitor</h2>
 <p>Install <strong>Agent Map</strong> from Explore examples. Open it from the strip. The header reads the actual window's Scheduler activity and counts of runs and actions. The three stages below it show the latest explicit reports from your own producer. Until it sends data, those stages are idle.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin set agent-map title 'Checkout migration'
-cedron plugin set agent-map verify 'QA'
-cedron plugin emit pipeline.status plan passed 'Change list approved'
-cedron plugin emit pipeline.status build running 'Running checkout tests'
-cedron plugin emit pipeline.status build failed 'Fixture 41 differs'
-cedron plugin run agent-map report</code></pre></div>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin set agent-map title 'Checkout migration'
+cedron-lab plugin set agent-map verify 'QA'
+cedron-lab plugin emit pipeline.status plan passed 'Change list approved'
+cedron-lab plugin emit pipeline.status build running 'Running checkout tests'
+cedron-lab plugin emit pipeline.status build failed 'Fixture 41 differs'
+cedron-lab plugin run agent-map report</code></pre></div>
 <p>Click Builder to inspect its latest detail. Use Dock right to work beside Cedron, Separate window to move it to a second display, or Workspace to use the main area. Agent Map saves the selected view. The mount setting is the initial selection before a view has been saved. Closing the view stops UI refresh. Explicit events can still update its stored data.</p>
 <h3 id="read-the-application-without-changing-it">Read the application without changing it</h3>
 <p>A UI instance declaring <code>observe</code> receives a snapshot when Cedron starts each UI event. <code>(cedron-lab/read "/state/runs_active")</code> selects a field by JSON Pointer. Missing paths and calls outside a UI snapshot return <code>#f</code>. String fields return their text. Numbers, booleans, arrays, objects and null return JSON text. In particular, the string <code>"false"</code> is truthy in Cedron. Compare boolean values to <code>"true"</code> explicitly. Each selected value must fit in 64 KiB. Use a narrower path for large results. Escape a literal slash as <code>~1</code> and a tilde as <code>~0</code> inside a path component.</p>
@@ -512,7 +511,7 @@ cedron plugin run agent-map report</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p>These are point-in-time views. Reading a schema does not execute an operation. Inspect <code>cedron app state</code> and <code>cedron app api</code> with an attached window to find the fields your build supplies. Even read access can expose client data. Review combinations of observe, state, chat and proposal permissions before enabling an installation.</p>
+<p>These are point-in-time views. Reading a schema does not execute an operation. Inspect <code>cedron-lab app state</code> and <code>cedron-lab app api</code> with an attached window to find the fields your build supplies. Even read access can expose client data. Review combinations of observe, state, chat and proposal permissions before enabling an installation.</p>
 <h3 id="request-a-change">Request a change</h3>
 <p>The app capability queues a structured operation. Construct JSON strings with <code>cedron-lab/json</code> so quotes and newlines remain inside the argument.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(plugin "reviewer"
@@ -532,7 +531,7 @@ cedron plugin run agent-map report</code></pre></div>
 <li>Test Session, Project and Global scopes. Check that a project conflict produces one effective subscriber and an explicit warning, and that a session copy shadows lower copies only for the run. Verify an inherited copy cannot be silently reconfigured through the project view.</li>
 <li>Test a narrow screen, the default theme and its alternate, and a closed or disabled plugin while work is pending. Validate results after reopening.</li>
 <li>For actions, inspect the exact payload, refusal, retry and approval paths. For schedules, verify the first due pass and the next interval.</li>
-<li>Keep a copy of the prior source and state. Deliver reviewed code, setup instructions, tests and a rollback procedure. Record which Cedron build you used. The catalog suite runs with <code>CEDRON=/absolute/path/to/cedron bash test.sh</code>.</li>
+<li>Keep a copy of the prior source and state. Deliver reviewed code, setup instructions, tests and a rollback procedure. Record which Cedron build you used. The catalog suite runs with <code>CEDRON=/absolute/path/to/cedron-lab bash test.sh</code>.</li>
 </ol>
 <p>For a larger stateful example, read <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/release-desk">Release Desk</a>. It separates evidence from blockers, records one undo step and drafts a handoff for review. A complete progress bar alone cannot approve a release.</p>
 </section><section><h2 id="license">License</h2>

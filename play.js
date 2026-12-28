@@ -9,7 +9,7 @@
   (discover ?f)]o[(?f 5)]o`
     },
     restock: {
-      name: 'Stock and pack sizes', filename: 'restock.cedr', args: '17 40 6', lesson: '#stock',
+      name: 'Stock and pack sizes', filename: 'restock.cedr', args: '17 40 6',
       about: 'A shop has 17 notebooks and needs 40. Each pack contains 6. Change the first argument to 34 to see how many packs the shop needs.',
       source: `(define stock (string->number (car args)))
 (define target (string->number (cadr args)))
@@ -18,17 +18,12 @@
 (ceiling (/ missing pack))`
     },
     recovery: {
-      name: 'Service recovery', filename: 'recovery.cedr', args: '80 1/2 3', lesson: '#stock',
+      name: 'Service recovery', filename: 'recovery.cedr', args: '80 1/2 3',
       about: '80 services are offline. Half recover each hour. The output estimates how many remain offline after three hours. Change the middle argument to 3/4.',
       source: `(define offline (string->number (car args)))
 (define rate (string->number (cadr args)))
 (define hours (string->number (caddr args)))
 (ceiling (* offline (expt (- 1 rate) hours)))`
-    },
-    decision: {
-      name: 'Queue decision', filename: 'queue-decision.cedr', args: '', lesson: '#decision',
-      about: 'Compare two values and return a clear decision. Edit the numbers, then run the expression.',
-      source: '(if (< 3 5) "start" "wait")'
     },
     orbit: {
       name: 'Orbit · follow a pipeline', filename: 'orbit.cedr', args: '', lesson: '#orbit',
@@ -105,7 +100,7 @@
   const lesson = el('lesson')
   let worker = null
   let timer = null
-  let current = 'decision'
+  let current = 'discover'
   let fileNumber = 0
 
   for (const [id, template] of Object.entries(templates)) picker.add(new Option(template.name, id))
@@ -120,7 +115,7 @@
   }
 
   function select(id) {
-    current = templates[id] ? id : 'decision'
+    current = templates[id] ? id : 'discover'
     const template = templates[current]
     picker.value = current
     source.value = template.source
@@ -130,9 +125,8 @@
     el('arguments-label').textContent = args.disabled ? 'No input arguments' : 'Input arguments'
     el('hint').textContent = template.about
     el('edit-label').textContent = `Edit ${template.filename}`
-    lesson.href = template.lesson
-    lesson.textContent = current === 'decision' ? 'Lesson walkthrough ↓' : 'Read this example ↓'
-    lesson.hidden = false
+    lesson.hidden = !template.lesson
+    if (template.lesson) lesson.href = template.lesson
     inspect.hidden = current !== 'workflow'
     finish('Ready', 'Run the program to see its result.')
   }
@@ -218,7 +212,9 @@
       if (!worker) execute()
     }
   })
-  const requested = new URLSearchParams(location.search).get('example')
+  const params = new URLSearchParams(location.search)
+  const modes = {workflow: 'workflow', visual: 'app'}
+  const requested = params.get('example') || modes[params.get('mode')]
   const initial = location.hash === '#try' ? 'recovery' : 'discover'
   select(Object.hasOwn(templates,requested) ? requested : initial)
 })()
