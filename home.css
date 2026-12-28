@@ -56,7 +56,21 @@ main p{color:#494944;letter-spacing:-.01em;text-wrap:pretty}
 .product-list,.deep-list{list-style:none;margin:0;padding:0}
 .product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%}
 .product-list a,.deep-list a{display:flex;align-items:center;gap:18px;padding:17px 0;border-top:1px solid var(--rule)}
-.product-list img{width:46px;height:46px;flex:none}
+#products .bite-body{max-width:none}
+.product-list a{padding:clamp(22px,3vw,44px) 0;align-items:flex-start}
+.product-list img{width:clamp(64px,6.5vw,96px);height:auto;flex:none}
+.product-list a strong{font-size:clamp(32px,3.2vw,52px);letter-spacing:-.045em}
+.product-list a small{max-width:36ch;font-size:clamp(16px,1.35vw,20px);margin-top:9px}
+.product-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;list-style:none;padding:0;margin:0}
+.product-extras a{display:flex;gap:12px;align-items:center;padding:16px 0;border-block:1px solid var(--rule);font-size:19px;letter-spacing:-.02em}
+.product-list a:hover strong,.product-extras a:hover{color:var(--action)}
+@media(max-width:760px){
+ .product-list a{gap:14px}
+ .product-list img{width:58px}
+ .product-extras{display:flex;gap:20px;flex-wrap:wrap;border-block:1px solid var(--rule);row-gap:0}
+ .product-extras a{border:0;font-size:16px;gap:8px}
+ .product-extras img{width:26px;height:26px}
+}
 .product-list span,.deep-list span:last-child{flex:1;min-width:0}
 .product-list strong,.deep-list strong{display:block;font-weight:500;font-size:clamp(21px,1.7vw,27px);line-height:1.15;letter-spacing:-.03em}
 .product-list small,.deep-list small{display:block;margin-top:4px;font-size:16px;line-height:1.4;color:#54544c}
