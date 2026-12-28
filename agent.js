@@ -6,7 +6,7 @@ import {
   visualDocToCedronScript,
   LOCAL_MODELS,
   modelById
-} from './assets/play/cedron-lab-lite.js'
+} from './assets/play/cedron-lite.js'
 import { renderVisual } from './assets/play/visual-preview.js'
 
 const STORAGE_KEY = 'fmzbl.cedron-lab-lite.v1'
@@ -148,7 +148,8 @@ const activityList = $('agent-activity'), activityCount = $('activity-count'), m
 const agentForm = $('agent-form'), agentRequest = $('agent-request'), agentHint = $('agent-hint'), agentSend = $('agent-send'), agentStop = $('agent-stop'), agentStatus = $('agent-status')
 
 let activePath = 'app.cedr'
-let taskMode = 'explore'
+let taskMode = 'chat'
+const conversation = []
 let model = null
 let setupController = null
 let taskController = null
@@ -798,14 +799,31 @@ async function runAgentTask() {
       libMode = 'explain'
       taskRequest = `Review the active file ${activePath}. List what works, concrete risks and the highest-impact improvements.\n${request}`
     }
-    const result = await session.runTask(taskRequest, {
-      mode: libMode,
-      activePath,
-      activeContent,
-      signal: taskController.signal
-    })
+    let result
+    if (taskMode === 'chat') {
+      conversation.push({ role: 'user', content: taskRequest })
+      result = await session.chat(conversation, { signal: taskController.signal, activePath })
+      conversation.push({ role: 'assistant', content: result.reply || result.summary || '' })
+      if (conversation.length > 16) conversation.splice(0, conversation.length - 16)
+      renderFileList()
+      if (result.files && result.files.length) {
+        const last = result.files[result.files.length - 1]
+        if (workspace.has(last)) await selectFile(last, { run: false })
+        if (folderHandle) await flushAgentWrites()
+      }
+      appendMessage('assistant', result.reply || result.summary || 'Done.')
+    } else {
+      result = await session.runTask(taskRequest, {
+        mode: libMode,
+        activePath,
+        activeContent,
+        signal: taskController.signal
+      })
+    }
     const elapsed = ((performance.now() - started) / 1000).toFixed(1)
-    if (result.kind === 'app') {
+    if (result.kind === 'chat') {
+      // the reply and any written file were already shown above
+    } else if (result.kind === 'app') {
       await selectFile(result.path, { run: false })
       renderVisual(preview, result.doc, {
         onAction: async (actionId, fields) => {
@@ -983,7 +1001,7 @@ renderModelOptions()
 applyFullMode(fullMode)
 renderFileList()
 projectMeta.textContent = `Browser workspace · ${workspace.list().length} files`
-setTaskMode('explore')
+setTaskMode('chat')
 resetHint()
 selectFile(activePath)
 renderLedger()

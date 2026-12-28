@@ -119,11 +119,12 @@
 
         <div id="agent-chat" class="fl-chat" hidden>
           <div class="fl-modes" role="group" aria-label="Agent task mode">
-            <button type="button" class="fl-mode is-active" data-mode="explore">Explore project</button>
+            <button type="button" class="fl-mode is-active" data-mode="chat">Chat</button>
             <button type="button" class="fl-mode" data-mode="app">Visual app</button>
             <button type="button" class="fl-mode" data-mode="workflow">AI workflow</button>
             <button type="button" class="fl-mode" data-mode="script">Cedron</button>
             <button type="button" class="fl-mode" data-mode="explain">Explain</button>
+            <button type="button" class="fl-mode" data-mode="explore">Explore project</button>
             <button type="button" class="fl-mode" data-mode="fix" data-full hidden>Fix error</button>
             <button type="button" class="fl-mode" data-mode="review" data-full hidden>Review</button>
           </div>
@@ -151,13 +152,14 @@
             <div class="fl-ledger-actions"><button type="button" class="fl-btn fl-btn-quiet" id="export-ledger">Export ledger</button><button type="button" class="fl-btn fl-btn-quiet" id="clear-ledger">Clear</button></div>
           </details>
           <div class="fl-suggest" id="agent-suggest" aria-label="Example tasks">
+            <button type="button" class="fl-chip" data-mode="chat" data-prompt="Write a script that totals my monthly expenses and prints the total.">Write a script for me</button>
             <button type="button" class="fl-chip" data-mode="explore" data-prompt="Explore our project. Tell us what is strong and propose creative professional products we could build with Cedron Lab and Cedron.">Explore the project</button>
             <button type="button" class="fl-chip" data-mode="app" data-prompt="Build a release readiness app for payments-api 2.8.0 with three gates: tests passed, integration passed, release notes signed. Include Run checks and Approve release actions.">Build a visual app</button>
             <button type="button" class="fl-chip" data-mode="workflow" data-prompt="Write a typed AI review workflow with test and compatibility branches, then run its deterministic local gate.">Write an AI workflow</button>
           </div>
           <form id="agent-form" class="fl-agent-form">
             <label class="fl-sr" for="agent-request">Task for Cedron Lab Lite</label>
-            <textarea id="agent-request" rows="3" maxlength="700" placeholder="Describe an app, script, workflow or review…"></textarea>
+            <textarea id="agent-request" rows="3" maxlength="700" placeholder="Ask the agent to write or change a file for you, e.g. “write a script that totals my expenses”…"></textarea>
             <div class="fl-agent-foot">
               <span class="fl-hint" id="agent-hint">0 / 700 · Ctrl or ⌘ + Enter sends</span>
               <div class="fl-agent-buttons">

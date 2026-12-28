@@ -30,7 +30,7 @@ main p{color:#494944;letter-spacing:-.01em;text-wrap:pretty}
 .solid:hover{background:var(--coral);color:var(--ink)}
 .under{font-size:16px;border-bottom:1px solid;line-height:1.65}
 .stage{position:relative;display:block}
-.stage svg{width:100%;display:block;cursor:pointer;overflow:visible}
+.stage svg{width:100%;display:block;cursor:pointer;overflow:hidden}
 .stage figcaption{position:absolute;top:calc(100% + 12px);right:0;color:#62625c;font-size:10px;display:flex;align-items:center;gap:10px}
 .stage button{font:13px/1 Arial;width:30px;height:30px;border:1px solid var(--rule);border-radius:50%}
 @media(prefers-reduced-motion:reduce){.stage figcaption{display:none}}
