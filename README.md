@@ -2,18 +2,18 @@
 
 [FMZBL Lab](https://fmzbl.com/) is based in Montevideo, Uruguay.
 
-| Product | Start here |
+| Product | Guide |
 | --- | --- |
-| <img src="assets/cedron-lab.svg" width="48" alt=""> [Cedron Lab](https://github.com/fmzbl-studio/cedron-lab) | [Run your first task](https://fmzbl.com/cedron-start.html) |
-| <img src="assets/cedron.svg" width="48" alt=""> [Cedron](https://github.com/fmzbl-studio/cedron) | [Explore the language](https://fmzbl.com/script.html) |
-| <img src="assets/cedron-plugins.svg" width="28" alt=""> [Cedron Plugins](https://github.com/fmzbl-studio/cedron-plugins) | [Build a commit title guard](https://fmzbl.com/plugins.html) |
-| <img src="assets/cedron-lite.svg" width="28" alt=""> [Cedron Lab Lite](https://fmzbl.com/lite.html) | [Open the browser workspace](https://fmzbl.com/agent.html) |
+| <img src="assets/cedron-lab.svg" width="48" alt=""> [Cedron Lab](https://github.com/fmzbl-studio/cedron-lab) | [First project walkthrough](https://fmzbl.com/cedron-start.html) |
+| <img src="assets/cedron.svg" width="48" alt=""> [Cedron](https://github.com/fmzbl-studio/cedron) | [Language guide](https://fmzbl.com/script.html) |
+| <img src="assets/cedron-plugins.svg" width="28" alt=""> [Cedron Plugins](https://github.com/fmzbl-studio/cedron-plugins) | [Plugin guide](https://fmzbl.com/plugins.html) |
+| <img src="assets/cedron-lite.svg" width="28" alt=""> [Cedron Lab Lite](https://fmzbl.com/lite.html) | [Browser workspace](https://fmzbl.com/agent.html) |
 
 [Product logos and downloads](docs/logos/)
 
 ## Site structure
 
-[Home](index.html) introduces the studio and the two main products. The
+[Home](index.html) introduces the lab and the two main products. The
 [Cedron Lab](cedron-lab.html), [Cedron](script.html) and [Cedron Lab Lite](lite.html)
 pages open with a patch comparison, a function search and a workflow inspection. The Lab comparison runs in JavaScript with original CLI reports in assets/examples. The other demos execute in the existing Cedron worker. Use python3 tools/check-showcase.py http://127.0.0.1:8000 to test the product pages against a local server.
 [About](about.html) covers the company and contact details. The

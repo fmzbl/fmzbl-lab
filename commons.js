@@ -66,7 +66,7 @@
     <div><a class="lab-wordmark" href="./"><img src="assets/mark-white.svg" width="38" height="38" alt="">FMZBL Lab</a><p>Montevideo, Uruguay</p><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a></div>
     <div><strong>Products</strong>${products.map(([href,label])=>navLink(href,label)).join('')}<a href="versions.html">Downloads</a></div>
     <div><strong>Resources</strong><a href="wiki-library.html">Documentation index</a><a href="wiki-script-spec.html">Language specification</a><a href="playgrounds.html">Playgrounds</a><a href="plugins.html">Plugins</a><a href="handbook.html">Command handbook</a></div>
-    <div><strong>Studio</strong><a href="about.html">About us</a><a href="platform.html">Site map</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub <i class="lab-diagonal" aria-hidden="true"></i></a><a href="about.html#contact">Contact</a></div>
+    <div><strong>Lab</strong><a href="about.html">About us</a><a href="platform.html">Site map</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub <i class="lab-diagonal" aria-hidden="true"></i></a><a href="about.html#contact">Contact</a></div>
   </div>`
   const dialog = document.createElement('dialog')
   dialog.className = 'lab-finder'
@@ -84,7 +84,7 @@
     ['wiki-library.html','Documentation index','Cedron Lab, Cedron and plugin manuals'],
     ['orbit.html','Orbit','The symbolic operator: solve, invert, differentiate, discover, witness'],
     ['wiki-orbit.html','Orbit guide','Symbolic expressions, constraints, operators and discovery'],
-    ['about.html','About FMZBL Lab','Independent software studio in Montevideo, Uruguay'],
+    ['about.html','About FMZBL Lab','Independent software lab in Montevideo, Uruguay'],
     ['script.html#orbit','Symbolic programming','Orbit examples and standard library'],
     ['platform.html','Platform map','Product documentation, tools and integrations'],
     ['wiki-recipes.html','Code examples','Short Cedron Lab and Cedron references'],

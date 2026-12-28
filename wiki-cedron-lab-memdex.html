@@ -151,7 +151,7 @@ m:e88aef14 09-25 "Security founded origin — Review every change to the…"</co
 </ul>
 <p>Writers lock <code>table</code> while they append, and write the blob before the table. An entry therefore never points past the blob's end. A reader consumes only whole lines, so it ignores a half-written line from another process.</p>
 </section><section><h2 id="forgetting">Forgetting</h2>
-<p>Deleting a conversation deletes its store (<code>sessions::Store::delete</code>, which Scheduler's <em>forget</em> and the studio use). Forgetting a history deletes the project's store (<code>History::forget</code>). A process that already holds a forgotten store's table drops it the next time it reads. A forgotten memory therefore cannot stay one key away.</p>
+<p>Deleting a conversation deletes its store (<code>sessions::Store::delete</code>, which Scheduler's <em>forget</em> and the lab use). Forgetting a history deletes the project's store (<code>History::forget</code>). A process that already holds a forgotten store's table drops it the next time it reads. A forgotten memory therefore cannot stay one key away.</p>
 </section><section><h2 id="limits">Limits</h2>
 <ul>
 <li>The history is indexed from the digest's window (<code>DIGEST_WINDOW</code> facts). A project with a longer past than that indexes it as it arrives, not retroactively.</li>

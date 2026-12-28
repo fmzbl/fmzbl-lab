@@ -90,7 +90,7 @@ const starterPlugin = `(plugin "panel-check"
 
 const starterReadme = `# FMZBL Lab project
 
-FMZBL Lab is a software studio in Montevideo. We build our own stack:
+FMZBL Lab is a software lab in Montevideo. We build our own stack:
 programming languages, agent runtimes and the tools that carry software from
 first commit to release.
 

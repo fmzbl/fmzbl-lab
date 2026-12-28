@@ -1055,7 +1055,8 @@ cedron-lab scheduler resume-schedules</code></pre></div>
 </table>
 <p>Per-area overrides use the pattern <code>CEDRON_STORAGE_&lt;AREA&gt;_MAX_MB</code>, <code>CEDRON_STORAGE_&lt;AREA&gt;_TTL_DAYS</code>, <code>CEDRON_STORAGE_&lt;AREA&gt;_MAX_ENTRIES</code> or <code>CEDRON_STORAGE_&lt;AREA&gt;_MIN_KEEP</code>, where <code>&lt;AREA&gt;</code> is a canonical storage area id uppercased with <code>-</code> replaced by <code>_</code> (for example <code>SESSIONS</code>, <code>CACHES</code>, <code>VISUAL_MEMORY</code>, <code>INPUT_HISTORY_D</code>). <code>cedron-lab config set</code> and config scripts validate them against the area catalog and their documented ranges; see <a href="wiki-cedron-lab-storage.html#configuration">Storage and memory management</a> for the full policy, area catalog and safety guarantees.</p>
 <h3 id="updates-and-release-channels">Updates and release channels</h3>
-<p>Cedron Lab checks GitHub Releases for a newer binary and <strong>notifies</strong> you; the default is never a silent or automatic install. The interactive startup hook schedules a non-blocking, throttled background check (at most once per interval, cached in <code>$CEDRON_HOME/update-state.json</code>), prints a one-line <code>current -&gt; latest</code> notice once per new version with the <code>cedron-lab update install</code> command, and records the release for <code>cedron-lab update status</code> and Scheduler. Checks are skipped on non-TTY starts, in CI and under <code>CEDRON_TEST_SANDBOX</code>; manual <code>cedron-lab update check|install| rollback</code> commands always remain available. See <a href="wiki-updates.html">Updates</a> for the feed/asset contract, security, checksum/rollback behavior and release process.</p>
+<p>Cedron Lab checks GitHub Releases for a newer binary and <strong>notifies</strong> you; the default is never a silent or automatic install. The interactive startup hook schedules a non-blocking, throttled background check (at most once per interval, cached in <code>$CEDRON_HOME/update-state.json</code>). When a newer release exists it shows one reminder per new version that names both choices — install now, or keep being notified — and how to stop reminders: a plain stderr line on a CLI/REPL start, or a two-row in-app banner in the fullscreen TUI (<code>[i] install now</code>, <code>[a] auto-install on</code>, <code>[n] stop reminders</code>, <code>[Esc] dismiss</code>). The release is recorded for <code>cedron-lab update status</code> and Scheduler. Checks are skipped on non-TTY starts, in CI and under <code>CEDRON_TEST_SANDBOX</code>; manual <code>cedron-lab update check|install|rollback</code> commands always remain available.</p>
+<p>To choose what happens, run <code>cedron-lab update setup</code> on a terminal or pass flags: <code>--mode notify</code> (default, notify-only), <code>--mode auto</code> (auto-install later releases after verification), or <code>--mode never</code> (check quietly, no reminders), plus <code>--notify on|off</code>, <code>--auto-install on|off</code>, <code>--channel stable|prerelease</code>, <code>--startup-check on|off</code> and <code>--dry-run</code>. <code>cedron-lab update status</code> prints the effective settings and a <code>next:</code> sentence describing what automatic handling will do next. See <a href="wiki-updates.html">Updates</a> for the feed/asset contract, security, checksum/rollback behavior and release process.</p>
 <table>
 <thead>
 <tr>
@@ -1082,7 +1083,7 @@ cedron-lab scheduler resume-schedules</code></pre></div>
 <td><code>CEDRON_UPDATE_NOTIFY</code></td>
 <td><code>true</code></td>
 <td>boolean</td>
-<td>Print and record a one-time current → latest notification when a newer release is available. Off keeps checks/cache quiet.</td>
+<td>Show and record the one-time reminder (CLI line or TUI banner) when a newer release is available. Off keeps checks/cache quiet.</td>
 </tr>
 <tr>
 <td><code>CEDRON_UPDATE_CHANNEL</code></td>
@@ -1100,7 +1101,7 @@ cedron-lab scheduler resume-schedules</code></pre></div>
 <td><code>CEDRON_UPDATE_FAILURE_BACKOFF_MIN</code></td>
 <td><code>30</code></td>
 <td>minutes</td>
-<td>Wait after a failed feed fetch before automatic retry (<code>1..=1440</code>); state keeps the error and last cached release.</td>
+<td>Wait after a failed feed fetch or failed automatic install before automatic retry (<code>1..=1440</code>); state keeps the error and last cached release.</td>
 </tr>
 <tr>
 <td><code>CEDRON_UPDATE_TIMEOUT_S</code></td>
@@ -1112,7 +1113,7 @@ cedron-lab scheduler resume-schedules</code></pre></div>
 <td><code>CEDRON_UPDATE_AUTO_INSTALL</code></td>
 <td><code>false</code></td>
 <td>boolean</td>
-<td>Explicit opt-in (off by default) for an eligible interactive startup check to install after SHA-256 and <code>--version</code> validation and <code>.previous</code> backup. Never runs in tests, CI, pipes or Telegram/update commands.</td>
+<td>Explicit opt-in (off by default) for an eligible interactive, non-TUI startup check to install after SHA-256 and <code>--version</code> validation and <code>.previous</code> backup. Never runs in tests, CI, pipes, a TUI start or Telegram/update commands; backs off after a failure.</td>
 </tr>
 <tr>
 <td><code>CEDRON_UPDATE_FEED_URL</code></td>
@@ -1128,7 +1129,7 @@ cedron-lab scheduler resume-schedules</code></pre></div>
 </tr>
 </tbody>
 </table>
-<p>Update settings are ordinary persistent settings: edit them in <code>~/.config/cedron-lab/config</code>, visual <strong>Settings</strong>, the terminal <code>/config</code> editor, <code>cedron-lab config set KEY VALUE</code>, or programmatically with <code>(cedron-lab/save "CEDRON_UPDATE_..." "...")</code> in <code>cedron.cedr</code>/<code>config.cedr</code>.</p>
+<p>Update settings are ordinary persistent settings: edit them in <code>~/.config/cedron-lab/config</code>, visual <strong>Settings</strong>, the terminal <code>/config</code> editor, <code>cedron-lab config set KEY VALUE</code>, <code>cedron-lab update setup ...</code>, or programmatically with <code>(cedron-lab/save "CEDRON_UPDATE_..." "...")</code> in <code>cedron.cedr</code>/<code>config.cedr</code>.</p>
 <h3 id="diagnostics">Diagnostics</h3>
 <table>
 <thead>

@@ -232,14 +232,14 @@ cedron-lab plugin run handoff-note format-note Ada 'Verify the migration'</code>
 <h3 id="see-a-collision-without-losing-data">See a collision without losing data</h3>
 <p>Continue in the isolated shell with the project copy from above.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin --global install handoff-note.cedr
-cedron-lab plugin --global set handoff-note team Studio
+cedron-lab plugin --global set handoff-note team Lab
 cedron-lab plugin list
 cedron-lab plugin run handoff-note format-note Ada Test
 cedron-lab plugin --global run handoff-note format-note Ada Test
 cedron-lab plugin disable handoff-note
 cedron-lab plugin run handoff-note format-note Ada Test
 cedron-lab plugin enable handoff-note</code></pre></div>
-<p>Look for a conflict warning. The ordinary call uses Commerce. Explicit Global uses Studio. The call after disable should fail. An installed project manifest wins even if it is disabled, unreadable or invalid. This protects a project from unexpectedly switching policies. A session copy takes precedence over both Project and Global for the current run; <code>cedron-lab plugin --session unload NAME</code> or <code>/plugin unload NAME</code> restores the lower copy. The CLI sends warnings to standard error. The app marks a conflict in each view. Use the Global view or put <code>--global</code> before the command to change shared settings.</p>
+<p>Look for a conflict warning. The ordinary call uses Commerce. Explicit Global uses Lab. The call after disable should fail. An installed project manifest wins even if it is disabled, unreadable or invalid. This protects a project from unexpectedly switching policies. A session copy takes precedence over both Project and Global for the current run; <code>cedron-lab plugin --session unload NAME</code> or <code>/plugin unload NAME</code> restores the lower copy. The CLI sends warnings to standard error. The app marks a conflict in each view. Use the Global view or put <code>--global</code> before the command to change shared settings.</p>
 <p>If you want the global version back in this project, preserve any project data you need, then remove the local installation. To run both independently, change one plugin's name and install it as a separate plugin. Changing a page title alone has no effect on identity.</p>
 <h3 id="upgrade-and-rollback">Upgrade and rollback</h3>
 <p>Use <code>cedron-lab plugin update handoff-note.cedr</code> (or a project directory path) for a revision under the same name. The update retains stored data and saves the previous complete bundle; <code>cedron-lab plugin previous-bundle NAME</code> inspects it, and <code>cedron-lab plugin rollback NAME</code> restores it. A newly declared setting starts with its default unless an override is present. Treat saved keys as a public format. Use versioned keys and an explicit migration hook for incompatible changes. Test the old and new sources against a copy of representative data. A code rollback cannot restore overwritten data. Disable the plugin before taking a backup, and keep backup files out of the live registry.</p>

@@ -63,12 +63,50 @@
 <ul>
 <li><p>On an interactive, non-CI, non-sandboxed start, Cedron Lab schedules a detached background check after configuration loads. It never blocks startup and never fails a command.</p></li>
 <li><p>The check is throttled by <code>$CEDRON_HOME/update-state.json</code>: a successful answer is reused for <code>CEDRON_UPDATE_INTERVAL_H</code> (default 24 hours), and a failed fetch waits <code>CEDRON_UPDATE_FAILURE_BACKOFF_MIN</code> (default 30 minutes) before retrying.</p></li>
-<li><p>When a newer release is available on the configured channel, Cedron Lab prints one plain line naming the current and latest version and the command to install:</p>
-<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cedron-lab: update available 0.1.0 -&gt; 0.2.0; run `cedron-lab update install` to update, or `cedron-lab update status` for details</code></pre></div>
-<p>The same release is recorded in update state/status and posted best-effort to the Scheduler upward inbox when a project catalogue already exists. No model call is made. The notification is shown once per new version.</p></li>
-<li><p>Automatic checks and notifications are skipped under <code>CEDRON_TEST_SANDBOX</code>, in CI (<code>CI</code>/<code>GITHUB_ACTIONS</code>), on non-TTY starts/pipes, and for explicit <code>cedron-lab update</code>, <code>cedron-lab telegram</code>, <code>cedron-lab plane</code>, <code>cedron-lab bootstrap</code>, <code>cedron-lab rebuild</code> and <code>cedron-lab app</code> commands. No outbound request or state write happens in those cases.</p></li>
-<li><p>Cedron Lab <strong>never silently installs</strong> an update. Installation happens only when you run <code>cedron-lab update install</code> or when you explicitly set <code>CEDRON_UPDATE_AUTO_INSTALL=true</code> (off by default).</p></li>
+<li><p>When a newer release is available on the configured channel, Cedron Lab reaches the interactive surface with a one-time reminder that names both choices (install now, or keep being notified) and how to stop reminders:</p>
+<ul>
+<li><p><strong>CLI / REPL starts</strong> print one plain stderr line naming the current and latest version and every command:</p>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cedron-lab: update available 0.1.0 -&gt; 0.2.0; install now: `cedron-lab update install` · auto-install later releases: `cedron-lab update auto-install on` (off by default) · stop reminders: `cedron-lab update notify off` · details: `cedron-lab update status`</code></pre></div></li>
+<li><p><strong>The fullscreen TUI</strong> shows a two-row banner under the title, once per new version: <code>▲ update available 0.1.0 -&gt; 0.2.0</code> with <code>[i] install now</code>, <code>[a] auto-install on</code>, <code>[n] stop reminders</code>, <code>[Esc] dismiss</code> and the equivalent <code>cedron-lab update ...</code> commands. Keys answer the banner only while the input line is empty, so typing a message is never hijacked. The banner is marked notified when it is actually displayed. A TUI start never installs: auto-install is not run underneath the running window.</p></li>
 </ul>
+<p>The same release is recorded in update state/status and posted best-effort to the Scheduler upward inbox when a project catalogue already exists. No model call is made. The notification is shown once per new version on either surface; the CLI line and the TUI banner share the <code>notified_version</code> memory.</p></li>
+<li><p>Automatic checks and notifications are skipped under <code>CEDRON_TEST_SANDBOX</code>, in CI (<code>CI</code>/<code>GITHUB_ACTIONS</code>), on non-TTY starts/pipes, and for explicit <code>cedron-lab update</code>, <code>cedron-lab telegram</code>, <code>cedron-lab plane</code>, <code>cedron-lab bootstrap</code>, <code>cedron-lab rebuild</code> and <code>cedron-lab app</code> commands. No outbound request or state write happens in those cases.</p></li>
+<li><p>Cedron Lab <strong>never silently installs</strong> an update. Installation happens only when you run <code>cedron-lab update install</code>, pick <code>install now</code> in the TUI banner, or explicitly set <code>CEDRON_UPDATE_AUTO_INSTALL=true</code> (off by default, or <code>cedron-lab update auto-install on</code> / <code>cedron-lab update setup --mode auto</code>).</p></li>
+</ul>
+</section><section><h2 id="choosing-what-happens-cedron-lab-update-setup">Choosing what happens: <code>cedron-lab update setup</code></h2>
+<p><code>cedron-lab update setup</code> asks on a terminal (and accepts non-interactive flags for scripts) which of the three behaviors you want. It writes the same persistent settings as the individual toggles:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Persisted settings</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notify</code> (default)</td>
+<td><code>CHECK=true STARTUP_CHECK=true NOTIFY=true AUTO_INSTALL=false</code></td>
+<td>One reminder per new version on the CLI or TUI; never installs.</td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td><code>CHECK=true STARTUP_CHECK=true NOTIFY=true AUTO_INSTALL=true</code></td>
+<td>On an eligible interactive non-TUI start, install a newer verified release in the background after SHA-256 and <code>--version</code> checks, keeping the old binary as <code>&lt;path&gt;.previous</code>. Never in tests, CI, pipes or a TUI start.</td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td><code>CHECK=true STARTUP_CHECK=true NOTIFY=false AUTO_INSTALL=false</code></td>
+<td>Check quietly; no reminders. <code>cedron-lab update check</code> / <code>install</code> remain available.</td>
+</tr>
+</tbody>
+</table>
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cedron-lab update setup                       # asks on a real terminal
+cedron-lab update setup --mode notify|auto|never
+cedron-lab update setup --auto-install on|off --notify on|off
+cedron-lab update setup --channel stable|prerelease --startup-check on|off
+cedron-lab update setup --mode auto --dry-run # print the plan, write nothing</code></pre></div>
+<p>In a pipe or CI with no flags, <code>cedron-lab update setup</code> prints the current choice and what will happen next without reading stdin, so it never hangs a script. Setting <code>--auto-install on</code> on its own also turns checks and reminders on; setting <code>--notify off</code> on its own turns auto-install off. <code>cedron-lab update status</code> prints the effective <code>config:</code> line and a <code>next:</code> sentence describing what automatic handling will do next (notify-only, auto-install, silent, off, or waiting out an install backoff).</p>
 </section><section><h2 id="configuration">Configuration</h2>
 <p>All update settings are ordinary persistent settings in <code>cedron_core::config</code>: they appear in <code>~/.config/cedron-lab/config</code>, <code>cedron-lab config</code>, <code>/config</code>, the visual <strong>Settings</strong> tab (driven automatically by <code>CONFIG_DOCS</code>), and can be saved from <code>cedron.cedr</code> / <code>config.cedr</code> with <code>(cedron-lab/save "CEDRON_UPDATE_..." "...")</code>. See the dedicated <a href="wiki-settings.html#updates-and-release-channels">Updates and release channels</a> section of the configuration reference.</p>
 <table>
@@ -93,7 +131,7 @@
 <tr>
 <td><code>CEDRON_UPDATE_NOTIFY</code></td>
 <td><code>true</code></td>
-<td>Print/record the one-time notification when a newer release exists. Off checks quietly.</td>
+<td>Show and record the one-time reminder (CLI line or TUI banner) when a newer release exists. Off checks quietly.</td>
 </tr>
 <tr>
 <td><code>CEDRON_UPDATE_CHANNEL</code></td>
@@ -108,7 +146,7 @@
 <tr>
 <td><code>CEDRON_UPDATE_FAILURE_BACKOFF_MIN</code></td>
 <td><code>30</code></td>
-<td>Minutes before retrying a failed check (<code>1..=1440</code>).</td>
+<td>Minutes before retrying a failed check or a failed automatic install (<code>1..=1440</code>).</td>
 </tr>
 <tr>
 <td><code>CEDRON_UPDATE_TIMEOUT_S</code></td>
@@ -118,7 +156,7 @@
 <tr>
 <td><code>CEDRON_UPDATE_AUTO_INSTALL</code></td>
 <td><code>false</code></td>
-<td>Explicit opt-in for an eligible interactive startup check to install after verification. Refused in tests, CI, pipes and TUI startup.</td>
+<td>Explicit opt-in for an eligible interactive (non-TUI) startup check to install after verification. Refused in tests, CI, pipes and TUI startup.</td>
 </tr>
 <tr>
 <td><code>CEDRON_UPDATE_FEED_URL</code></td>
@@ -132,26 +170,31 @@
 </tr>
 </tbody>
 </table>
-<p>Settings are read from the environment variables of the same names, which <code>cedron_core::config::load()</code> seeds from the config file; an explicit shell export wins. <code>cedron-lab update enable|disable|notify|auto-install|channel</code> are convenience helpers that persist these keys through the same validated config store. <code>CEDRON_UPDATE_FEED_URL</code> is especially useful for mirrors and loopback stub tests; no token or credential is ever read or sent.</p>
+<p>Settings are read from the environment variables of the same names, which <code>cedron_core::config::load()</code> seeds from the config file; an explicit shell export wins. <code>cedron-lab update setup</code> and <code>cedron-lab update enable|disable|notify|auto-install|channel</code> are convenience helpers that persist these keys through the same validated config store. <code>CEDRON_UPDATE_FEED_URL</code> is especially useful for mirrors and loopback stub tests; no token or credential is ever read or sent. The visual <strong>Settings</strong> tab, <code>/config</code> and <code>cedron.cedr</code>/<code>config.cedr</code> validation all derive from the single <code>cedron_core::config</code> inventory, so the update keys appear everywhere a setting can be edited.</p>
 </section><section><h2 id="cli-cedron-lab-update">CLI: <code>cedron-lab update</code></h2>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cedron-lab update                         show status (same as `cedron-lab update status`)
 cedron-lab update status                  current, target/asset, channel, feed, settings,
                                     executable, previous binary, state, cached latest,
-                                    last check/error and history summary
+                                    last check/error, history summary and a `next:` sentence
+                                    saying what automatic handling will do next
 cedron-lab update check [--force|--now] [--channel stable|prerelease]
 cedron-lab update install [--dry-run] [--force] [--channel stable|prerelease]
 cedron-lab update rollback [--dry-run]
 cedron-lab update history
 cedron-lab update state
+cedron-lab update setup [--mode notify|auto|never] [--notify on|off]
+                    [--auto-install on|off] [--channel stable|prerelease]
+                    [--startup-check on|off] [--dry-run]
 cedron-lab update enable | disable
 cedron-lab update notify on|off
 cedron-lab update auto-install on|off
 cedron-lab update channel stable|prerelease</code></pre></div>
 <ul>
-<li><code>check</code> uses the TTL cache and failure backoff unless <code>--force</code>/<code>--now</code> is given, which contacts the feed immediately. It reports <code>up-to-date</code>, <code>update-available</code>, <code>older</code> (a development build newer than the latest release) or <code>no-release</code>, plus cache/network source and release URL.</li>
+<li><code>check</code> uses the TTL cache and failure backoff unless <code>--force</code>/<code>--now</code> is given, which contacts the feed immediately. It reports <code>up-to-date</code>, <code>update-available</code>, <code>older</code> (a development build newer than the latest release) or <code>no-release</code>, plus cache/network source and release URL. When an update is available it prints the three choices (<code>install</code>, <code>auto-install on</code>, <code>notify off</code>). A corrupt <code>update-state.json</code> is reported, reset to fresh state and noted in the outcome rather than crashing the check.</li>
 <li><code>install</code> fetches the feed, selects the asset for the current target triple and its <code>.sha256</code>, and installs only if the release is newer unless <code>--force</code> allows same/older versions. <code>--dry-run</code> validates the feed/asset metadata and prints the plan without downloading the binary or changing anything.</li>
 <li><code>rollback</code> restores <code>&lt;executable&gt;.previous</code> after smoke-testing it; the rolled-back-from binary becomes the new <code>.previous</code>.</li>
-<li><code>status</code>, <code>history</code> and <code>state</code> are local and offline. <code>state</code> prints the JSON state file path and contents.</li>
+<li><code>setup</code> (alias <code>prompt</code>) asks the user on a terminal or applies the flags non-interactively; see <a href="wiki-updates.html#choosing-what-happens-cedron-lab-update-setup">Choosing what happens</a>.</li>
+<li><code>status</code>, <code>history</code> and <code>state</code> are local and offline. <code>state</code> prints the JSON state file path and contents. <code>status</code> never crashes on corrupt state: it reports <code>last check: unknown (state unavailable)</code> and the <code>next:</code> advice.</li>
 <li>Exit code is <code>0</code> on success, <code>1</code> for update failures, <code>2</code> for usage errors.</li>
 <li>Actual <code>install</code> and <code>rollback</code> replacements are refused while <code>CEDRON_TEST_SANDBOX</code> is set. <code>--dry-run</code> only validates feed/metadata and prints a plan (no download, no replacement), so it can be used with a loopback stub in tests. Read-only installations report the path and suggest <code>cargo install --path . --locked</code> or a manual copy.</li>
 <li>The <code>cedron-lab update</code> status and notification are available from the shell; the visual Settings tab surfaces every update key automatically from <code>CONFIG_DOCS</code>.</li>
@@ -162,10 +205,11 @@ cedron-lab update channel stable|prerelease</code></pre></div>
 <ul>
 <li><code>last_checked</code> / <code>last_attempt</code> (Unix seconds), <code>last_error</code>, <code>last_channel</code>, <code>last_feed_url</code>;</li>
 <li><code>latest</code>: the last successful release metadata (version, tag, assets, URL);</li>
-<li><code>notified_version</code>: the version already announced, so startup notifies once;</li>
-<li><code>installed_version</code> and a bounded <code>history</code> of <code>install</code> / <code>rollback</code> records with timestamp, from/to version, target, asset, verified checksum and status.</li>
+<li><code>notified_version</code>: the version already announced (by the CLI line or the TUI banner), so startup reminds once per new version;</li>
+<li><code>installed_version</code> and a bounded <code>history</code> of <code>install</code> / <code>rollback</code> records with timestamp, from/to version, target, asset, verified checksum and status;</li>
+<li><code>last_install_attempt</code> / <code>last_install_error</code>: the last failed automatic install, so automatic installs back off after a failure exactly like failed checks.</li>
 </ul>
-<p>A successful check is cached for <code>CEDRON_UPDATE_INTERVAL_H</code> and reused only for the same channel and feed URL; changing either invalidates the cache. A failed check stores the error and suppresses automatic retries until <code>CEDRON_UPDATE_FAILURE_BACKOFF_MIN</code> elapses. A malformed state file is reported rather than silently overwritten.</p>
+<p>A successful check is cached for <code>CEDRON_UPDATE_INTERVAL_H</code> and reused only for the same channel and feed URL; changing either invalidates the cache. A failed check stores the error and suppresses automatic retries until <code>CEDRON_UPDATE_FAILURE_BACKOFF_MIN</code> elapses. A failed automatic install records its error, keeps the same release from being re-announced, and waits out the same backoff before the next automatic try; a manual <code>cedron-lab update install</code> always retries immediately. A malformed state file is reported by <code>cedron-lab update status</code>/<code>history</code> and by strict <code>UpdateState::load_from</code> callers, but background work (<code>check</code>, notifications, auto-install and the TUI notice) treats it as fresh state so a damaged file never crashes startup or a check; the next successful save replaces it atomically, and an install over a corrupt state reports a warning while still leaving a readable state file.</p>
 </section><section><h2 id="release-feed-and-asset-contract">Release feed and asset contract</h2>
 <p>The default feed is the public GitHub Releases API for <code>fmzbl-studio/cedron-lab</code>:</p>
 <ul>
@@ -236,11 +280,12 @@ cedron-lab update channel stable|prerelease</code></pre></div>
 <ol type="1">
 <li>Refuse immediately if <code>CEDRON_TEST_SANDBOX</code> is set (CLI never overrides it).</li>
 <li>Fetch the release feed and choose the current target's asset and <code>.sha256</code>; reject missing assets/checksums, non-HTTP URLs, oversize metadata and oversize downloads.</li>
-<li>Download the checksum and binary with size bounds, compute SHA-256 with a std-only FIPS 180-4 implementation in <code>cedron-update</code>, and compare digests in constant time. A mismatch rejects the download; nothing is written to the installation path.</li>
+<li>Download the checksum and binary with size bounds and the configured timeout (bounded overall, not only per read), compute SHA-256 with a std-only FIPS 180-4 implementation in <code>cedron-update</code>, and compare digests in constant time. A mismatch — including a truncated or partial download — rejects it; nothing is written to the installation path and no temp file is left behind. Each request is bounded by <code>CEDRON_UPDATE_TIMEOUT_S</code>; an offline network error is silent at startup and recorded in state for the failure backoff.</li>
 <li>Stage the binary in a private <code>0600</code> temp file beside the target, set the executable permissions (preserving the existing mode's executable bits on Unix, default <code>0755</code>), sync it, and run <code>&lt;staged&gt; --version</code> with a timeout. The command must succeed, identify Cedron Lab, and report the release's expected version. A failed smoke test or timeout removes the temp file and leaves the old binary untouched.</li>
 <li>Copy the old binary to <code>&lt;path&gt;.previous</code> (via temp + rename), then atomically rename the staged binary over the target. If the rename fails, the temp file is removed and the old binary remains. Record the from/to version, asset, checksum and timestamp in <code>history</code>.</li>
 <li>Rollback smoke-tests <code>.previous</code>, stages a copy beside the target, swaps it in with rename, keeps the replaced binary as the new <code>.previous</code>, and records the rollback in history. Rollback of a failed startup is possible whenever <code>.previous</code> exists.</li>
 </ol>
+<p>Automatic installation (the opt-in <code>CEDRON_UPDATE_AUTO_INSTALL=true</code>) runs in the same detached background thread after the reminder is shown: it never blocks startup, never runs under <code>CEDRON_TEST_SANDBOX</code>, CI, pipes or a TUI start, backs off after a failure (<code>last_install_attempt</code>/<code>last_install_error</code>), and is not retried for the same release until the backoff has elapsed. It performs the same checksum, <code>--version</code> smoke test, <code>.previous</code> backup and atomic rename as <code>cedron-lab update install</code>.</p>
 <p>On Linux, a running process's <code>current_exe()</code> may report <code>&lt;path&gt; (deleted)</code> after an earlier atomic replacement; the installer trims that suffix and targets the real path, matching the rebuild and Telegram upgrade behavior. On Windows a running executable can be locked; a permission error reports the path and manual instructions rather than claiming success. A read-only installation returns <code>cargo install --path . --locked</code>/manual-copy guidance.</p>
 </section><section><h2 id="self-contained-runtime-dependencies-and-manual-update-boundaries">Self-contained runtime dependencies and manual-update boundaries</h2>
 <p>Cedron Lab compiles the Cedron AI workflow engine (<code>cedron-ai</code>) and the Cedron Cedron runtime (<code>cedron</code>) into the binary and ships its plugin runtime. Updating Cedron Lab therefore updates those runtimes automatically; there is no background job updating other repositories.</p>
@@ -261,4 +306,4 @@ cedron-lab update channel stable|prerelease</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-storage.html"><small>Previous</small>Storage</a><a href="wiki-learn.html"><small>Next</small>Your first program</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/UPDATES.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#default-behavior-check-and-notify">Default behavior: check and notify</a><a href="#configuration">Configuration</a><a href="#cli-cedron-lab-update">CLI: cedron-lab update</a><a href="#state-cache-and-backoff">State, cache and backoff</a><a href="#release-feed-and-asset-contract">Release feed and asset contract</a><a href="#security-verification-and-rollback">Security, verification and rollback</a><a href="#self-contained-runtime-dependencies-and-manual-update-boundaries">Self-contained runtime dependencies and manual-update boundaries</a><a href="#release-process-and-checklist">Release process and checklist</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#default-behavior-check-and-notify">Default behavior: check and notify</a><a href="#choosing-what-happens-cedron-lab-update-setup">Choosing what happens: cedron-lab update setup</a><a href="#configuration">Configuration</a><a href="#cli-cedron-lab-update">CLI: cedron-lab update</a><a href="#state-cache-and-backoff">State, cache and backoff</a><a href="#release-feed-and-asset-contract">Release feed and asset contract</a><a href="#security-verification-and-rollback">Security, verification and rollback</a><a href="#self-contained-runtime-dependencies-and-manual-update-boundaries">Self-contained runtime dependencies and manual-update boundaries</a><a href="#release-process-and-checklist">Release process and checklist</a></aside></div></body></html>

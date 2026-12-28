@@ -117,8 +117,8 @@ extra_docs = {
     'cedron-lab-handbook-evolution': (F,'docs/handbook/evolution.md','Cedron Lab handbook','Handbook evolution'),
     'cedron-lab-handbook-script-core': (F,'docs/handbook/script-core.md','Cedron Lab handbook','Script core'),
     'cedron-lab-handbook-workspace': (F,'docs/handbook/scripts-workspace.md','Cedron Lab handbook','Scripts and workspace'),
-    'cedron-lab-studio': (F,'docs/studio/cedron-lab.md','Cedron Lab Studio','Studio overview'),
-    'cedron-lab-studio-script': (F,'docs/studio/cedron.md','Cedron Lab Studio','Cedron in Studio'),
+    'cedron-lab-studio': (F,'docs/studio/cedron-lab.md','Cedron Lab','Catch a signal'),
+    'cedron-lab-studio-script': (F,'docs/studio/cedron.md','Cedron Lab','Scan a transmission'),
     'plugin-framework-reference': (P,'PLUGIN_FRAMEWORK.md','Plugin reference','Plugin framework'),
     'plugin-programming': (P,'PROGRAMMING_PLUGINS.md','Plugin reference','Programming plugins'),
     'plugin-ui-reference': (P,'UI.md','Plugin reference','Plugin UI'),
@@ -134,7 +134,7 @@ library_sections = {
     'Cedron · Categories and runtimes': 'script-category-finite script-category-markov script-category-routes script-browser script-engine',
     'Cedron Lab · Product guides': 'cedron-lab-getting-started workspace project portfolio settings runs storage updates cedron-lab-agent cedron-lab-architecture cedron-lab-binary cedron-lab-bootstrap cedron-lab-browser cedron-lab-bundle cedron-lab-capabilities cedron-lab-computer cedron-lab-cost cedron-lab-features cedron-lab-director cedron-lab-knowledge cedron-lab-memdex cedron-lab-narration cedron-plugins-reference cedron-lab-programming-plugins cedron-lab-ui-reference cedron-lab-testing cedron-lab-telegram cedron-lab-tensor cedron-lab-formula cedron-lab-docs-index cedron-lab-portfolio cedron-lab-project cedron-lab-storage cedron-lab-workflows cedron-lab-windows cedron-lab-window-management config-script core graphics cedron-lab-agent-efficiency cedron-lab-intents cedron-lab-identity cedron-lab-workshop cedron-lab-plugin-framework cedron-lab-licensing',
     'Cedron · Product integration': 'cedron-guide cedron-ai cedron-turns cedron-lab-agent-guide',
-    'Cedron Lab · Handbook and Studio': 'cedron-lab-handbook-start cedron-lab-handbook-architecture cedron-lab-handbook-evolution cedron-lab-handbook-script-core cedron-lab-handbook-workspace cedron-lab-studio cedron-lab-studio-script',
+    'Cedron Lab · Handbook and tutorials': 'cedron-lab-handbook-start cedron-lab-handbook-architecture cedron-lab-handbook-evolution cedron-lab-handbook-script-core cedron-lab-handbook-workspace cedron-lab-lab cedron-lab-lab-script',
     'Plugin reference': 'catalog plugin-design plugin-history plugin-api plugin-framework-reference plugin-programming plugin-ui-reference commit framework panels',
 }
 library_text = '# Documentation library\n\nThe wiki brings together the public product guides, complete language reference and specification, runtime notes, and plugin documentation. Search these pages from the rail, or choose a section below.\n\n'
@@ -148,7 +148,7 @@ chunks = re.split(r'(?m)^## [1-9]\. ',read(S,'docs/REFERENCE.md'))
 assert len(chunks)==10
 slices = {'cli':[1],'values':[2,3],'modules':[4],'stdlib':[5,6],'workflows':[7],'embedding':[8],'limits':[9]}
 catalog = [path.split('/')[0] for path in git(P,'ls-files').splitlines()
-           if re.fullmatch('[^/]+/README.md',path)]
+           if re.fullmatch('[^/]+/README.md',path) and path.split('/')[0] not in ('assets','docs','ci')]
 catalog_text = '''# Plugin catalog
 
 Find a working example, inspect its source and adapt it in your project. Each entry includes the original instructions and the plugin code for that revision.
