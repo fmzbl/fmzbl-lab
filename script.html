@@ -46,11 +46,27 @@
 .script-bites .directory a{grid-template-columns:26px minmax(0,1fr) auto}
 }
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.js"></script>
 </head><body class="lab-home script">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
-<main id="main"><section class="mast"><div><p class="overline">Programming language</p><h1><img src="assets/cedron.svg" width="70" height="70" alt="">Cedron</h1><p class="intro">Cedron is a programming language for agentic software. It runs in the terminal as <code>cedr</code>, in a browser tab as WebAssembly and inside Cedron Lab as the language of plugins. One .cedr file can solve for unknowns, check an AI workflow before any model is called, draw an interface or enforce a rule on every commit.</p><div class="actions"><a class="solid" href="cedron.html#play">Open playground <span aria-hidden="true">→</span></a><a class="under" href="wiki-script-spec.html">Language specification</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(90 60 60)" fill="var(--coral)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(120 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(240 0) rotate(270 60 60)" fill="var(--ink)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(360 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(0 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 120) rotate(90 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(240 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 120) rotate(270 60 60)" fill="var(--ink)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g></svg></section>
+<main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron.svg" width="70" height="70" alt="">Cedron</h1>
+<p class="intro">Cedron is a programming language. Its <code>o[]o</code> operator lets you leave a function unknown. Orbit tries powers 1 through 6, then applies the first match to 5.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Edit this program →</a><a class="under" href="#orbit">Solve backward</a><a class="under" href="wiki-script-spec.html">Language specification</a></div></div>
+<figure class="tryout" data-demo="orbit">
+<figcaption>Orbit · Discover a function</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<pre><code>o[(= (?f 2) 4)
+  (= (?f 3) 9)]o[
+  (discover ?f)]o[(?f 5)]o</code></pre>
+<div class="readout"><strong>5 → 25</strong></div>
+<span class="status">Example output</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="square">2 → 4, 3 → 9</button><button type="button" aria-pressed="false" data-value="cube">2 → 8, 3 → 27</button></div>
+</figure>
+</section>
 
 <nav class="bites script-bites" aria-label="Start here">
 <ol>

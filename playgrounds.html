@@ -61,12 +61,28 @@
  .playgrounds .print{max-width:490px}
 }
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.js"></script>
 </head><body class="lab-home playgrounds">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main">
-<section class="mast"><div><h1>Playgrounds</h1><p class="intro">Cedron in a tab: a symbolic solver, a typed AI workflow checker, live apps and a full project editor. The runtime is compiled to WebAssembly, so programs run on your device. Nothing to install.</p><div class="actions"><a class="solid" href="index.html#bench">Open the workbench <span aria-hidden="true">→</span></a><a class="under" href="cedron.html#play">Open the script editor</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(240 0) rotate(180 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(360 0) rotate(90 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(0 120) rotate(270 60 60)" fill="var(--ink)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(120 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(240 120) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g></svg></section>
+<section class="mast showcase"><div><h1>Playgrounds</h1>
+<p class="intro">Start with two examples. Cedron finds a power that fits them and predicts the next result. Switch pairs here or edit the program in your browser.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Edit the examples →</a><a class="under" href="agent.html#workspace">Open a project</a></div></div>
+<figure class="tryout" data-demo="orbit">
+<figcaption>Orbit · Discover a function</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<pre><code>o[(= (?f 2) 4)
+  (= (?f 3) 9)]o[
+  (discover ?f)]o[(?f 5)]o</code></pre>
+<div class="readout"><strong>5 → 25</strong></div>
+<span class="status">Example output</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="square">2 → 4, 3 → 9</button><button type="button" aria-pressed="false" data-value="cube">2 → 8, 3 → 27</button></div>
+</figure>
+</section>
 
 <section class="band detail prove">
 <div><h2>Solve backward with Orbit.</h2>

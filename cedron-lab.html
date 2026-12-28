@@ -35,16 +35,45 @@
  .cedron-lab .index a:last-child{border-bottom:0}
 }
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.js"></script>
 </head><body class="lab-home cedron-lab">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
-<main id="main"><section class="mast"><div><h1><img src="assets/cedron-lab.svg" width="70" height="70" alt="">Cedron Lab</h1><p class="intro">Cedron Lab is a desktop and terminal workspace for software projects. It puts a coding agent’s commands, changes and test results next to the files you’re reviewing.</p><div class="actions"><a class="solid" href="cedron-start.html">See a first project <span aria-hidden="true">→</span></a><a class="under" href="versions.html">Download Cedron Lab</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(120 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(240 0) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(360 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(0 120) rotate(0 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(240 120) rotate(0 60 60)" fill="var(--ink)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g></svg></section><section class="detail band"><div><h2>What changed, and did it work?</h2></div><div class="story-steps"><div><h3>Investigate a bug</h3><p>Start with a failing test. Ask the agent to trace the failure in your project and follow the commands it runs.</p></div><div><h3>Review the patch</h3><p>Read the changes alongside the test output. You decide whether the fix addresses the problem or needs another pass.</p></div><div><h3>Make the next review easier</h3><p>Turn a check you keep repeating into a plugin. A project can use the same rule to check a commit title, flag a risky change or prepare a release panel.</p></div></div></section>
-<section class="band detail"><div><h2>One rule for every commit.</h2><p>Commit Check looks for a project prefix and a title of 20 characters or fewer. The plugin explains exactly what a contributor needs to change.</p><a class="under" href="cedron-start.html#no-code">Try the live check</a></div>
-<div class="specimen"><div class="source-bar">Commit Check</div><div class="record"><code>Fix login</code><p>Add the APP- prefix</p></div><div class="record"><code>APP-42 Fix login</code><p>OK</p></div></div></section><section class="band"><h2>Explore Cedron Lab</h2><div class="index">
+<main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron-lab.svg" width="70" height="70" alt="">Cedron Lab</h1>
+<p class="intro">Direct coding agents from your desktop or terminal. Compare their patches with the original code. This one lets 15 agents spend 4,110 tokens from a pool of 4,096. Try rounding down.</p>
+<div class="actions"><a class="solid" href="#reproduce">Reproduce the failure ↓</a><a class="under" href="versions.html">Download Cedron Lab</a></div></div>
+<figure class="tryout" data-demo="lab">
+<figcaption>Orbit Witness · Agent budget</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<div class="readout"><strong>11 changes</strong><span>65,536 inputs</span></div>
+<code>(ceiling (/ 4096 agents))</code>
+<div class="agents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<output>15 agents × 274 = 4,110 tokens</output>
+<span class="status">14 over budget · Patch accepts, original rejects</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="ceiling">Round up</button><button type="button" aria-pressed="false" data-value="floor">Round down</button></div>
+</figure>
+</section><section class="band detail" id="reproduce"><div>
+<h2>Which inputs changed?</h2>
+<p>The original rule multiplies each agent’s allowance by the team size. A patch divides the pool first and rounds up. Orbit Witness compares both rules for 1 to 16 agents and 1 to 4,096 tokens each.</p>
+<p>The first disagreement is 274 tokens for each of 15 agents. Give the failing test to your coding agent. Ask it to fix the rounding, then review its diff and rerun the comparison with <code>floor</code>.</p>
+<a class="under" href="assets/examples/budget.cedr" download>Download the failing test</a>
+<a class="under" href="cedron-start.html#scheduler">Ask an agent to review</a></div>
+<div><pre>cedron-lab orbit witness \
+  --domain 'tokens=1..4096,agents=1..16' \
+  '(&lt;= (* tokens agents) 4096)' \
+  '(&lt;= tokens (ceiling (/ 4096 agents)))'
+
+cedr --safe budget.cedr</pre>
+<p>The browser repeats the comparison in JavaScript. The reports below and the test come from the local Cedron Lab command. Use a <a class="under" href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab source build</a> with Orbit Witness and its matching <code>cedr</code>. In the downloaded test, change <code>ceiling</code> to <code>floor</code> and run it again to get <code>#t</code>.</p>
+<a class="under" href="assets/examples/ceiling.json">Patch report</a>
+<a class="under" href="assets/examples/floor.json">Repair report</a></div>
+</section><section class="band"><h2>Explore Cedron Lab</h2><div class="index">
 <a href="wiki-project.html"><h3>Projects and agents</h3><p>How Cedron Lab works with a repository and the agents in it.</p></a>
-<a href="plugins.html"><h3>Plugin workshop</h3><p>Follow a commit rule from the first line of code to a working plugin.</p></a>
-<a href="script.html"><h3>Cedron</h3><p>The language behind project rules and custom panels.</p></a>
+<a href="plugins.html"><h3>CI scheduling</h3><p>Balance a test suite across workers using measured durations.</p></a>
+<a href="script.html"><h3>Cedron</h3><p>Discover a function from examples and solve for an unknown.</p></a>
 <a href="handbook.html"><h3>Command handbook</h3><p>Look up a terminal command or troubleshoot an installation.</p></a>
 </div></section></main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>

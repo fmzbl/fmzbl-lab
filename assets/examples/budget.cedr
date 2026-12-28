@@ -1,0 +1,5 @@
+; Orbit Witness. Preserve the original result at tokens=274, agents=15.
+; Replace the candidate expression with the fix and run again.
+(define expected #f)
+(define actual o[(define tokens 274) (define agents 15) (<= tokens (ceiling (/ 4096 agents)))]o)
+(if (equal? expected actual) #t (error "Orbit Witness: behavior changed"))

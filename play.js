@@ -1,6 +1,13 @@
 (() => {
   const el = id => document.getElementById(id)
   const templates = {
+    discover: {
+      name: 'Orbit · discover a function', filename: 'discover.cedr', args: '', lesson: '#orbit',
+      about: 'Orbit tests powers 1 through 6 against the examples. Change 4 and 9 to 8 and 27, then run again.',
+      source: `o[(= (?f 2) 4)
+  (= (?f 3) 9)]o[
+  (discover ?f)]o[(?f 5)]o`
+    },
     restock: {
       name: 'Stock and pack sizes', filename: 'restock.cedr', args: '17 40 6', lesson: '#stock',
       about: 'A shop has 17 notebooks and needs 40. Each pack contains 6. Change the first argument to 34 to see how many packs the shop needs.',
@@ -212,6 +219,6 @@
     }
   })
   const requested = new URLSearchParams(location.search).get('example')
-  const initial = location.hash === '#try' ? 'recovery' : 'restock'
+  const initial = location.hash === '#try' ? 'recovery' : 'discover'
   select(Object.hasOwn(templates,requested) ? requested : initial)
 })()

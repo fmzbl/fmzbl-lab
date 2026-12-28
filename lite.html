@@ -43,11 +43,31 @@
 .lite-bites .directory a{grid-template-columns:26px minmax(0,1fr) auto}
 }
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.js"></script>
 </head><body class="lab-home lite">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
-<main id="main"><section class="mast"><div><p class="overline">Browser workspace</p><h1><img src="assets/cedron-lite.svg" width="70" height="70" alt="">Cedron Lab Lite</h1><p class="intro">Cedron Lab Lite is the whole Cedron workspace in one browser tab. Keep several files in a project, run any of them with the same WebAssembly runtime as the playground, preview the interface a script describes and inspect an AI workflow before it ships. An optional assistant downloads once and runs on your device; the editor itself needs no model and no install.</p><div class="actions"><a class="solid" href="agent.html#workspace">Open Cedron Lab Lite <span aria-hidden="true">→</span></a><a class="under" href="playgrounds.html">Compare playgrounds</a></div></div><svg class="print" aria-hidden="true" viewBox="0 0 480 240"><g transform="translate(0 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 0) rotate(90 60 60)" fill="var(--coral)"><circle r="60" cx="60" cy="60"/><circle r="34" cx="60" cy="60" fill="var(--paper)"/><circle r="15" cx="60" cy="60" fill="var(--ink)"/></g><g transform="translate(240 0) rotate(0 60 60)" fill="var(--ink)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(360 0) rotate(0 60 60)" fill="var(--coral)"><path d="M0 120V60a60 60 0 0 1 120 0v60Z"/><circle r="30" cx="60" cy="60" fill="var(--paper)"/></g><g transform="translate(0 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 0h120A120 120 0 0 1 0 120Z"/></g><g transform="translate(120 120) rotate(90 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g><g transform="translate(240 120) rotate(180 60 60)" fill="var(--coral)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120V120Z"/><path fill="var(--paper)" d="M33 120A87 87 0 0 1 120 33V120Z"/><path d="M66 120A54 54 0 0 1 120 66V120Z"/></g><g transform="translate(360 120) rotate(180 60 60)" fill="var(--ink)"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g></svg></section>
+<main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron-lite.svg" width="70" height="70" alt="">Cedron Lab Lite</h1>
+<p class="intro">Run a project in your browser. Switch the review from two branches to one sequence and inspect how the prompts connect before you call a model.</p>
+<div class="actions"><a class="solid" href="agent.html#workspace">Open the workspace →</a><a class="under" href="#see">Preview an app</a></div></div>
+<figure class="tryout" data-demo="lite">
+<figcaption>workflow.cedr · Prompt tree</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<pre class="branch"><code>□ mediator square
+├─ ○ "Merge reviews"
+├─ → forward
+│  ├─ ○ "Check tests"
+│  └─ ○ "Find gaps"
+└─ → forward
+   ├─ ○ "Compare APIs"
+   └─ ○ "List callers"</code></pre>
+<span class="status">Example output</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="parallel">Two branches</button><button type="button" aria-pressed="false" data-value="linear">One sequence</button></div>
+</figure>
+</section>
 
 <nav class="bites lite-bites" aria-label="Start here">
 <ol>

@@ -15,7 +15,7 @@
 
 [Home](index.html) introduces the studio and the two main products. The
 [Cedron Lab](cedron-lab.html), [Cedron](script.html) and [Cedron Lab Lite](lite.html)
-pages explain the products before linking to guides and editors.
+pages open with a patch comparison, a function search and a workflow inspection. The Lab comparison runs in JavaScript with original CLI reports in assets/examples. The other demos execute in the existing Cedron worker. Use python3 tools/check-showcase.py http://127.0.0.1:8000 to test the product pages against a local server.
 [About](about.html) covers the company and contact details. The
 [playground directory](playgrounds.html) routes readers to the appropriate
 editor. Shared navigation, search and footer live in `commons.js` and
@@ -26,8 +26,8 @@ local assets.
 
 - [Validate an invoice batch](wiki-first-fix.html) follows an all-or-nothing validation fix through review and release.
 - [Code examples](wiki-recipes.html) provide downloadable programs. [Orbit](wiki-orbit.html) has seven live examples. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
-- [Learn Cedron](cedron.html) offers ten editable examples and a source installation guide.
-- [Plugin workshop](plugins.html) builds and tests a commit title guard with the plugin host.
+- [Learn Cedron](cedron.html) offers eleven editable examples and a source installation guide.
+- [Plugin workshop](plugins.html) opens with a live CI scheduler and continues with a plugin authoring tutorial.
 - [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
 - [Wiki](wiki.html) collects the full reference and [language specification](wiki-script-spec.html) alongside the [documentation index](wiki-library.html) and plugin catalog.
 - [Workbench](index.html#workbench) typechecks AI workflows, renders visual apps from Cedron Lab JSON and mounts an opt-in local model chat.

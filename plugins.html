@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cedron Lab plugins: build a commit title guard · FMZBL Lab</title>
-<meta name="description" content="Cedron Lab plugins are Cedron programs that carry rules, tools and panels with your project. Build a reusable commit title guard step by step: write the hook, test it, install it, pipe Git history and tune settings.">
-<meta property="og:title" content="Cedron Lab plugins: build a commit title guard · FMZBL Lab">
-<meta property="og:description" content="Cedron Lab plugins are Cedron programs that carry rules, tools and panels with your project. Build a reusable commit title guard step by step.">
+<title>Cedron Plugins · Plan a CI run · FMZBL Lab</title>
+<meta name="description" content="Balance CI tests across workers in the browser. Explore Cedron Lab tools, panels and hooks, then build a project plugin.">
+<meta property="og:title" content="Cedron Plugins · Plan a CI run · FMZBL Lab">
+<meta property="og:description" content="Balance CI tests across workers in the browser. Explore Cedron Lab tools, panels and hooks, then build a project plugin.">
 <link rel="canonical" href="https://fmzbl.com/plugins.html">
 <link rel="icon" href="assets/cedron-plugins.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
@@ -14,13 +14,6 @@
 <script defer src="commons.js"></script>
 <style>
 /* Workshop page: hero band and bite list scoped to this page. */
-.support-page .hero{width:min(89%,1440px);margin:0 auto;padding:clamp(64px,8vw,120px) 0 clamp(52px,6vw,84px);border-bottom:0}
-.support-page .hero::after{display:none}
-.support-page .hero>div{max-width:min(920px,100%)}
-.support-page .hero h1{font-size:clamp(50px,7.4vw,112px);line-height:.94;letter-spacing:-.065em;margin:0 0 28px;max-width:13ch}
-.support-page .hero p{max-width:60ch;font-size:clamp(19px,1.7vw,25px);line-height:1.4}
-.support-page .hero .actions{margin-top:34px}
-.support-page .hero .under{text-decoration:none;border-bottom:1px solid;line-height:1.65}
 .agent-rules{width:min(89%,1440px);margin:0 auto;padding:clamp(8px,1vw,18px) 0 clamp(60px,7vw,100px)}
 .agent-rules ol.bites{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
 .agent-rules .bite{border-bottom:1px solid var(--rule);transition:background .2s}
@@ -39,27 +32,34 @@
 .agent-rules .bite-body details summary{font-size:11px}
 .agent-rules .bite-body code{font-family:PlexMono,monospace}
 @media(max-width:760px){
- .support-page .hero{padding:44px 0 44px}
- .support-page .hero h1{font-size:clamp(42px,12.5vw,76px);max-width:15ch}
- .support-page .hero p{font-size:19px}
  .agent-rules .bite summary{padding:20px 2px}
  .agent-rules .bite-title{font-size:clamp(23px,6vw,30px)}
  .agent-rules .bite-body{padding:0 0 28px 2px}
 }
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.js"></script>
 </head>
 <body class="lab-home plugins-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main" class="support-page">
-<section class="hero" aria-label="Cedron Lab plugins">
-  <div>
-    <img src="assets/cedron-plugins.svg" width="70" height="70" alt="" style="margin-bottom:24px">
-    <h1>Cedron Plugins</h1>
-    <p>Plugins let you add rules, tools and panels to Cedron Lab and share them with your project. In this workshop you’ll build a plugin that checks commit titles, test it against Git history and install it for your team.</p>
-    <div class="actions"><a class="solid" href="#the-idea">Read the idea <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v13m-6-6 6 6 6-6"/></svg></span></a><a class="under" href="wiki-catalog.html">Browse the plugin catalog</a><a class="under" href="inspect.html">Inspect a plugin</a></div>
-  </div>
+<section class="mast showcase"><div><h1><img src="assets/cedron-plugins.svg" width="70" height="70" alt="">Cedron Plugins</h1>
+<p class="intro">Write a tool that both your team and your coding agents can run. Test Shards uses six sample timings to balance CI work. Change the worker count to see the estimated finish time.</p>
+<div class="actions"><a class="solid" href="wiki-example-test-shards.html">See the plugin →</a><a class="under" href="assets/examples/plan.cedr">Browser source</a><a class="under" href="#the-idea">Build a plugin</a></div></div>
+<figure class="tryout" data-demo="plan">
+<figcaption>Test Shards · 6 tests</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<div class="readout"><strong>1,200 ms</strong><span>Longest worker</span></div>
+<div class="plan-graphic">
+<div class="load">W1<span><i style="width:34.19%"></i></span>1200 ms</div>
+<div class="load">W2<span><i style="width:33.05%"></i></span>1160 ms</div>
+<div class="load">W3<span><i style="width:32.76%"></i></span>1150 ms</div></div>
+<span class="status">Example output</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="3">3 workers</button><button type="button" aria-pressed="false" data-value="2">2 workers</button><button type="button" aria-pressed="false" data-value="1">1 worker</button></div>
+</figure>
 </section>
 
 <section class="agent-rules" aria-label="Workshop chapters">
@@ -67,6 +67,7 @@
     <li><details class="bite" id="the-idea" open>
       <summary><span class="bite-title">Why plugins</span></summary>
       <div class="bite-body">
+        <p><a class="under" href="wiki-catalog.html">Browse the catalog</a> or <a class="under" href="inspect.html">inspect a plugin</a>.</p>
         <p>Cedron Lab plugins are written in <a href="cedron.html">Cedron</a>, the same language as automations, typed AI workflows and visual apps. One file can add a native panel, a tool an agent or a person can call, and hooks that react to project events, all checked and installed from the terminal.</p>
         <p>A plugin lives in its own source with a version number and settings, so a team shares it like code instead of copying a habit from person to person.</p>
         <p class="bite-more"><span>Go deeper</span><a class="under" href="wiki-plugin-api.html">Plugin API</a><a class="under" href="wiki-framework.html">Hooks and events</a><a class="under" href="wiki-plugin-design.html">Plugin design spec</a><a class="under" href="wiki-cedron-plugins-reference.html">Plugins reference</a><a class="under" href="wiki-catalog.html">30 working plugins</a><a class="under" href="inspect.html">Inspect one first</a></p>

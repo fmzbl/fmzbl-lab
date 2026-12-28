@@ -1,0 +1,82 @@
+; Adapted from fmzbl-studio/cedron-plugins, test-shards/manifest.cedr (AGPL-3.0-only).
+; The plan hook runs as a function for the browser runtime.
+; Largest processing time first. Keep equal-duration jobs in input order.
+(import "std/orbit/algebra")
+(define (plan workers timings)
+    ; Parse "MS name" lines into jobs (ms name). Equal durations keep
+    ; input order because insert only moves past strictly larger loads.
+    (define (insert job jobs)
+      (cond ((null? jobs) (list job))
+            ((> (car job) (car (car jobs))) (cons job jobs))
+            (else (cons (car jobs) (insert job (cdr jobs))))))
+    (define (parse n)
+      (let loop ((i 0) (start 0) (ms #f) (jobs '()))
+        (if (> i n) jobs
+            (let ((c (if (= i n) "\n" (substring timings i (+ i 1)))))
+              (cond
+                ((string=? c "\n")
+                 (cond
+                   ((and (not ms) (= start i)) (loop (+ i 1) (+ i 1) #f jobs))
+                   ((or (not ms) (= start i)) #f)
+                   (else (loop (+ i 1) (+ i 1) #f
+                               (insert (list ms (substring timings start i)) jobs)))))
+                ((and (not ms) (string=? c " "))
+                 (let ((duration (string->number (substring timings start i))))
+                   (and (integer? duration) (> duration 0)
+                        (loop (+ i 1) (+ i 1) duration jobs))))
+                (else (loop (+ i 1) start ms jobs)))))))
+    (define (empty-workers n)
+      (if (= n 0) '() (cons (list 0 "") (empty-workers (- n 1)))))
+    ; Worker with the least assigned time; ties keep the lower worker number.
+    (define (lightest-index bins)
+      (let loop ((rest (cdr bins)) (index 0) (best-index 0) (best (car (car bins))))
+        (if (null? rest) best-index
+            (let ((load (car (car rest))))
+              (loop (cdr rest) (+ index 1)
+                    (if (< load best) (+ index 1) best-index)
+                    (if (< load best) load best))))))
+    ; Place a job on worker `target`, appending its name to the worker's
+    ; trace and its duration to its load.
+    (define (place job bins target)
+      (let ((bin (car bins)))
+        (if (= target 0)
+            (cons (list (+ (car job) (car bin))
+                        (string-append (list-ref bin 1) "\n  " (list-ref job 1)))
+                  (cdr bins))
+            (cons bin (place job (cdr bins) (- target 1))))))
+    ; Largest processing time first over the sorted job list.
+    (define (schedule jobs bins)
+      (if (null? jobs) bins
+          (schedule (cdr jobs) (place (car jobs) bins (lightest-index bins)))))
+    ; Exact load audit through Orbit: simplify the total of the worker
+    ; loads and the average load as exact rationals.  The scheduler itself
+    ; computes the assignment; Orbit checks the arithmetic is exact (it
+    ; raises on 64-bit overflow) and confirms the average is the total over
+    ; the worker count.
+    (define (audit bins)
+      (let* ((n (length bins))
+             (loads (map car bins))
+             (total (orbit-simplify (cons '+ loads)))
+             (average (orbit-simplify (list '/ (cons '+ loads) n))))
+        (and (number? total) (number? average)
+             (= total (* average n)))))
+    (define (render-bins bins i)
+      (cond ((null? bins) "")
+            ((null? (cdr bins))
+             (string-append "Worker " (number->string i) " | "
+                            (number->string (car (car bins))) " ms"
+                            (list-ref (car bins) 1)))
+            (else
+              (string-append "Worker " (number->string i) " | "
+                             (number->string (car (car bins))) " ms"
+                             (list-ref (car bins) 1) "\n"
+                             (render-bins (cdr bins) (+ i 1))))))
+    (let ((n (string->number workers)) (jobs (parse (string-length timings))))
+      (cond ((not (and (integer? n) (> n 0) (<= n 32))) "Choose 1-32 workers")
+            ((or (not jobs) (null? jobs)) "Expected positive milliseconds and a test name per line")
+            (else
+              (let ((bins (schedule jobs (empty-workers n))))
+                (if (audit bins)
+                    (render-bins bins 1)
+                    "Durations exceed the exact arithmetic range"))))))
+(plan (car args) (list-ref args 1))
