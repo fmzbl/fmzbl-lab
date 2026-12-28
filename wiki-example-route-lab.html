@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-route-lab.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -68,6 +68,7 @@ cedron plugin run route-lab solve A1 J1A9J9</code></pre></div>
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/route-lab">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/route-lab/manifest.cedr">Open route-lab/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Optimize a round trip on a city grid. Try A1 with J1A9J9.
+(import "std/orbit/algebra")
 (plugin "route-lab"
   (version "0.1.0")
   (page "Find shortest round trip" solve)
@@ -84,9 +85,37 @@ cedron plugin run route-lab solve A1 J1A9J9</code></pre></div>
       (if (= i 0) acc
           (let ((p (point (substring stops (- i 2) i))))
             (and p (parse (- i 2) (cons p acc))))))
+    ; Manhattan distance between two points.
     (define (distance a b)
       (+ (abs (- (list-ref a 1) (list-ref b 1)))
          (abs (- (list-ref a 2) (list-ref b 2)))))
+    ; Route length through Orbit: one step per leg, each leg the Manhattan
+    ; absolute difference, folded as an exact sum.
+    (define (route-expression route)
+      (let loop ((rest (cdr route)) (prev (car route)) (parts '()))
+        (if (null? rest)
+            (cons '+ (if (null? parts) (list 0) parts))
+            (loop (cdr rest) (car rest)
+                  (append parts
+                    (list (list '+ (list 'abs (list '- (list-ref prev 1) (list-ref (car rest) 1)))
+                                      (list 'abs (list '- (list-ref prev 2) (list-ref (car rest) 2))))))))))
+    (define (route-length route)
+      (orbit-simplify (route-expression route)))
+    ; Upper bound for the search: the exact length of the tour that visits
+    ; the stops in input order, evaluated by Orbit.  The optimum is never
+    ; longer, so no branch can be pruned that would have beaten it.
+    (define (input-tour-length home points)
+      (let ((exact (route-length (cons home (append points (list home))))))
+        (if (number? exact) exact 0)))
+    ; Confirm through Orbit that the leg sum equals the tour's block count,
+    ; solving the equality over the exact expression.
+    (define (length-confirms? route total)
+      (let* ((expr (route-expression route))
+             (fact (list '= expr total)))
+        (eq? (orbit-run (list (list fact) '((verify)))) #t)))
+    (define (prune-labels text)
+      (filter (lambda (part) (not (string=? part "")))
+              (map trim (string-split text " &gt; "))))
     ; Prune a branch once its distance exceeds the best complete trip.
     (define (visit home pos remaining cost path best)
       (cond
@@ -107,8 +136,23 @@ cedron plugin run route-lab solve A1 J1A9J9</code></pre></div>
       (if (and (= 2 (string-length depot)) (&gt; n 0) (&lt;= n 12) (even? n))
           (let ((home (point depot)) (points (parse n '())))
             (if (and home points)
-                (let ((trip (visit home home points 0 depot (list 999 ""))))
-                  (string-append (number-&gt;string (car trip)) " blocks | " (list-ref trip 1)))
+                (let* ((trip (visit home home points 0 depot (list (+ (input-tour-length home points) 1) "")))
+                       (path (list-ref trip 1))
+                       (labels (prune-labels path)))
+                  ; Recompute the chosen route's length with Orbit from its
+                  ; stops, keeping the best-trip order; the search result is
+                  ; accepted only when Orbit agrees.
+                  (let ((route (map (lambda (label)
+                                     (if (string=? label (car home))
+                                         home
+                                         (car (filter (lambda (p) (string=? (car p) label))
+                                                      points))))
+                                   labels)))
+                    (let ((exact (route-length route)))
+                      (let ((total (if (number? exact) exact (car trip))))
+                        (if (and (number? exact) (length-confirms? route total))
+                            (string-append (number-&gt;string total) " blocks | " path)
+                            "Use columns A-J and rows 0-9")))))
                 "Use columns A-J and rows 0-9"))
           "Enter a depot and one to six stops, for example A1 and J1A9J9"))))</code></pre></div>
 </section></article>

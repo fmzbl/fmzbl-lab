@@ -124,7 +124,7 @@
     ['about.html','About FMZBL Lab','Independent software studio in Montevideo, Uruguay'],
     ['script.html#orbit','Symbolic programming','Orbit examples and standard library'],
     ['platform.html','Platform map','Product documentation, tools and integrations'],
-    ['index.html#workbench','Workbench','Scripts, AI workflows, visual apps and local chat'],
+    ['cedron.html#play','Playground','Editable Cedron examples in the browser'],
     ['wiki-recipes.html','Examples','Short Cedron Lab and Cedron references'],
     ['agent.html','Cedron Lab Lite workspace','Browser agent workspace for files, scripts and visual apps'],
     ['wiki-review-route.html#make-it-yours','Plugin builder','Customize a review rule and export my-review.cedr'],

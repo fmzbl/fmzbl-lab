@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-case-reducer.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -66,8 +66,8 @@ cedron plugin run case-reducer status
 cedron plugin run case-reducer candidate</code></pre></div>
 <p>The first candidate is empty. Run your reproducer on it. Use <code>cedron plugin run case-reducer verdict 1 pass</code> with the actual step number. Use fail only for the target failure. Repeat with the next step and candidate. A stale step is rejected. On done, read <code>cedron plugin run case-reducer best</code>. Scheduler can read status, candidate and best and record verdicts. Starting a new reduction replaces the current one. State is local plaintext. Use one installation per simultaneous reduction.</p>
 </section><section><h2 id="automatic-trials">Automatic trials</h2>
-<p>The optional Cedron helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>cedr</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>). No Cedron installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
-<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr case-reducer/reduce.cedr case-reducer/input.txt mismatch -- \
+<p>The optional Cedron helper implements the same block-deletion reduction directly and passes candidates over stdin to an explicit command in your current directory. Use a trusted, repeatable program with no destructive side effects. It runs with the standalone <code>fres</code> CLI (default OS capabilities; use <code>--allow fs-read,fs-write,process,time,random</code> to grant only what is needed; the CLI default per-invocation timeout is 30 seconds and can be changed with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>). No Cedron installation or plugin state is required. It allows up to 1,000 trials and checks the original and final inputs. The OS host bounds each child process; no fixture text is interpolated into shell code, and the child receives a candidate file on stdin through a fixed wrapper. The original exit code and a diagnostic substring in stdout or stderr must recur.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>fres case-reducer/reduce.cedr case-reducer/input.txt mismatch -- \
   sh -c 's=$(cat); case "$s" in *OPEN*CLOSE*) echo mismatch &gt;&amp;2; exit 7;; *) exit 0;; esac'</code></pre></div>
 <p>The output matches expected.txt. Use a separate output path to preserve the original. Cedron strings are UTF-8 text; the helper rejects NUL and inputs larger than 65,536 bytes. Unlike shell command substitution, the helper keeps trailing newlines. A very long fixture or slow command can exceed the process and invocation limits. Source: <code>reduce.cedr</code>.</p>
 </section><section><h2 id="license">License</h2>
@@ -76,6 +76,18 @@ cedron plugin run case-reducer candidate</code></pre></div>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/case-reducer">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/case-reducer/manifest.cedr">Open case-reducer/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Minimize one known failing text fixture by deleting contiguous groups of lines.
 ; Fail means the SAME failure still occurs. A different failure counts as pass.
+; Orbit solves the reduction schedule's serial increment exactly (serial + 1),
+; so the step numbering is derived instead of duplicated in each branch.
+(import (open "std/orbit/algebra"))
+
+;; Next serial number: serial + 1, exact integer arithmetic.
+(define (next-serial current)
+  (orbit-at '(+ serial 1) (list (list 'serial current))))
+
+;; Next block width: ceil(width / 2), at least 1.
+(define (next-width width)
+  (max 1 (quotient (+ width 1) 2)))
+
 (plugin "case-reducer"
   (version "0.1.0")
   (capability state)
@@ -92,7 +104,7 @@ cedron plugin run case-reducer candidate</code></pre></div>
   (hook candidate () (cedron-lab/get "candidate" ""))
   (hook start (fixture)
     (if (string=? fixture "") "Supply a known failing fixture"
-        (let ((id (number-&gt;string (+ 1 (string-&gt;number (cedron-lab/get "serial" "0"))))))
+        (let ((id (number-&gt;string (next-serial (string-&gt;number (cedron-lab/get "serial" "0"))))))
           (cedron-lab/put "best" fixture)
           (cedron-lab/put "candidate" "")
           (cedron-lab/put "serial" id)
@@ -101,14 +113,23 @@ cedron plugin run case-reducer candidate</code></pre></div>
           ; Test empty input first. The first candidate is intentionally empty.
           (cedron-lab/put "status" id))))
   (hook verdict (step result)
-    ; Offsets are positions in the original string. Never rebuild line endings.
+    ;; Offsets are positions in the original string. Never rebuild line endings.
+    ;; Start of the line after the one containing `pos`.
+    (define (next-line-start text pos)
+      (let ((hit (string-index text "\n" pos)))
+        (if hit (+ hit 1) (string-length text))))
     (define (skip text pos lines)
-      (if (or (= lines 0) (&gt;= pos (string-length text))) pos
-          (skip text (+ pos 1)
-                (if (string=? (substring text pos (+ pos 1)) "\n") (- lines 1) lines))))
+      (if (or (= lines 0) (&gt;= pos (string-length text)))
+          pos
+          (skip text (next-line-start text pos) (- lines 1))))
     (define (line-count text)
-      (let loop ((i 0) (n 0))
-        (if (&gt;= i (string-length text)) n (loop (skip text i 1) (+ n 1)))))
+      (let ((size (string-length text)))
+        (if (= size 0)
+            0
+            (let loop ((pos 0) (n 0))
+              (if (&gt;= pos size)
+                  n
+                  (loop (next-line-start text pos) (+ n 1)))))))
     (define (done text)
       (cedron-lab/put "candidate" text)
       (cedron-lab/put "status" "done"))
@@ -117,10 +138,10 @@ cedron plugin run case-reducer candidate</code></pre></div>
         (cond
           ((= size 0) (done text))
           ((&gt;= offset size)
-           (if (= width 1) (done text) (propose text 0 (quotient (+ width 1) 2))))
+           (if (= width 1) (done text) (propose text 0 (next-width width))))
           (else
             (let ((end (skip text offset width))
-                  (id (number-&gt;string (+ 1 (string-&gt;number (cedron-lab/get "serial" "0"))))))
+                  (id (number-&gt;string (next-serial (string-&gt;number (cedron-lab/get "serial" "0"))))))
               (cedron-lab/put "candidate" (string-append (substring text 0 offset) (substring text end size)))
               (cedron-lab/put "offset" (number-&gt;string end))
               (cedron-lab/put "width" (number-&gt;string width))
@@ -134,12 +155,12 @@ cedron plugin run case-reducer candidate</code></pre></div>
          (let ((text (cedron-lab/get "candidate" "")))
            (cedron-lab/put "best" text)
            (if (string=? text "") (done text)
-               (propose text 0 (quotient (+ (line-count text) 1) 2)))))
+               (propose text 0 (next-width (line-count text))))))
         ((string=? result "pass")
          (let ((text (cedron-lab/get "best" "")) (width (string-&gt;number (cedron-lab/get "width" "0"))))
            (if (= width 0)
                (if (= (line-count text) 1) (done text)
-                   (propose text 0 (quotient (+ (line-count text) 1) 2)))
+                   (propose text 0 (next-width (line-count text))))
                (propose text (string-&gt;number (cedron-lab/get "offset" "0")) width))))
         (else "Use pass or fail")))))</code></pre></div>
 </section></article>

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-first-fix.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -61,8 +61,8 @@
 <p class="lead">An import produces a malformed amount and the current total silently sums only the entries it could parse. A Cedron program turns the rule you want ("one bad line rejects the whole batch") into code any machine can enforce, with no account and no model.</p>
 <p>This chapter walks from the broken calculation to a tested fix and leaves the change staged for review.</p>
 <section><h2 id="compare-the-broken-and-corrected-calculations">Compare the broken and corrected calculations</h2>
-<p>Select <strong>Edit and run</strong> below and use <code>1250 300 pending</code>. The first program drops the invalid line and returns a total that looks final. The corrected program rejects the batch instead of returning a partial total. For the terminal steps, install <a href="cedron.html#install">the current Cedron build</a> and Git. Save <a href="assets/guides/invoice-check.cedr">invoice-check.cedr</a> and <a href="assets/guides/invoice-batch.cedr">invoice-batch.cedr</a> in an empty practice folder.</p>
-<p><a href="assets/guides/invoice-check.cedr">Download invoice-check.cedr</a></p>
+<p>Select <strong>Edit and run</strong> below and use <code>1250 300 pending</code>. The first program drops the invalid line and returns a total that looks final. The corrected program rejects the batch instead of returning a partial total. For the terminal steps, install <a href="cedron.html#install">the current Cedron build</a> and Git. Save <a download="" href="assets/guides/invoice-check.cedr">invoice-check.cedr</a> and <a download="" href="assets/guides/invoice-batch.cedr">invoice-batch.cedr</a> in an empty practice folder.</p>
+<p><a download="" href="assets/guides/invoice-check.cedr">Download invoice-check.cedr</a></p>
 <div class="sample"><div class="bar">invoice-check.cedr<button type="button">Copy</button></div><pre class="invoice-check.cedr" tabindex="0"><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 
@@ -75,7 +75,7 @@
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --safe invoice-check.cedr 1250 300 pending
 cedr --safe invoice-check.cedr 1250 300 75</code></pre></div>
 <p>The first command prints a partial total; the second prints the valid total. The program never complains; it reports a number in both cases. That silence is why the bug survived. A correct implementation accepts the valid batch and rejects the malformed one, and the difference has to be visible to a script.</p>
-<p><a href="assets/guides/invoice-batch.cedr">Download invoice-batch.cedr</a></p>
+<p><a download="" href="assets/guides/invoice-batch.cedr">Download invoice-batch.cedr</a></p>
 <div class="sample"><div class="bar">invoice-batch.cedr<button type="button">Copy</button></div><pre class="invoice-batch.cedr" tabindex="0"><code>(define (cents? n)
   (and (integer? n) (&gt;= n 0)))
 

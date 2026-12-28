@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-plugin-framework.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -532,7 +532,7 @@ cedron-lab plugin run agent-map report</code></pre></div>
 <li>Test Session, Project and Global scopes. Check that a project conflict produces one effective subscriber and an explicit warning, and that a session copy shadows lower copies only for the run. Verify an inherited copy cannot be silently reconfigured through the project view.</li>
 <li>Test a narrow screen, the default theme and its alternate, and a closed or disabled plugin while work is pending. Validate results after reopening.</li>
 <li>For actions, inspect the exact payload, refusal, retry and approval paths. For schedules, verify the first due pass and the next interval.</li>
-<li>Keep a copy of the prior source and state. Deliver reviewed code, setup instructions, tests and a rollback procedure. Record which Cedron Lab build you used. The catalog suite runs with <code>CEDRON=/absolute/path/to/cedron-lab bash test.sh</code>.</li>
+<li>Keep a copy of the prior source and state. Deliver reviewed code, setup instructions, tests and a rollback procedure. Record which Cedron Lab build you used. The catalog suite runs with <code>FRESCO=/absolute/path/to/cedron-lab bash test.sh</code>.</li>
 </ol>
 <p>For a larger stateful example, read <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/release-desk">Release Desk</a>. It separates evidence from blockers, records one undo step and drafts a handoff for review. A complete progress bar alone cannot approve a release.</p>
 </section><section><h2 id="license">License</h2>

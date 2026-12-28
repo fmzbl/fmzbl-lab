@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-release-desk.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -62,7 +62,7 @@
 <p>This chapter builds that record. Fix review is a Cedron Lab plugin written in Cedron: a native desktop page with storage, typed events and one rule for every candidate build. It keeps six candidates in one project, expects evidence for four checks per candidate, reports <strong>Blocked</strong> while a blocker is open, and renders the whole page as a hand-off you can paste. It has one capability, <code>state</code>: no network, no shared server.</p>
 <section><h2 id="install-fix-review">Install Fix review</h2>
 <p>Each candidate gets its own checklist and four places for blockers. A completed checklist means someone recorded evidence. The reviewer decides whether it is convincing and whether to release.</p>
-<p>Use the <a href="cedron-start.html#install">Cedron Lab desktop build</a>. Save <a href="assets/guides/release-desk.cedr">release-desk.cedr</a> in your practice project. If you have a new empty folder, run <code>cedron-lab bundle init</code> there first. Keep using that folder for the commands below.</p>
+<p>Use the <a href="cedron-start.html#install">Cedron Lab desktop build</a>. Save <a download="" href="assets/guides/release-desk.cedr">release-desk.cedr</a> in your practice project. If you have a new empty folder, run <code>cedron-lab bundle init</code> there first. Keep using that folder for the commands below.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check release-desk.cedr
 cedron-lab plugin try release-desk.cedr ui open preview</code></pre></div>
 <p>Look for <code>fix-review ok</code> and a list beginning with <code>("workspace"</code>. The filename is release-desk.cedr. The unique plugin ID <code>fix-review</code> keeps your notes separate from the catalog’s Release Desk example.</p>
@@ -132,13 +132,13 @@ cedron-lab plugin run fix-review ui open preview</code></pre></div>
 <p>Look for <code>[x] Retest</code> in the copy widget. Refresh the desktop page after a terminal change. For a different candidate, read the event name in its input widget first. Clearing a slot changes the event prefix when you reuse it so stale drafts cannot write into a fresh review.</p>
 </section><section><h2 id="adapt-the-checklist">Adapt the checklist</h2>
 <p>The team name is a setting shared across all candidates. Change it any time with <code>cedron-lab plugin set fix-review team Engineering</code>. To change the checks themselves, make a separate practice copy named <code>release-review.cedr</code>. Give it a new identity and strip label by replacing the first five declarations.</p>
-<div class="sample"><div class="bar">cedr<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>(plugin "release-review"
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>(plugin "release-review"
   (version "0.1.0")
   (setting team "Platform")
   (capability state)
   (page "Release review" ui)</code></pre></div>
 <p>In the <code>checks</code> list insert this row immediately before the rollback row.</p>
-<div class="sample"><div class="bar">cedr<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>("migration" "Migration note" "Owner, target version and rollback steps")</code></pre></div>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>("migration" "Migration note" "Owner, target version and rollback steps")</code></pre></div>
 <p>Each row supplies a storage key, a label and an input hint. Pick short unique keys. Leave the existing keys in place if you later update an installation. The progress calculation and handoff both read this list, so adding a row updates them together.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin check release-review.cedr
 cedron-lab plugin try release-review.cedr ui new "APP-42 rc3"
@@ -148,8 +148,8 @@ cedron-lab plugin install release-review.cedr</code></pre></div>
 <p>Copy the handoff first. Select the candidate, expand <strong>Clear this review</strong>, enter its exact name including case and press <strong>Clear review</strong>. A mismatch preserves the record. A match clears its notes and blockers and frees a slot. Repeat for each practice build you want to remove. There is no undo.</p>
 <p>To remove only the extra practice installation, run <code>cedron-lab plugin remove release-review</code>. Keep the original panel to review the next build. With your evidence saved, <a href="wiki-release-notes.html">turn the commits into release notes</a>.</p>
 </section><section><h2 id="complete-source">Complete source</h2>
-<p><a href="assets/guides/release-desk.cedr">Download release-desk.cedr</a> or save the code below under that filename. The <a href="tools/check-fix-review.sh">CLI checks</a> use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the <a href="wiki-plugin-api.html">plugin API</a> and <a href="wiki-plugin-ui-reference.html">UI reference</a>.</p>
-<p><a href="assets/guides/release-desk.cedr">Download release-desk.cedr</a></p>
+<p><a download="" href="assets/guides/release-desk.cedr">Download release-desk.cedr</a> or save the code below under that filename. The <a href="tools/check-fix-review.sh">CLI checks</a> use a temporary project and cover switching builds, reopening evidence, blocking, capacity limits and typed reset. For the panel vocabulary behind it, see the <a href="wiki-plugin-api.html">plugin API</a> and <a href="wiki-plugin-ui-reference.html">UI reference</a>.</p>
+<p><a download="" href="assets/guides/release-desk.cedr">Download release-desk.cedr</a></p>
 <div class="sample"><div class="bar">release-desk.cedr<button type="button">Copy</button></div><pre class="release-desk.cedr" tabindex="0"><code>; Project-local review notes. No commands, network calls or release actions.
 (plugin "fix-review"
   (version "0.1.0")

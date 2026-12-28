@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-release-notes.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -96,7 +96,7 @@ git log --no-merges --format='%s (%h)' "$base..HEAD" |
 <p>If your team writes the release summary on merge commits, try <code>git log --first-parent --format='%s (%h)' "$base..HEAD"</code> instead. Compare the two lists before choosing which to publish.</p>
 </section><section><h2 id="read-the-complete-program">Read the complete program</h2>
 <p>The table at the top controls both order and membership. Each subject gets one heading. Within each group the script keeps Git’s input order. A scope such as <code>(api)</code> stays in the bullet for context. The classifier uses only the first colon followed by a space, so later punctuation survives.</p>
-<p><a href="assets/guides/release-notes.cedr">Download release-notes.cedr</a></p>
+<p><a download="" href="assets/guides/release-notes.cedr">Download release-notes.cedr</a></p>
 <div class="sample"><div class="bar">release-notes.cedr<button type="button">Copy</button></div><pre class="release-notes.cedr" tabindex="0"><code>; Read one Git subject per line. Keep optional short hashes in the text.
 (import "std/string")
 (import "std/regex")
@@ -150,7 +150,7 @@ git log --no-merges --format='%s (%h)' "$base..HEAD" |
       (string-join sections "\n\n")))</code></pre></div>
 </section><section><h2 id="adapt-the-groups-to-your-repository">Adapt the groups to your repository</h2>
 <p>Suppose the team uses <code>hotfix:</code> for urgent patches and <code>ops:</code> for deployment changes. Inside <code>groups</code>, replace the single Fixes row with these two rows.</p>
-<div class="sample"><div class="bar">cedr<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>("Fixes" "fix" "revert" "hotfix")
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="cedr" tabindex="0"><code>("Fixes" "fix" "revert" "hotfix")
 ("Deployment" "ops" "deploy")</code></pre></div>
 <p>Use lowercase type names. The first matching row wins, so move an existing type out of its previous group if you reassign it. Keep the headings unique. The special names <code>Breaking changes</code> and <code>Review manually</code> are also used in <code>classify</code>.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>printf '%s\n' 'ops: restart workers' 'hotfix(ui): restore retry limit' 'ops!: replace queue format' |

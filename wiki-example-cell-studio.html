@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-cell-studio.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -58,7 +58,7 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="cell-studio">Cell Studio</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
-<p class="lead">Choose one of 256 elementary cellular automata. Each cell sees its left neighbor, itself and its right neighbor. Together their bits select one bit of the rule number. Repeat the rule to grow an image from a single dot. Off-grid neighbors stay at zero.</p>
+<p class="lead">Choose one of 256 elementary cellular automata. Each cell sees its left neighbor, itself and its right neighbor. Together their bits select one bit of the rule number. Repeat the rule to grow an image from a single dot. Off-grid neighbors stay at zero. The rule is derived as one symbolic boolean decision tree over the three neighbor bits, evaluated by Orbit at the eight triples to build the lookup table, so the rule is not hand-filled per run.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin install cell-studio/manifest.cedr
 cedron plugin run cell-studio grow 90 8
 cedron plugin set cell-studio live '█'
@@ -79,6 +79,36 @@ cedron plugin reset cell-studio</code></pre></div>
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/cell-studio">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/cell-studio/manifest.cedr">Open cell-studio/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; All 256 elementary cellular automata. One live cell starts the world.
+; Orbit expresses each rule as one symbolic decision tree over the three
+; neighbour bits and evaluates it with `orbit-at` at the eight triples to
+; derive the lookup table, instead of hand-filling a vector per run.
+(import (open "std/orbit/algebra"))
+
+(define (rule-bits r)
+  ;; Bit k of r is the result for the triple whose binary value is k.
+  (let loop ((i 0) (rest r) (out '()))
+    (if (= i 8) (reverse out)
+        (loop (+ i 1) (quotient rest 2) (cons (modulo rest 2) out)))))
+
+(define (rule-tree bits)
+  (let ((at (lambda (l c r) (list-ref bits (+ (* 4 l) (* 2 c) r)))))
+    (list 'if '(= left 0)
+          (list 'if '(= cell 0)
+                (list 'if '(= right 0) (at 0 0 0) (at 0 0 1))
+                (list 'if '(= right 0) (at 0 1 0) (at 0 1 1)))
+          (list 'if '(= cell 0)
+                (list 'if '(= right 0) (at 1 0 0) (at 1 0 1))
+                (list 'if '(= right 0) (at 1 1 0) (at 1 1 1))))))
+
+(define (next-cell tree left cell right)
+  (orbit-at tree (list (list 'left left) (list 'cell cell) (list 'right right))))
+
+;; Evaluate the derived decision tree at the eight triples once, for step lookup.
+(define (rule-table tree)
+  (list-&gt;vector
+    (map (lambda (t) (next-cell tree (quotient t 4) (modulo (quotient t 2) 2) (modulo t 2)))
+         (range 8))))
+
 (plugin "cell-studio"
   (version "0.1.0")
   (setting live "#")
@@ -86,29 +116,32 @@ cedron plugin reset cell-studio</code></pre></div>
   (page "Grow a pattern" grow)
   (tool grow "Draw a cellular automaton using rule 0-255 and 1-24 generations")
   (hook grow (rule generations)
-    (define (bits n k)
-      (if (= k 0) '() (cons (modulo n 2) (bits (quotient n 2) (- k 1)))))
-    (define (seed i center)
-      (if (&lt; i 0) '() (cons (if (= i center) 1 0) (seed (- i 1) center))))
-    (define (step left row table)
-      (if (null? row) '()
-          (let ((right (if (null? (cdr row)) 0 (car (cdr row)))))
-            (cons (vector-ref table (+ (* 4 left) (* 2 (car row)) right))
-                  (step (car row) (cdr row) table)))))
+    (define (seed center)
+      (map (lambda (i) (if (= i center) 1 0)) (range (+ (* 2 center) 1))))
+    (define (step row table)
+      (let ((padded (append '(0) row '(0))))
+        (map (lambda (i)
+               (vector-ref table (+ (* 4 (list-ref padded i))
+                                    (* 2 (list-ref padded (+ i 1)))
+                                    (list-ref padded (+ i 2)))))
+             (range (length row)))))
     (define (show row on off)
-      (if (null? row) ""
-          (string-append (if (= (car row) 1) on off) (show (cdr row) on off))))
-    (define (draw row n table on off)
-      (let ((line (show row on off)))
-        (if (= n 1) line
-            (string-append line "\n" (draw (step 0 row table) (- n 1) table on off)))))
+      (apply string-append (map (lambda (cell) (if (= cell 1) on off)) row)))
     (let ((r (string-&gt;number rule)) (n (string-&gt;number generations))
           (on (cedron-lab/setting "live")) (off (cedron-lab/setting "empty")))
       (cond
         ((not (and (integer? r) (&lt;= 0 r) (&lt; r 256) (integer? n) (&gt; n 0) (&lt;= n 24)))
          "Choose rule 0-255 and 1-24 generations")
         ((or (&gt; (string-length on) 4) (&gt; (string-length off) 4)) "Use short cell symbols")
-        (else (draw (seed (* 2 (- n 1)) (- n 1)) n (list-&gt;vector (bits r 8)) on off))))))</code></pre></div>
+        (else
+          (let* ((table (rule-table (rule-tree (rule-bits r))))
+                 (lines
+                   (let loop ((row (seed (- n 1))) (left n) (out '()))
+                     (if (= left 0)
+                         (reverse out)
+                         (loop (step row table) (- left 1)
+                               (cons (show row on off) out))))))
+            (string-join lines "\n")))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-desktop-demo.html"><small>Previous</small>Desktop demo</a><a href="wiki-example-agent-map.html"><small>Next</small>Agent Map</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/cell-studio/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

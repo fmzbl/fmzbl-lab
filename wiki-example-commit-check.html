@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-commit-check.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -70,17 +70,30 @@ cedron plugin pipe commit-check check &lt; commit-check/input.txt</code></pre></
 <p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/commit-check">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/commit-check/manifest.cedr">Open commit-check/manifest.cedr</a></p>
-<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>(plugin "commit-check"
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Check one Git title against the project rules: an optional case-sensitive
+; literal prefix and a positive character limit. Orbit solves the title budget
+; exactly (how many characters remain after the prefix, and by how much the
+; title is over the limit) instead of ad-hoc subtraction.
+(import (open "std/orbit/algebra"))
+
+(define (single-line? title)
+  ;; No newline, carriage return or tab anywhere in the title.
+  (let loop ((i 0))
+    (cond
+      ((&gt;= i (string-length title)) #t)
+      ((member (string-ref title i) '(#\newline #\return #\tab)) #f)
+      (else (loop (+ i 1))))))
+
+(define (over-by size limit)
+  (orbit-at '(- size limit) (list (list 'size size) (list 'limit limit))))
+
+(plugin "commit-check"
   (version "0.1.0")
   (setting prefix "")
   (setting limit "72")
   (page "Check a commit title" check)
   (tool check "Check one Git title against the project rules. Returns OK or a reason.")
   (hook check (title)
-    (define (contains? ch i)
-      (and (&lt; i (string-length title))
-           (or (string=? (substring title i (+ i 1)) ch)
-               (contains? ch (+ i 1)))))
     (let ((prefix (cedron-lab/setting "prefix"))
           (limit (string-&gt;number (cedron-lab/setting "limit")))
           (size (string-length title)))
@@ -88,16 +101,10 @@ cedron plugin pipe commit-check check &lt; commit-check/input.txt</code></pre></
         ((not (and (integer? limit) (&gt; limit 0))) "Set a positive integer limit")
         ((&gt;= (string-length prefix) limit) "Shorten the prefix or raise the limit")
         ((= size 0) "Write a title")
-        ((or (contains? "\n" 0) (contains? "\r" 0) (contains? "\t" 0))
-         "Use one line without tabs")
-        ((or (string=? (substring title 0 1) " ")
-             (string=? (substring title (- size 1) size) " "))
-         "Remove spaces at the edges")
-        ((&gt; size limit)
-         (string-append "Over limit by " (number-&gt;string (- size limit))))
-        ((or (&lt; size (string-length prefix))
-             (not (string=? (substring title 0 (string-length prefix)) prefix)))
-         (string-append "Start with " prefix))
+        ((not (single-line? title)) "Use one line without tabs")
+        ((or (starts-with? title " ") (ends-with? title " ")) "Remove spaces at the edges")
+        ((&gt; size limit) (string-append "Over limit by " (number-&gt;string (over-by size limit))))
+        ((not (starts-with? title prefix)) (string-append "Start with " prefix))
         ((string=? title prefix) "Add a summary after the prefix")
         (else "OK")))))</code></pre></div>
 </section></article>

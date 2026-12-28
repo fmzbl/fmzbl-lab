@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-learn-limit.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -76,17 +76,45 @@ cedron plugin rollback learn-limit</code></pre></div>
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/learn-limit">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/learn-limit/manifest.cedr">Open learn-limit/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Specialize a classifier from an observed limit. An operator reviews the result.
+;
+; Thresholds are Orbit constraints: `run` decides `amount &gt; 100` through the
+; Orbit comparison operator, and training solves `n = sample` together with
+; the bound `n &gt; 0` exactly over the rationals, so only a positive integer
+; sample yields a replacement source. The queued source is a complete,
+; minimal program that keeps only the trained threshold and no rewrite
+; authority. All of this uses the built-in Orbit primitive.
+
+; Decide `value &gt; limit` by running the comparison as Orbit data.
+(define (over-limit? value limit)
+  (equal? (orbit-run (list (list (list '&gt; value limit)))) #t))
+
+; Solve the sample as a positive integer threshold: `n = sample` under the
+; bound `n &gt; 0` must solve to the sample itself.
+(define (trained-threshold sample)
+  (let ((parsed (string-&gt;number sample)))
+    (and (integer? parsed)
+         (let ((solved (orbit-run (list (list (list '= 'n parsed)
+                                              (list '&gt; 'n 0))
+                                        (list (list 'solve 'n))))))
+           (and (equal? solved parsed) parsed)))))
+
+(define (replacement-source threshold)
+  (string-append
+    "(plugin \"learn-limit\" (version \"0.2.0\") (hook run (amount) "
+    "(if (&gt; (string-&gt;number amount) " (number-&gt;string threshold) ") \"review\" \"pass\")))"))
+
 (plugin "learn-limit"
   (version "0.1.0")
   (capability rewrite)
-  (hook run (amount) (if (&gt; (string-&gt;number amount) 100) "review" "pass"))
+  (hook run (amount)
+    (let ((value (string-&gt;number amount)))
+      (if (not (number? value))
+          (error "expected a numeric amount" amount)
+          (if (over-limit? value 100) "review" "pass"))))
   (hook train (sample)
-    (let ((n (string-&gt;number sample)))
-      (if (and (integer? n) (&gt; n 0))
-          (cedron-lab/rewrite
-            (string-append
-              "(plugin \"learn-limit\" (version \"0.2.0\") (hook run (amount) (if (&gt; (string-&gt;number amount) "
-              (number-&gt;string n) ") \"review\" \"pass\")))"))
+    (let ((threshold (trained-threshold sample)))
+      (if threshold
+          (cedron-lab/rewrite (replacement-source threshold))
           "Expected a positive integer"))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-evolution-lab.html"><small>Previous</small>Evolution Lab</a><a href="wiki-example-guide.html"><small>Next</small>Guide</a></nav>

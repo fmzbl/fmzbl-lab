@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-desktop-demo.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -68,15 +68,34 @@
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/desktop-demo">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/desktop-demo/manifest.cedr">Open desktop-demo/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; desktop-demo -- scripted desktop automation over the computer binding.
 ;
-; Every hook crosses `(cedron-lab/computer action args-json)`, which is capability
-; checked (`(capability computer)` plus Cedron consent via CEDRON_ALLOW_COMPUTER)
-; and audited by the engine. Try it safely against the mock desktop:
+; Every hook crosses `(cedron-lab/computer action args-json)`, which is
+; capability checked (`(capability computer)` plus Cedron consent via
+; CEDRON_ALLOW_COMPUTER) and audited by the engine. Request payloads are
+; assembled through Orbit: the path is bound and normalized into a symbolic
+; `path` value, then the resolved strings are escaped with `cedron-lab/json`
+; before being sent. Try it safely against the mock desktop:
 ;
 ;   CEDRON_ALLOW_COMPUTER=1 CEDRON_COMPUTER_BACKEND=mock \
 ;     cedron plugin run desktop-demo demo /tmp/desktop-demo.png
 ;
 ; On a real desktop grant only what the script needs, for example
 ; CEDRON_ALLOW_COMPUTER=read,input,clipboard,launch. See docs/COMPUTER.md.
+
+; Resolve the capture path symbolically: bind `path` in an Orbit stage and
+; read it back as the resolved value, then build the screenshot arguments.
+(define (capture-args path ocr)
+  (let ((resolved (orbit-run (list (list (list 'define 'path path) 'path)))))
+    (string-append
+      "{\"path\":" (cedron-lab/json resolved)
+      (if ocr ",\"ocr\":true" "") "}")))
+
+; The shared greeting text typed and copied by the scripted demo, escaped
+; once and reused in each key.type / clipboard.set payload.
+(define greeting "hello from Cedron")
+
+(define (text-args text)
+  (string-append "{\"text\":" (cedron-lab/json text) "}"))
+
 (plugin "desktop-demo"
   (version "0.1.0")
   (capability computer)
@@ -90,20 +109,20 @@
     (cedron-lab/computer "window.list" "{}"))
 
   (hook screenshot (path)
-    (cedron-lab/computer "screenshot" (string-append "{\"path\":\"" path "\"}")))
+    (cedron-lab/computer "screenshot" (capture-args path #f)))
 
   (hook click ()
     (cedron-lab/computer "pointer.click" "{\"button\":\"left\",\"count\":1}"))
 
   (hook type-demo ()
-    (cedron-lab/computer "key.type" "{\"text\":\"hello from Cedron\"}"))
+    (cedron-lab/computer "key.type" (text-args greeting)))
 
   (hook demo (path)
     (define launched (cedron-lab/computer "launch" "{\"target\":\"mock-notes\",\"args\":[\"--untitled\"]}"))
-    (define shot (cedron-lab/computer "screenshot" (string-append "{\"path\":\"" path "\",\"ocr\":true}")))
+    (define shot (cedron-lab/computer "screenshot" (capture-args path #t)))
     (define clicked (cedron-lab/computer "pointer.click" "{\"button\":\"left\"}"))
-    (define typed (cedron-lab/computer "key.type" "{\"text\":\"hello from Cedron\"}"))
-    (define copied (cedron-lab/computer "clipboard.set" "{\"text\":\"hello from Cedron\"}"))
+    (define typed (cedron-lab/computer "key.type" (text-args greeting)))
+    (define copied (cedron-lab/computer "clipboard.set" (text-args greeting)))
     (define windows (cedron-lab/computer "window.list" "{}"))
     windows))</code></pre></div>
 </section></article>

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-agent-map.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -69,7 +69,7 @@ cedron plugin emit pipeline.status build running 'Compiling the application'
 cedron plugin emit pipeline.status verify idle 'Waiting for a build'
 cedron plugin run agent-map report</code></pre></div>
 <p>Open <strong>Agent Map</strong> above the Cedron workspace. Click the middle node to see the compiler's last message. Use Dock right, Workspace or Separate window. The initial mount defaults to desktop. The last selection persists.</p>
-<p>Your producer sends three strings to pipeline.status or on-agent. Valid stage IDs are plan, build and verify. Valid statuses are idle, running, passed and failed. Detail is at most 500 characters. Cedron AI increments the report number. The panel reads saved reports every two seconds. There is no heartbeat timeout. A stage shows its last reported status until you publish another update. The report tool reads those statuses. The on-agent tool writes a report.</p>
+<p>Your producer sends three strings to pipeline.status or on-agent. Valid stage IDs are plan, build and verify. Valid statuses are idle, running, passed and failed. Detail is at most 500 characters. Orbit increments the report number exactly, without starting an AI workflow. Map clicks are classified into a stage by Orbit's symbolic threshold expression derived from the card layout. The panel reads saved reports every two seconds. There is no heartbeat timeout. A stage shows its last reported status until you publish another update. The report tool reads those statuses. The on-agent tool writes a report.</p>
 <p>See the <a href="wiki-plugin-ui-reference.html">drawing API</a> and <a href="wiki-plugin-framework-reference.html">framework guide</a>.</p>
 <section><h2 id="license">License</h2>
 <p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
@@ -77,11 +77,80 @@ cedron plugin run agent-map report</code></pre></div>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/agent-map">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/agent-map/manifest.cedr">Open agent-map/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; A producer supplies lifecycle events explicitly. Each installation tracks
 ; one pipeline. The desktop and dock read the same persistent event stream.
+; Orbit keeps the report counter exact (no AI round trip) and classifies
+; map clicks from the card geometry by symbolic thresholds.
+(import (open "std/orbit/algebra"))
+
+(define stages '("plan" "build" "verify"))
+(define statuses '("running" "passed" "failed" "idle"))
+
+;; The three cards start at x = 23, 233 and 443 inside a 640 wide canvas.
+(define (card-origin stage)
+  (car (cdr (assoc stage '(("plan" 23) ("build" 233) ("verify" 443))))))
+
+;; Midpoints between card origins (23+233)/2 = 128, (233+443)/2 = 338.
+(define (stage-thresholds)
+  (let* ((plan-x (card-origin "plan"))
+         (build-x (card-origin "build"))
+         (verify-x (card-origin "verify")))
+    (list (quotient (+ plan-x build-x) 2)
+          (quotient (+ build-x verify-x) 2))))
+
+;; Orbit evaluates the threshold conditional: x &lt; 128 -&gt; plan, x &lt; 338 -&gt; build.
+(define (classify-x x)
+  (let ((bounds (stage-thresholds)))
+    (orbit-run
+      (list
+        (list (list 'define 'x x))
+        (list (list 'if (list '&lt; 'x (car bounds)) "plan"
+                    (list 'if (list '&lt; 'x (cadr bounds)) "build" "verify")))))))
+
+;; A numeric field arrives as an integer or a numeric string; read it once.
+(define (number-or text fallback)
+  (if (number? text) text
+      (let ((parsed (string-&gt;number text)))
+        (if (number? parsed) parsed fallback))))
+
+(define (parse-click value)
+  ;; "click X [Y]" -&gt; X as a number, or #f. The X field ends at the next space
+  ;; or at the end of the value.
+  (if (and (&gt;= (string-length value) 7) (string=? (substring value 0 6) "click "))
+      (let ((space (string-index value " " 6)))
+        (string-&gt;number (substring value 6 (if space space (string-length value)))))
+      #f))
+
+(define (report-line key)
+  (string-append (cedron-lab/setting key) " · " (cedron-lab/get key "idle") " · "
+                 (cedron-lab/get (string-append key "-detail") "No report")))
+
+(define (tint state)
+  (let ((tones '(("failed" . "#ff8978") ("running" . "#ffc857")
+                 ("passed" . "#65dfbc"))))
+    (let ((hit (assoc state tones)))
+      (if hit (cdr hit) "#a6b7ca"))))
+
+(define (card key x)
+  (let ((ink (tint (cedron-lab/get key "idle"))))
+    (list "layer" x 24 100
+      (list "rect" 0 0 174 96 "#203144")
+      (list "rect" 0 0 174 4 ink)
+      (list "circle" 20 31 5 ink)
+      (list "text" 34 20 18 "#f5f8ff" (cedron-lab/setting key))
+      (list "text" 14 56 18 ink (cedron-lab/get key "idle")))))
+
+(define (pick event value)
+  (cond
+    ((member event stages) event)
+    ((and (string=? event "map") (&gt;= (string-length value) 7)
+          (string=? (substring value 0 6) "click "))
+     (let ((x (parse-click value)))
+       (if (number? x) (classify-x x) "plan")))
+    (else (cedron-lab/get "selected" "plan"))))
+
 (plugin "agent-map"
   (version "0.1.0")
   (capability state)
   (capability observe)
-  (capability ai)
   (setting title "Change delivery")
   (setting plan "Planner")
   (setting build "Builder")
@@ -93,48 +162,23 @@ cedron plugin run agent-map report</code></pre></div>
   (tool on-agent "Record an observed stage (plan, build, verify), status (running, passed, failed, idle) and detail.")
   (hook on-agent (stage status detail)
     (cond
-      ((not (member stage '("plan" "build" "verify"))) "Unknown stage")
-      ((not (member status '("running" "passed" "failed" "idle"))) "Unknown status")
+      ((not (member stage stages)) "Unknown stage")
+      ((not (member status statuses)) "Unknown status")
       ((&gt; (string-length detail) 500) "Limit detail to 500 characters")
       (else
-        (let ((serial (cedron-lab/ai "(= x (&amp;) |(+ x 1)|)" (cedron-lab/get "count" "0"))))
+        (let* ((stored (cedron-lab/get "count" "0"))
+               (serial (orbit-at '(+ count 1) (list (list 'count (number-or stored 0)))))
+               (number (number-&gt;string serial)))
           (cedron-lab/put stage status)
           (cedron-lab/put (string-append stage "-detail") detail)
           (cedron-lab/put "older" (cedron-lab/get "previous" ""))
           (cedron-lab/put "previous" (cedron-lab/get "latest" ""))
-          (cedron-lab/put "latest" (string-append serial " · " (cedron-lab/setting stage) " · " status " · " detail))
-          (cedron-lab/put "count" serial)))))
+          (cedron-lab/put "latest" (string-append number " · " (cedron-lab/setting stage) " · " status " · " detail))
+          (cedron-lab/put "count" number)))))
   (hook report ()
-    (define (line key)
-      (string-append (cedron-lab/setting key) " · " (cedron-lab/get key "idle") " · "
-                     (cedron-lab/get (string-append key "-detail") "No report")))
-    (string-append (line "plan") "\n" (line "build") "\n" (line "verify")))
+    (string-join (map report-line stages) "\n"))
   (hook ui (event value)
-    (define (status stage) (cedron-lab/get stage "idle"))
-    (define (tint state)
-      (cond ((string=? state "failed") "#ff8978")
-            ((string=? state "running") "#ffc857")
-            ((string=? state "passed") "#65dfbc")
-            (else "#a6b7ca")))
-    (define (card key x)
-      (let ((ink (tint (status key))))
-        (list "layer" x 24 100
-          (list "rect" 0 0 174 96 "#203144")
-          (list "rect" 0 0 174 4 ink)
-          (list "circle" 20 31 5 ink)
-          (list "text" 34 20 18 "#f5f8ff" (cedron-lab/setting key))
-          (list "text" 14 56 18 ink (status key)))))
-    (define (pick)
-      (cond ((member event '("plan" "build" "verify")) event)
-            ((and (string=? event "map") (&gt;= (string-length value) 7)
-                  (string=? (substring value 0 6) "click "))
-             (let loop ((i 6))
-               (if (or (= i (string-length value)) (string=? (substring value i (+ i 1)) " "))
-                   (let ((x (string-&gt;number (substring value 6 i))))
-                     (cond ((not x) "plan") ((&lt; x 215) "plan") ((&lt; x 425) "build") (else "verify")))
-                   (loop (+ i 1)))))
-            (else (cedron-lab/get "selected" "plan"))))
-    (let ((selected (pick))
+    (let ((selected (pick event value))
           (mount (if (member event '("right" "desktop" "workspace")) event
                      (cedron-lab/get "view" (cedron-lab/setting "mount")))))
       (if (member event '("right" "desktop" "workspace")) (cedron-lab/put "view" event) #f)
@@ -158,7 +202,7 @@ cedron plugin run agent-map report</code></pre></div>
                     (list "button" "build" (cedron-lab/setting "build"))
                     (list "button" "verify" (cedron-lab/setting "verify")))
         (list "card"
-          (list "color" (tint (status selected)) (string-append (cedron-lab/setting selected) " · " (status selected)))
+          (list "color" (tint (cedron-lab/get selected "idle")) (string-append (cedron-lab/setting selected) " · " (cedron-lab/get selected "idle")))
           (list "label" (cedron-lab/get (string-append selected "-detail") "Waiting for a report."))
           (list "link" "runs" "Inspect Cedron runs"))
         (list "strong" "Recent activity")

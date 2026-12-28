@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-change-impact.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -58,13 +58,13 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
 <article><h1 id="change-impact">Change Impact</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
-<p class="lead">Which packages could be affected by a change? Supply a starting package and one pair per line. The first name consumes the second. Separate names with one ASCII space and use LF line endings. Blank lines are ignored.</p>
+<p class="lead">Which packages could be affected by a change? Supply a starting package and one pair per line. The first name consumes the second. Separate names with one ASCII space and use LF line endings (CRLF is also accepted). Blank lines are ignored. A malformed line (no single space, or an empty side) is reported instead of being silently skipped.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron plugin try change-impact/manifest.cedr trace core "$(cat change-impact/input.txt)"</code></pre></div>
 <p>Breadth-first traversal handles cycles and duplicate paths. The first shortest explanation wins ties. A starting node with no dependents appears alone. Each arrow points from dependency to consumer. The input describes the graph to check. The plugin does not scan your filesystem.</p>
 <section><h2 id="cargo-workspaces">Cargo workspaces</h2>
-<p>From the target workspace (with a current lockfile and <code>cedr</code> available; the standalone CLI default timeout is 30 seconds, configurable with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>) run the standalone Cedron helper:</p>
+<p>From the target workspace (with a current lockfile and <code>fres</code> available; the standalone CLI default timeout is 30 seconds, configurable with <code>--timeout SECS</code> or <code>CEDRON_SCRIPT_TIMEOUT</code>) run the standalone Cedron helper:</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>catalog=/path/to/cedron-plugins
-cedr "$catalog/change-impact/cargo-impact.cedr" cedron-plugin</code></pre></div>
+fres "$catalog/change-impact/cargo-impact.cedr" cedron-plugin</code></pre></div>
 <p>Replace <code>cedron-plugin</code> with a package in that workspace. The helper calls <code>cargo metadata --offline --locked --no-deps</code>, collects path dependencies within the workspace (resolved through the workspace manifest paths), sorts unique consumer/dependency edges and runs the same breadth-first trace directly in Cedron, printing one shortest explanation per affected package. It includes optional, development, build and platform-specific edges even when a particular build skips them. The plugin's <code>trace</code> hook accepts the same kinds of graph if you prefer to pipe an explicit graph. Use the report to select tests for review. Runtime dependencies and generated code may require additional tests. Source: <code>cargo-impact.cedr</code>.</p>
 </section><section><h2 id="license">License</h2>
 <p>Licensed under <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSE">AGPL-3.0-only</a>. A generic proprietary commercial license is available. See <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/LICENSING.md">LICENSING.md</a> and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/CONTRIBUTOR_AGREEMENT.md">CONTRIBUTOR_AGREEMENT.md</a>.</p>
@@ -77,39 +77,66 @@ cedr "$catalog/change-impact/cargo-impact.cedr" cedron-plugin</code></pre></div>
   (page "Trace affected packages" trace)
   (tool trace "Find transitive dependents. Supply one changed package and newline-separated consumer dependency pairs.")
   (hook trace (changed edges)
-    (define (parse n)
-      (let loop ((i 0) (start 0) (consumer #f) (out '()))
-        (if (&gt; i n) (reverse out)
-            (let ((c (if (= i n) "\n" (substring edges i (+ i 1)))))
+    ;; Lines are "consumer dependency"; blank lines are ignored. A malformed
+    ;; line (no single space, empty side, or extra spaces) fails the whole graph.
+    (define (parse-line line)
+      (let* ((text (if (and (&gt; (string-length line) 0)
+                            (string=? (substring line (- (string-length line) 1) (string-length line)) "\r"))
+                       (substring line 0 (- (string-length line) 1))
+                       line))
+             (cut (string-index text " ")))
+        (cond
+          ((string=? text "") 'blank)
+          ((not cut) #f)
+          ((or (= cut 0) (= cut (- (string-length text) 1))) #f)
+          ((string-index text " " (+ cut 1)) #f)
+          (else (list (substring text 0 cut) (substring text (+ cut 1) (string-length text)))))))
+    (define (parse text)
+      (let loop ((lines (string-lines text)) (out '()))
+        (if (null? lines)
+            (reverse out)
+            (let ((entry (parse-line (car lines))))
               (cond
-                ((string=? c "\n")
-                 (cond
-                   ((and (not consumer) (= start i)) (loop (+ i 1) (+ i 1) #f out))
-                   ((or (not consumer) (= start i)) #f)
-                   (else (loop (+ i 1) (+ i 1) #f
-                               (cons (list consumer (substring edges start i)) out)))))
-                ((string=? c " ")
-                 (and (not consumer) (&gt; i start)
-                      (loop (+ i 1) (+ i 1) (substring edges start i) out)))
-                (else (loop (+ i 1) start consumer out)))))))
+                ((eq? entry 'blank) (loop (cdr lines) out))
+                ((not entry) #f)
+                (else (loop (cdr lines) (cons entry out))))))))
+    ;; Consumers of `node` not in `known`, in edge order.
+    (define (consumers node graph known)
+      (let loop ((rest graph) (found '()) (seen known))
+        (if (null? rest)
+            (list (reverse found) seen)
+            (let ((consumer (caar rest))
+                  (dependency (cadr (car rest))))
+              (if (and (string=? node dependency) (not (member consumer seen)))
+                  (loop (cdr rest) (cons consumer found) (cons consumer seen))
+                  (loop (cdr rest) found seen))))))
+    ;; Breadth-first walk. `queue` holds (node path) pairs, paths are lists of
+    ;; package names; the first shortest explanation per node wins.
     (define (walk graph)
-      (let bfs ((queue (list (list changed changed))) (seen (list changed)) (report ""))
-        (if (null? queue) report
-            (let ((node (car (car queue))) (path (list-ref (car queue) 1)))
-              (let scan ((rest graph) (next '()) (known seen))
-                (if (null? rest)
-                    (bfs (append (cdr queue) (reverse next)) known
-                         (if (string=? report "") path (string-append report "\n" path)))
-                    (let ((user (car (car rest))) (dep (list-ref (car rest) 1)))
-                      (if (and (string=? node dep) (not (member user known)))
-                          (scan (cdr rest)
-                                (cons (list user (string-append path " -&gt; " user)) next)
-                                (cons user known))
-                          (scan (cdr rest) next known)))))))))
-    (let ((graph (parse (string-length edges))))
-      (cond ((string=? changed "") "Enter a changed package")
-            ((not graph) "Expected one consumer dependency pair per line")
-            (else (walk graph))))))</code></pre></div>
+      (let loop ((queue (list (list changed (list changed))))
+                 (seen (list changed))
+                 (out '()))
+        (if (null? queue)
+            (reverse out)
+            (let* ((front (car queue))
+                   (node (car front))
+                   (path (cadr front))
+                   (step (consumers node graph seen))
+                   (found (car step))
+                   (discovered (cadr step)))
+              (loop (append (cdr queue)
+                            (map (lambda (consumer)
+                                   (list consumer (append path (list consumer))))
+                                 found))
+                    discovered
+                    (cons path out))))))
+    (define (render paths)
+      (string-join (map (lambda (path) (string-join path " -&gt; ")) paths) "\n"))
+    (let ((graph (parse edges)))
+      (cond
+        ((string=? changed "") "Enter a changed package")
+        ((not graph) "Expected one consumer dependency pair per line")
+        (else (render (walk graph)))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-commit-check.html"><small>Previous</small>Commit Check</a><a href="wiki-example-test-shards.html"><small>Next</small>Test Shards</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/change-impact/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

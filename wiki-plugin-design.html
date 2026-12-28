@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-plugin-design.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -113,7 +113,7 @@
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo test --locked -p cedron -p cedron-plugin
 cargo test --locked --workspace --all-features --lib -- plugin
 cargo build --locked --all-features -p cedron-lab --bin cedron-lab
-CEDRON="$PWD/target/debug/cedron-lab" ../cedron-plugins/test.sh</code></pre></div>
+FRESCO="$PWD/target/debug/cedron-lab" ../cedron-plugins/test.sh</code></pre></div>
 <p>This is an in-process extension interface for reviewed code. The capability checks cover registered host procedures. The watchdog cannot bound native allocations. Run untrusted client code in a separate isolation boundary.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-graphics.html"><small>Previous</small>Graphics</a><a href="wiki-script-compatibility.html"><small>Next</small>Compatibility and testing</a></nav>

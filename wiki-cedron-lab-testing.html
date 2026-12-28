@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-testing.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -87,7 +87,7 @@ scripts/test cargo test -p cedron-lab --all-features --locked \
 </section><section><h2 id="architecture">Architecture</h2>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>scripts/test (POSIX bootstrap -&gt; rustc compiles test_sandbox.rs)
   └── scripts/test_sandbox.rs + cedron-testbed::launcher
-        ├── environment: allowlisted child env, isolated HOME/CEDRON/XDG/TMPDIR
+        ├── environment: allowlisted child env, isolated HOME/FRESCO/XDG/TMPDIR
         ├── Sandbox: private 0700 root, owned cleanup, safe Command/ManagedChild
         └── process cleanup: /proc marker match for detached fixture daemons
 
@@ -113,7 +113,7 @@ cedron-testbed (std-only library; compiled by bootstrap rustc and by Cargo)
 <li><code>HOME</code>, <code>CEDRON_HOME</code>, <code>XDG_CONFIG_HOME</code>, <code>XDG_DATA_HOME</code>, <code>XDG_CACHE_HOME</code>, <code>XDG_STATE_HOME</code>, <code>XDG_RUNTIME_DIR</code>, <code>TMPDIR</code>, <code>CEDRON_SESSION_DIR</code>, <code>CEDRON_PROCESSES_DIR</code>, <code>CEDRON_BUNDLE=home</code>, <code>CARGO_INSTALL_ROOT</code> and <code>CEDRON_TEST_SANDBOX</code> all point under a private mode-<code>0700</code> temporary root. Runtime/tmp directories are created mode <code>0700</code>.</li>
 <li>Provider keys, Telegram tokens, <code>CEDRON_BIN</code>, <code>CEDRON_APP_WINDOW</code>, and agent permission switches from the parent shell are never forwarded.</li>
 <li><code>CEDRON_TELEGRAM_API_URL</code> is forced to <code>http://127.0.0.1:9</code> (discard port). A fixture that accidentally writes a token still fails closed; Telegram tests that need a server point at an explicit <code>HttpStub</code> loopback URL and use synthetic tokens. No test starts a second live poller.</li>
-<li><code>CARGO_TARGET_DIR</code> from the parent is ignored. Test builds use <code>target/test-sandbox</code> or an explicit absolute <code>CEDRON_TEST_TARGET_DIR</code>; a bare <code>target</code> override is refused. Tests use Cargo's <code>CARGO_BIN_EXE_cedron-lab</code>, never an installed <code>cedron-lab</code> binary.</li>
+<li><code>CARGO_TARGET_DIR</code> from the parent is ignored. Test builds use <code>target/test-sandbox</code> or an explicit absolute <code>CEDRON_TEST_TARGET_DIR</code>; a bare <code>target</code> override is refused. Tests use Cargo's <code>CARGO_BIN_EXE_fresco</code>, never an installed <code>cedron-lab</code> binary.</li>
 <li><code>CEDRON_TEST_SANDBOX</code> suppresses automatic <code>cedron.cedr</code>/<code>config.cedr</code> loading unless a test explicitly sets <code>CEDRON_CONFIG_SCRIPT_ALLOW_TEST=1</code>, and suppresses machine-wide process scans and self-installation.</li>
 <li><code>.cargo/config.toml</code> repeats the critical isolation variables with <code>force = true</code> for plain <code>cargo test</code>/<code>cargo run</code>, including the loopback Telegram sentinel, empty provider keys, private <code>CEDRON_*</code>/<code>XDG_*</code> paths and no <code>CEDRON_APP_WINDOW</code>/<code>CEDRON_BIN</code>. Root integration tests additionally create a fresh <code>Sandbox</code> per test, so they are isolated even when invoked as plain <code>cargo test</code>. Workspace unit tests should still be run through <code>scripts/test</code> or <code>cedron-qa test</code>.</li>
 <li><code>Sandbox</code> removes its root on drop; <code>ManagedChild</code> kills its own process group; <code>FixtureCleanup</code> kills detached fixture daemons on panic by matching exact sandbox environment markers. <code>cedron-qa test</code> cleans its test sandbox after Cargo exits.</li>

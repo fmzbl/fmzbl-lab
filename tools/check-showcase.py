@@ -22,13 +22,13 @@ with sync_playwright() as pw:
    if demo.count():
     second=demo.locator('button').nth(1)
     second.click()
-    expect(demo).to_contain_text({'cedron-lab':'0 changes','script':'5 → 125','index':'5 → 125','lite':'forward','plugins':'1,760 ms','playgrounds':'5 → 125'}[name])
+    expect(demo).to_contain_text({'cedron-lab':'0 changes','script':'5 → 125','lite':'forward','plugins':'1,760 ms','playgrounds':'5 → 125'}[name])
     if name=="lite":expect(demo).not_to_contain_text('mediator')
     if name=='plugins':
      demo.locator('button').last.click()
      expect(demo).to_contain_text('3,510 ms')
     demo.locator('button').first.click()
-    expect(demo).to_contain_text({'cedron-lab':'11 changes','script':'5 → 25','index':'5 → 25','lite':'mediator','plugins':'1,200 ms','playgrounds':'5 → 25'}[name])
+    expect(demo).to_contain_text({'cedron-lab':'11 changes','script':'5 → 25','lite':'mediator','plugins':'1,200 ms','playgrounds':'5 → 25'}[name])
    if name=='about':
     page.locator('video').evaluate('(v)=>{v.muted=true;return v.play()}')
     assert page.locator('video').evaluate('v=>Math.abs(v.duration-57.6)<0.03')

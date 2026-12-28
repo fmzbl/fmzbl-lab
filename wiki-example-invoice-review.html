@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-invoice-review.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -69,6 +69,30 @@ cedron plugin actions invoice-review</code></pre></div>
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/invoice-review">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/invoice-review/manifest.cedr">Open invoice-review/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Run once per invoice. Amounts are integer cents.
+;
+; An invoice is solved as an Orbit program: the stated amount is bound, tax
+; is derived at the sheet's zero rate, the payable `total` is simplified
+; from `amount + tax`, and the Orbit solver confirms `total &gt;= 1`. Only a
+; positive whole-number total that solves passes; the amount is echoed
+; through the local Cedron AI expression and queued for accounting in
+; exact cents.
+
+; The invoice sheet as an Orbit stage list: bind amount, derive tax and the
+; payable total, and return it. The solver confirms the total is at least 1.
+(define (payable-total amount)
+  (let* ((total (orbit-run (list (list (list 'define 'amount amount)
+                                       (list 'define 'tax (list '* 'amount 0))
+                                       (list 'define 'total (list '+ 'amount 'tax))
+                                       'total))))
+         (bound (orbit-run (list (list (list '= 'total amount)
+                                       (list '&gt;= 'total 1))
+                                 (list (list 'solve 'total))))))
+    (and (integer? total)
+         (= total amount)
+         (number? bound)
+         (= bound total)
+         total)))
+
 (plugin "invoice-review"
   (version "0.1.0")
   (capability state)
@@ -79,17 +103,21 @@ cedron plugin actions invoice-review</code></pre></div>
   (tool lookup "Look up a review request ID by invoice reference")
   (hook lookup (reference) (cedron-lab/get reference "unknown"))
   (hook submit (reference cents)
-    (define (queue amount)
-      (let ((total (cedron-lab/ai "(= x (&amp;) |(+ x 0)|)" amount)))
-        (cedron-lab/put reference
-          (cedron-lab/propose "accounting"
-            (string-append "Invoice " reference " for " total " cents")))))
     (let ((existing (cedron-lab/get reference ""))
-          (amount (string-&gt;number cents)))
+          (total (payable-total (string-&gt;number cents))))
       (cond
         ((not (string=? existing "")) existing)
-        ((or (not (integer? amount)) (&lt;= amount 0)) "Invalid amount")
-        (else (queue (number-&gt;string amount)))))))</code></pre></div>
+        ((not total) "Invalid amount")
+        (else
+          ;; The local Cedron AI expression echoes the resolved total; the
+          ;; queued request carries the same total normalized through Orbit.
+          (let* ((text (number-&gt;string total))
+                 (echo (cedron-lab/ai "(= x (&amp;) |(+ x 0)|)" text))
+                 (owed (orbit-run (list (list (list '+ total 0))))))
+            (cedron-lab/put reference
+              (cedron-lab/propose "accounting"
+                (string-append "Invoice " reference " for "
+                               (number-&gt;string owed) " cents")))))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-notes-audit.html"><small>Previous</small>Notes Audit</a><a href="wiki-example-csv-report.html"><small>Next</small>CSV Report</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/invoice-review/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

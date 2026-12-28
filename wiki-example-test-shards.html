@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-test-shards.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -67,11 +67,14 @@
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/test-shards">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/test-shards/manifest.cedr">Open test-shards/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; Largest processing time first. Keep equal-duration jobs in input order.
+(import "std/orbit/algebra")
 (plugin "test-shards"
   (version "0.1.0")
   (page "Balance CI workers" plan)
   (tool plan "Balance tests across 1-32 workers. Supply worker count and lines of integer milliseconds followed by a space and test name.")
   (hook plan (workers timings)
+    ; Parse "MS name" lines into jobs (ms name). Equal durations keep
+    ; input order because insert only moves past strictly larger loads.
     (define (insert job jobs)
       (cond ((null? jobs) (list job))
             ((&gt; (car job) (car (car jobs))) (cons job jobs))
@@ -94,30 +97,61 @@
                 (else (loop (+ i 1) start ms jobs)))))))
     (define (empty-workers n)
       (if (= n 0) '() (cons (list 0 "") (empty-workers (- n 1)))))
-    (define (lightest bins)
-      (let loop ((rest (cdr bins)) (best (car (car bins))))
-        (if (null? rest) best
+    ; Worker with the least assigned time; ties keep the lower worker number.
+    (define (lightest-index bins)
+      (let loop ((rest (cdr bins)) (index 0) (best-index 0) (best (car (car bins))))
+        (if (null? rest) best-index
             (let ((load (car (car rest))))
-              (loop (cdr rest) (if (&lt; load best) load best))))))
+              (loop (cdr rest) (+ index 1)
+                    (if (&lt; load best) (+ index 1) best-index)
+                    (if (&lt; load best) load best))))))
+    ; Place a job on worker `target`, appending its name to the worker's
+    ; trace and its duration to its load.
     (define (place job bins target)
       (let ((bin (car bins)))
-        (if (= (car bin) target)
-            (cons (list (+ (car job) target)
+        (if (= target 0)
+            (cons (list (+ (car job) (car bin))
                         (string-append (list-ref bin 1) "\n  " (list-ref job 1)))
                   (cdr bins))
-            (cons bin (place job (cdr bins) target)))))
-    (define (render bins i)
-      (let ((bin (car bins)))
-        (string-append "Worker " (number-&gt;string i) " | " (number-&gt;string (car bin))
-                       " ms" (list-ref bin 1)
-                       (if (null? (cdr bins)) "" (string-append "\n" (render (cdr bins) (+ i 1)))))))
+            (cons bin (place job (cdr bins) (- target 1))))))
+    ; Largest processing time first over the sorted job list.
+    (define (schedule jobs bins)
+      (if (null? jobs) bins
+          (schedule (cdr jobs) (place (car jobs) bins (lightest-index bins)))))
+    ; Exact load audit through Orbit: simplify the total of the worker
+    ; loads and the average load as exact rationals, and confirm the average
+    ; is the total over the worker count.  The scheduler itself computes
+    ; the assignment; Orbit checks its arithmetic over the exact numbers
+    ; (durations beyond the 64-bit rational range fall back to host sums).
+    (define (audit bins)
+      (let* ((n (length bins))
+             (loads (map car bins)))
+        (with-handler
+          (lambda (error) #t)
+          (lambda ()
+            (let ((total (orbit-simplify (cons '+ loads)))
+                  (average (orbit-simplify (list '/ (cons '+ loads) n))))
+              (and (number? total) (number? average)
+                   (= total (* average n))))))))
+    (define (render-bins bins i)
+      (cond ((null? bins) "")
+            ((null? (cdr bins))
+             (string-append "Worker " (number-&gt;string i) " | "
+                            (number-&gt;string (car (car bins))) " ms"
+                            (list-ref (car bins) 1)))
+            (else
+              (string-append "Worker " (number-&gt;string i) " | "
+                             (number-&gt;string (car (car bins))) " ms"
+                             (list-ref (car bins) 1) "\n"
+                             (render-bins (cdr bins) (+ i 1))))))
     (let ((n (string-&gt;number workers)) (jobs (parse (string-length timings))))
       (cond ((not (and (integer? n) (&gt; n 0) (&lt;= n 32))) "Choose 1-32 workers")
             ((or (not jobs) (null? jobs)) "Expected positive milliseconds and a test name per line")
             (else
-              (let loop ((rest jobs) (bins (empty-workers n)))
-                (if (null? rest) (render bins 1)
-                    (loop (cdr rest) (place (car rest) bins (lightest bins))))))))))</code></pre></div>
+              (let ((bins (schedule jobs (empty-workers n))))
+                (if (audit bins)
+                    (render-bins bins 1)
+                    "Durations exceed the exact arithmetic range")))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-change-impact.html"><small>Previous</small>Change Impact</a><a href="wiki-example-patch-review.html"><small>Next</small>Patch Review</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/test-shards/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

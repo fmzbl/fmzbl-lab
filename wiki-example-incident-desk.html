@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-example-incident-desk.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -74,6 +74,39 @@ cedron plugin actions incident-desk</code></pre></div>
 </section><section><h2 id="plugin-source">Plugin source</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/incident-desk">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/incident-desk/manifest.cedr">Open incident-desk/manifest.cedr</a></p>
 <div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>; One alert per incident, one recovery. Failures are counted per service.
+;
+; Threshold and consecutive-failure arithmetic run through Orbit's built-in
+; solver: the `threshold` setting must solve the positive-integer constraint
+; `limit &gt;= 1`, and each failure derives the next count `n = prior + 1`.
+(define (service? name)
+  (and (string? name) (not (string=? name ""))))
+
+(define (result? value)
+  (or (string=? value "ok") (string=? value "fail")))
+
+; Solve `limit = parsed` with the bound `limit &gt;= 1`; only a positive integer
+; threshold solves and remains an integer, otherwise #f.
+(define (alert-limit)
+  (let ((parsed (string-&gt;number (cedron-lab/setting "threshold"))))
+    (and (number? parsed)
+         (let ((solved (orbit-run (list (list (list '= 'limit parsed)
+                                              (list '&gt;= 'limit 1))
+                                        '((solve limit))))))
+           (and (integer? solved) solved)))))
+
+; Next consecutive failure count: derive `n` from `n = prior + 1`. An
+; unresolved solve is rejected as invalid rather than silently defaulted.
+(define (next-count prior)
+  (let ((solved (orbit-run (list (list (list '= 'n (+ prior 1))) '((solve n))))))
+    (and (integer? solved) solved)))
+
+(define (input-error service result limit)
+  (cond
+    ((not (service? service)) "Enter a service and set a positive integer threshold")
+    ((not limit) "Enter a service and set a positive integer threshold")
+    ((not (result? result)) "Use ok or fail")
+    (else #f)))
+
 (plugin "incident-desk"
   (version "0.1.0")
   (capability state)
@@ -96,30 +129,32 @@ cedron plugin actions incident-desk</code></pre></div>
             (cedron-lab/app (string-append "{\"op\":\"run.start\",\"source\":"
                          (cedron-lab/json (cedron-lab/say prompt)) "}"))))))
   (hook on-health (service result)
-    (let ((limit (string-&gt;number (cedron-lab/setting "threshold")))
-          (open (string-append "open/" service))
-          (count (string-append "count/" service)))
+    (let* ((limit (alert-limit))
+           (problem (input-error service result limit))
+           (open (string-append "open/" service))
+           (count (string-append "count/" service)))
       (cond
-        ((or (string=? service "") (not (integer? limit)) (&lt; limit 1))
-         "Enter a service and set a positive integer threshold")
+        (problem problem)
         ((string=? result "ok")
-         (cedron-lab/put count "0")
          (let ((id (cedron-lab/get open "")))
+           (cedron-lab/put count "0")
            (if (string=? id "") "healthy"
                (begin
                  (cedron-lab/propose "on-call" (string-append "Recovered " service " incident " id))
                  (cedron-lab/put open "")
                  "recovery queued"))))
-        ((not (string=? result "fail")) "Use ok or fail")
         ((not (string=? (cedron-lab/get open "") "")) "already open")
         (else
-          (let ((n (+ 1 (string-&gt;number (cedron-lab/get count "0")))))
-            (cedron-lab/put count (number-&gt;string n))
-            (if (&lt; n limit) (string-append "failure " (number-&gt;string n))
+          (let ((n (next-count (string-&gt;number (cedron-lab/get count "0")))))
+            (if (not n)
+                "Internal error: failure count unsolved"
                 (begin
-                  (cedron-lab/put open (cedron-lab/propose "on-call"
-                    (string-append service " failed " (number-&gt;string n) " checks")))
-                  "alert queued"))))))))</code></pre></div>
+                  (cedron-lab/put count (number-&gt;string n))
+                  (if (&lt; n limit) (string-append "failure " (number-&gt;string n))
+                      (begin
+                        (cedron-lab/put open (cedron-lab/propose "on-call"
+                          (string-append service " failed " (number-&gt;string n) " checks")))
+                        "alert queued"))))))))))</code></pre></div>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-example-workflow-lint.html"><small>Previous</small>Workflow Lint</a><a href="wiki-example-log-alerts.html"><small>Next</small>log-alerts</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/incident-desk/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

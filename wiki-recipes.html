@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://fmzbl.com/wiki-recipes.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
-<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="index.html#bench">Workbench</a></nav>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
 <button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
 <div class="wiki"><aside class="sidebar" id="sidebar">
 <div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
@@ -62,7 +62,7 @@
 <p>Copy a file, run the command under it and compare the output. Then change one thing: a prompt, a branch, a prefix. All four run offline, with no account, key or model. To edit them with a local agent instead, open <a href="agent.html">Cedron Lab Lite</a>.</p>
 <section><h2 id="cedron--typed-ai-workflow">Cedron · Typed AI workflow</h2>
 <p>A review workflow of typed branches. Check it offline, then run a deterministic gate that needs no model.</p>
-<p><a href="assets/guides/release-ai-gate.cedr">Download release-ai-gate.cedr</a></p>
+<p><a download="" href="assets/guides/release-ai-gate.cedr">Download release-ai-gate.cedr</a></p>
 <div class="sample"><div class="bar">release-ai-gate.cedr<button type="button">Copy</button></div><pre class="release-ai-gate.cedr" tabindex="0"><code>; Validate a two-branch AI review workflow offline, then run a deterministic
 ; local workflow. No model is called; ai-run evaluates only its local body.
 (import (std ai))
@@ -82,7 +82,7 @@
 <p>Run <code>cedr --safe release-ai-gate.cedr 40</code> to get <code>workflow=valid total=42</code>. On a workflow file, <code>cedr --safe --typecheck</code> reports how many model calls the program will fire before any of them run; this gate is a plain program with a deterministic answer. See <a href="wiki-workflows.html">Typed workflows</a>.</p>
 </section><section><h2 id="cedron--visual-app-document">Cedron · Visual app document</h2>
 <p>One program describes a whole interface as JSON: metrics, panels and actions. Cedron Lab Lite renders it, and every action comes back to the program as data.</p>
-<p><a href="assets/guides/visual-app.cedr">Download visual-app.cedr</a></p>
+<p><a download="" href="assets/guides/visual-app.cedr">Download visual-app.cedr</a></p>
 <div class="sample"><div class="bar">visual-app.cedr<button type="button">Copy</button></div><pre class="visual-app.cedr" tabindex="0"><code>(import (std json))
 
 (define report
@@ -98,7 +98,7 @@
 <p>Run <code>cedr --safe visual-app.cedr</code> to print the JSON document. Open <a href="agent.html">Cedron Lab Lite</a> to preview and edit it as an app.</p>
 </section><section><h2 id="cedron-lab--commit-title-hook">Cedron Lab · Commit title hook</h2>
 <p>One setting and one hook. Titles must start with <code>APP-</code> and stay within the limit, checked from the terminal, the UI or Scheduler.</p>
-<p><a href="assets/guides/commit-hook.cedr">Download commit-hook.cedr</a></p>
+<p><a download="" href="assets/guides/commit-hook.cedr">Download commit-hook.cedr</a></p>
 <div class="sample"><div class="bar">commit-hook.cedr<button type="button">Copy</button></div><pre class="commit-hook.cedr" tabindex="0"><code>(plugin "commit-hook"
   (version "0.1.0")
   (setting limit "20")
@@ -112,7 +112,7 @@
 <p>Run <code>cedron-lab plugin check commit-hook.cedr</code>, then <code>cedron-lab plugin try commit-hook.cedr check "APP-42 Fix login"</code> to get <code>OK</code>.</p>
 </section><section><h2 id="cedron-lab--panel-hook">Cedron Lab · Panel hook</h2>
 <p>A native Cedron Lab page: one input, one verdict card, events typed as data. Save as <code>panel-hook.cedr</code>, check it, then try the event locally.</p>
-<p><a href="assets/guides/panel-hook.cedr">Download panel-hook.cedr</a></p>
+<p><a download="" href="assets/guides/panel-hook.cedr">Download panel-hook.cedr</a></p>
 <div class="sample"><div class="bar">panel-hook.cedr<button type="button">Copy</button></div><pre class="panel-hook.cedr" tabindex="0"><code>(plugin "panel-check"
   (version "0.1.0")
   (page "Commit guard" ui)
