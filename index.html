@@ -10,6 +10,39 @@
 <link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
 <script defer src="commons.js"></script><link rel="stylesheet" href="bench.css"><link rel="stylesheet" href="assets/play/visual-preview.css"><link rel="stylesheet" href="assets/play/local-chat.css">
 <script defer src="motion.js"></script><script type="module" src="bench.js"></script>
+<link rel="stylesheet" href="showcase.css"><script type="module" src="showcase.js"></script>
+<style>
+.index .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink)}
+.index .band h2{font-size:clamp(28px,2.6vw,44px);letter-spacing:-.04em}
+.index .band.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8%;align-items:start}
+.index .band.detail>*{min-width:0}
+.index .band p{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:54ch;margin-top:16px}
+.index #bench{margin-top:26px;max-width:none}
+.index #bench .cedron-lab-bench{padding:clamp(14px,2vw,34px);background:#21222508;border:1px solid #21222522;border-radius:14px}
+.index .band .under{display:inline-block;margin-top:22px;font-size:16px;margin-right:20px}
+.index .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:30px;border-top:1px solid var(--ink)}
+.index .directory a{display:block;padding:24px 0 26px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none;min-width:0}
+.index .directory h3{font-size:clamp(22px,2vw,30px);line-height:1.08;margin:0 0 6px}
+.index .directory p,.index .index p{margin:0;font-size:15px;line-height:1.5;color:#494944}
+.index .directory a:hover h3,.index .index a:hover h3{color:var(--action)}
+.index .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.index .index a{display:block;padding:24px 0 26px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none;min-width:0}
+.index .index a:nth-last-child(-n+2){border-bottom:0}
+.index .index h3{font-size:clamp(22px,2vw,30px);line-height:1.08;margin:0 0 6px}
+.index .clients .essay{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:60ch;margin-top:16px}
+.index .clients-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5%;margin-top:26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.index .clients-grid>div{padding:20px 0 24px}
+.index .clients-grid h3{font-size:clamp(20px,1.8vw,26px);margin:0 0 6px}
+.index .clients-grid p{margin:0;font-size:15px;line-height:1.5;color:#494944}
+.index .clients-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.index .clients-cta .under{margin-top:0;font-size:15px;color:#62625c}
+@media(max-width:760px){
+ .index .band.detail{grid-template-columns:1fr;gap:22px}
+ .index .directory,.index .index,.index .clients-grid{grid-template-columns:1fr}
+ .index .index a:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+ .index .index a:last-child{border-bottom:0}
+}
+</style>
 </head><body class="lab-home index">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
@@ -18,7 +51,8 @@
 <section class="front">
 <div>
 <h1>FMZBL Lab</h1>
-<p class="intro">An independent software studio in Montevideo, Uruguay. We design and build software for teams that work alongside AI agents: the tools, the language they run on and the evidence that what they did is right. Our work is deliberate, tested in the open, and meant to be understood by the people who use it.</p>
+<p class="intro">Our studio in Montevideo, Uruguay, builds tools for teams working with coding agents. Check a patch against 65,536 inputs in Cedron Lab, or give Cedron two examples and see which function fits.</p>
+<div class="actions"><a class="solid" href="cedron-lab.html">Check a patch in Cedron Lab →</a><a class="under" href="script.html">Find a rule in Cedron</a></div>
 </div>
 <figure class="stage">
 <svg viewBox="0 0 480 360" role="img" aria-label="A moving mosaic of the lab’s circles, arcs and overlapping shapes"><defs>
@@ -47,60 +81,69 @@
 </g></g></g></svg>
 <figcaption><button type="button" id="pause" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></figcaption></figure></section>
 
-<nav class="bites" aria-label="Start here">
-<ol>
-<li><details class="bite" id="products" open>
-<summary><span class="bite-title">What FMZBL Lab makes</span></summary>
-<div class="bite-body">
-<ul class="product-list">
-<li><a href="cedron-lab.html"><img src="assets/cedron-lab.svg" width="88" height="88" alt=""><span><strong>Cedron Lab</strong><small>Direct coding agents, review their changes and run tests in one workspace.</small></span></a></li>
-<li><a href="script.html"><img src="assets/cedron.svg" width="88" height="88" alt=""><span><strong>Cedron</strong><small>Write scripts, build tools and test rules with our programming language.</small></span></a></li>
-</ul>
-<ul class="product-extras">
-<li><a href="lite.html"><img src="assets/cedron-lite.svg" width="32" height="32" alt="">Cedron Lab Lite</a></li>
-<li><a href="plugins.html"><img src="assets/cedron-plugins.svg" width="32" height="32" alt="">Plugins</a></li>
-</ul>
-<p class="bite-more"><a class="under" href="platform.html">Tools and integrations</a><a class="under" href="cedron.html">Cedron guide</a></p>
+<section class="mast showcase">
+<div>
+<h1>See Orbit work.</h1>
+<p class="intro">Give Cedron two examples and it finds the function, then answers the next question. Inside <code>o[ ]o</code>, an unknown stays unknown until Orbit solves it.</p>
+<div class="actions"><a class="solid" href="script.html">Try Cedron →</a><a class="under" href="wiki-orbit.html">Orbit guide</a></div>
 </div>
-</details></li>
+<figure class="tryout" data-demo="orbit">
+<figcaption>Orbit · Discover a function</figcaption>
+<div aria-live="polite" aria-atomic="true">
+<pre><code>o[(= (?f 2) 4)
+  (= (?f 3) 9)]o[
+  (discover ?f)]o[(?f 5)]o</code></pre>
+<div class="readout"><strong>5 → 25</strong></div>
+<span class="status">Example output</span>
+</div>
+<div class="switch"><button type="button" aria-pressed="true" data-value="square">2 → 4, 3 → 9</button><button type="button" aria-pressed="false" data-value="cube">2 → 8, 3 → 27</button></div>
+</figure>
+</section>
 
-<li><details class="bite" id="see">
-<summary><span class="bite-title">See it</span></summary>
-<div class="bite-body">
-<p>Cedron carries a symbolic engine. Inside <code>o[ ]o</code>, an unknown stays unknown: you hand Orbit a calculation and it follows it, distributes it, or runs it backward to the answer.</p>
-<figure class="sample"><figcaption>orbit-solve.cedr</figcaption>
-<pre><code><span class="c">; add 2, then multiply by 3</span>
-<span class="c">o[(-&gt; x (+ 2) (* 3))]o</span>
-<span class="c">; work backward from 21</span>
-<span class="c">o[(&lt;- 21)]o</span></code></pre></figure>
-<div class="io"><p><span class="type">Out</span><code>x = 5</code></p></div>
-<p class="bite-more"><span>Same language, harder questions</span><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="cedron.html#orbit">Try Orbit live</a></p>
+<section class="band" id="products">
+<h2>What FMZBL Lab makes</h2>
+<div class="directory">
+<a href="cedron-lab.html"><h3>Cedron Lab</h3><p>Direct coding agents, compare their patches with Orbit Witness and download a failing test.</p></a>
+<a href="script.html"><h3>Cedron</h3><p>The language and runtime: find a function from two examples, then solve backward with Orbit.</p></a>
+<a href="lite.html"><h3>Cedron Lab Lite</h3><p>The same runtime and an agent chat in a browser tab: files, previews and local models.</p></a>
+<a href="plugins.html"><h3>Plugins</h3><p>Turn checks you repeat into plugin rules written in Cedron.</p></a>
 </div>
-</details></li>
+</section>
 
-<li><details class="bite" id="workbench">
-<summary><span class="bite-title">Inside the runtime</span></summary>
-<div class="bite-body">
-<p id="bench">The Cedron runtime, compiled to WebAssembly, running in this tab. Scripts solve equations and validate data, typed AI workflows show the route a prompt takes before a model sees it, visual apps draw their interface beside the code. Nothing to install.</p>
-<p class="bite-more"><span>More editors</span><a class="under" href="playgrounds.html">All playgrounds</a><a class="under" href="cedron-start.html">Release readiness workshop</a></p>
-</div>
-</details></li>
+<section class="band" id="workbench">
+<h2>Inside the runtime.</h2>
+<p class="intro">The Cedron runtime, compiled to WebAssembly, running in this tab. Scripts solve equations and validate data, typed AI workflows show the route a prompt takes before a model sees it, visual apps draw their interface beside the code. Nothing to install.</p>
+<div id="bench"></div>
+<p class="bite-more"><a class="under" href="playgrounds.html">All playgrounds</a> <a class="under" href="cedron-start.html">Release readiness workshop</a></p>
+</section>
 
-<li><details class="bite" id="deep">
-<summary><span class="bite-title">Go deeper</span></summary>
-<div class="bite-body">
-<ul class="deep-list">
-<li><a href="wiki-script-spec.html"><span><strong>Cedron language specification</strong><small>Grammar, evaluation rules, symbolic state (Orbit) and limits</small></span></a></li>
-<li><a href="wiki-cedron-lab-docs-index.html"><span><strong>Cedron Lab documentation</strong><small>API, plugins, workflows, storage and architecture</small></span></a></li>
-<li><a href="wiki.html"><span><strong>Wiki</strong><small>Routes through the products, the language and the plugin catalog</small></span></a></li>
-<li><a href="handbook.html"><span><strong>Handbook</strong><small>Choose the right command, check its output, fix what went wrong</small></span></a></li>
-<li><a href="versions.html"><span><strong>Releases</strong><small>Downloads for each platform, version 0.1.0 and later builds</small></span></a></li>
-<li><a href="proofs.html"><span><strong>Proof receipts</strong><small>Real programs with exact inputs, outputs and source hashes</small></span></a></li>
-</ul>
+<nav class="index-band" aria-label="Explore">
+<section class="band">
+<h2>Explore</h2>
+<div class="index">
+<a href="wiki-orbit.html"><h3>Orbit</h3><p>How the symbolic operator solves, differentiates, integrates, discovers rules and finds counterexamples.</p></a>
+<a href="wiki-script-spec.html"><h3>Language specification</h3><p>Grammar, evaluation rules and the symbolic state of Cedron.</p></a>
+<a href="wiki-cedron-lab-docs-index.html"><h3>Cedron Lab documentation</h3><p>API, plugins, workflows, storage and architecture.</p></a>
+<a href="handbook.html"><h3>Command handbook</h3><p>Look up a terminal command or fix an installation.</p></a>
+<a href="proofs.html"><h3>Proof receipts</h3><p>Real programs with exact inputs, outputs and source hashes.</p></a>
+<a href="wiki.html"><h3>Wiki</h3><p>The full documentation library.</p></a>
 </div>
-</details></li>
-</ol>
+</section>
 </nav>
+
+<section class="band detail clients" id="clients">
+<div>
+<h2>Work with the studio.</h2>
+<p class="essay">FMZBL Lab is an independent software studio in Montevideo, Uruguay. We work with teams that want their own tools written in Cedron or need a hand with theirs.</p>
+<div class="clients-grid">
+<div><h3>Custom plugins</h3><p>Turn a check your team repeats into a reviewed, sandboxed Cedron Lab plugin with capabilities and tests.</p></div>
+<div><h3>Integrations</h3><p>Bring Cedron and Cedron Lab into your workflow: scripts, agents, CI checks and browser tools.</p></div>
+<div><h3>Licensing & support</h3><p>Commercial licensing, source builds, updates and support for your deployment.</p></div>
+</div>
+<div class="clients-cta"><a class="solid" href="mailto:hello@fmzbl.com?subject=Working%20with%20FMZBL%20Lab">hello@fmzbl.com</a><span class="under">Tell us what you need. We reply from Montevideo.</span></div>
+<p class="type">FMZBL Lab</p>
+</div>
+</section>
 </main>
 <footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
 </body></html>
