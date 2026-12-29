@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrium automaton · FMZBL Lab</title>
+<meta name="description" content="A three-dimensional cellular automaton of the Homeward forms. Every generation, Cedron's Orbit operator solves the suspension points that keep the lattice in balance, and solves the same equation backwards to travel through time.">
+<link rel="canonical" href="https://fmzbl.com/equilibrium.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="front.css"><link rel="stylesheet" href="commons.css">
+<script defer src="commons.js"></script>
+<script>document.addEventListener('fmzbl:chrome', () => document.getElementById('fullscreen')?.classList.add('lab-full'));</script>
+<style>
+.eq-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4%;align-items:start;padding:34px 0 10px}
+@media(max-width:900px){.eq-wrap{grid-template-columns:100%}}
+.stage{border-radius:20px;box-shadow:8px 8px 0 #ff5135;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;background:#131c20;touch-action:none}
+.stage svg .cell{cursor:pointer}
+.stage svg .cell:focus-visible{outline:none}
+.stage svg .cell:hover .tile,.stage svg .cell:focus-visible .tile{stroke:#fff;stroke-width:2.2}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px;background:#131c20;color:#f8f6e9;border-top:1px solid #ffffff25}
+.bar button{color:#f8f6e9;border-color:#ffffff55;padding:8px 14px;font-size:14px}
+.bar button:hover{background:#ff876f;color:#131c20}
+.bar button.primary{background:#b6ee72;color:#131c20;border-color:transparent}
+.bar button:disabled{opacity:.45;cursor:default;background:none;color:#f8f6e9}
+.bar label{display:flex;align-items:center;gap:8px;font-size:14px;color:#dbdfcf}
+.bar input[type=range]{accent-color:#b6ee72;min-width:110px}
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.readout{border:1px solid #cccfc7;border-radius:14px;padding:18px 20px;background:#fff}
+.readout .line{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:6px 0;border-bottom:1px solid #eceae1}
+.readout .line:last-child{border-bottom:0}
+.readout b{font-family:monospace;font-weight:400}
+.readout .note{font-size:14px;color:#444b49;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:15px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend img{width:26px;height:26px;display:block}
+.timeline{display:flex;flex-direction:column;gap:8px}
+.timeline input[type=range]{width:100%;accent-color:#ff5135}
+.timeline .marks{display:flex;justify-content:space-between;font:13px monospace;color:#444b49}
+details{background:#f2f1ea;border-radius:12px;padding:4px 18px 10px;border:0}
+details pre{background:#131c20;border-radius:8px}
+#program{font-size:14px}
+#state{font-size:14px;color:#444b49;padding:10px 2px}
+</style>
+</head><body class="lab-home" data-app>
+<header><a class="brand" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="./#products">Products</a><a href="orbit.html">Orbit</a><a href="wiki.html">Docs</a></nav></header>
+<main id="main">
+<section class="hero" style="grid-template-columns:100%;padding-bottom:6px">
+<div>
+<div class="stamp"><img src="assets/cedron.svg" width="32" height="32" alt="">Equilibrium automaton</div>
+<h1 style="font-size:clamp(46px,6vw,84px);margin:18px 0">A lattice that <em>balances itself.</em></h1>
+<p>Five forms from <em>Homeward</em> move on a three-dimensional lattice. Every generation, Cedron's Orbit operator solves the suspension points that keep the sculpture in balance. The step is reversible: Orbit can solve the same equation backwards, so the lattice travels through time.</p>
+</div>
+</section>
+
+<div class="eq-wrap">
+<figure class="stage" aria-label="Equilibrium automaton">
+<svg id="lattice" viewBox="0 0 720 560" role="group" aria-label="A three-dimensional lattice of moving forms. Click a cell to change it, drag to rotate."></svg>
+<div class="bar">
+<button type="button" id="play" class="primary">Play</button>
+<button type="button" id="step">Step →</button>
+<button type="button" id="back">← Rewind</button>
+<button type="button" id="branch">Branch</button>
+<button type="button" id="reset">Reset</button>
+<label>Layer <input type="range" id="layer" min="0" max="3" step="1" value="3"> <span id="layer-label">all</span></label>
+<label><input type="checkbox" id="spin" checked> Rotate</label>
+</div>
+<small id="state" role="status" style="color:#dbdfcf;padding:10px 16px">Loading the Cedron interpreter…</small>
+</figure>
+
+<div class="panel">
+<div class="readout" aria-live="polite">
+<div class="line"><span>Generation</span><b id="gen">0</b></div>
+<div class="line"><span>Travelled back</span><b id="backcount">0</b></div>
+<div class="line"><span>Suspension points <small>(Orbit)</small></span><b id="points">…</b></div>
+<div class="line"><span>Backward solve <small>(Orbit)</small></span><b id="witness">…</b></div>
+<p class="note" id="rule" aria-live="polite">Rule: next = impulse + previous (mod 6). The impulse is the weighted sum of the six neighbours: the weights of the mobile pieces.</p>
+</div>
+<div class="legend" id="legend" aria-label="Forms and weights"></div>
+<div class="timeline">
+<input type="range" id="time" min="0" max="0" step="1" value="0" aria-label="Timeline">
+<div class="marks"><span id="t-start">0</span><span>Timeline</span><span id="t-end">0</span></div>
+</div>
+<details id="source"><summary>The Orbit score for this generation</summary>
+<pre id="program"></pre>
+<p style="font-size:15px">The same equation runs forward (the suspension point of each rod from the left and right total weights) and backward (the previous state from the balance impulse).</p>
+</details>
+</div>
+</div>
+
+<section class="row" style="grid-template-columns:100%"><div>
+<h2 style="max-width:none">How it works</h2>
+<p>Every cell holds one of the five <em>Homeward</em> forms or is empty. Each form has a weight: the same weights that balance the mobile on the <a href="./#studio" class="link">home page</a>. The impulse at a cell is the weighted sum of its six three-dimensional neighbours. The next value is <b>(impulse + previous) mod 6</b>, a second-order rule that is its own inverse: yesterday is <b>(next − impulse) mod 6</b>.</p>
+<p>Time travel uses that reversibility. Rewind steps back through the generations you have visited; when you reach the first, Orbit solves the equation backwards for a predecessor, so the lattice keeps travelling. Editing a cell in the past forks a new branch of the timeline. The Orbit program on the right is rebuilt at every step: the suspension points of the mobile's four rods come from the live total weights of the lattice.</p>
+<p><a href="orbit.html" class="link">More about Orbit →</a> <a href="cedron.html?example=orbit-balance#play" class="link">The balance equations in the playground →</a></p>
+</div></section>
+</main>
+<footer id="company"><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a><a href="wiki.html">Docs</a></footer>
+<script defer src="launch.js"></script><script type="module" src="equilibrium.js"></script>
+</body></html>

@@ -113,3 +113,13 @@ html{scroll-padding-top:88px}
 .lab-products a:is([href="lite.html"],[href="plugins.html"]) img{width:25px;height:25px}
 .lab-products a:is([href="lite.html"],[href="plugins.html"]) small{display:none}
 .lab-products a[href="lite.html"]{border-top:1px solid #19191830}
+/* Full-screen app mode shared by launch.js: hide the site chrome, fill the viewport. */
+:root:fullscreen body.is-focused > header,:root:fullscreen body.is-focused > footer,:root:fullscreen body.is-focused > .skip,
+body.focus > header,body.focus > footer,body.focus > .skip{display:none!important}
+:root:fullscreen body.is-focused main,body.focus main{min-height:100dvh}
+.lab-shell .lab-full{display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;border:1px solid #19191840;border-radius:999px;background:#fff;color:#191918;font:500 14px/1.2 InterTight,system-ui,sans-serif;padding:9px 16px}
+.lab-shell button.lab-full:hover{background:#191918;color:#fff}
+@media(max-width:900px){.lab-shell .lab-full{display:none}}
+/* App pages that keep their own header (equilibrium.html) share the same full-screen layout. */
+body.is-focused > header,body.is-focused > footer,body.is-focused > .skip{display:none!important}
+body.is-focused main{min-height:100dvh}

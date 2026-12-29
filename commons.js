@@ -11,6 +11,9 @@
   const page = location.pathname.split('/').pop() || 'index.html'
   // The same landmarks and link order apply to tools, guides and generated docs.
   const header = document.querySelector('body > header')
+  // App pages marked data-app get a full screen control; plain page headers
+  // (reparto, equilibrium) keep their own markup but still load commons.js
+  // for the footer when they ask for it.
   const products = [
     ['cedron-lab.html','Cedron Lab','Desktop and terminal workspace','cedron-lab'],
     ['script.html','Cedron','Language and runtime','cedron'],
@@ -40,6 +43,17 @@
         <a class="lab-download" href="versions.html">Downloads <span aria-hidden="true">↓</span></a>
         <button class="lab-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="lab-nav"><span></span><span></span></button>
       </div></div>`
+    // App pages (marked data-app) offer full screen in their own bar, next to
+    // the search field, and open a chrome-free view of the app itself.
+    if (document.body.hasAttribute('data-app')) {
+      const full = document.createElement('button')
+      full.id = 'fullscreen'
+      full.className = 'lab-full'
+      full.type = 'button'
+      full.title = 'Show this app in full screen on its own page'
+      full.textContent = 'Full screen'
+      header.querySelector('.lab-actions').prepend(full)
+    }
     const toggle=header.querySelector('.lab-toggle'), menu=header.querySelector('nav'), dropdown=menu.querySelector('details')
     if (browse) {
       header.querySelector('.lab-actions').prepend(browse)
@@ -95,7 +109,7 @@
     ['wiki-library.html','Documentation index','Cedron Lab, Cedron and plugin manuals'],
     ['orbit.html','Orbit','The symbolic operator: solve, invert, differentiate, discover, witness'],
     ['wiki-orbit.html','Orbit guide','Symbolic expressions, constraints, operators and discovery'],
-    ['about.html','About FMZBL Lab','Independent software lab in Montevideo, Uruguay'],
+    ['about.html','About FMZBL Lab','Software and AI lab in Montevideo, Uruguay'],
     ['script.html#orbit','Symbolic programming','Orbit examples and standard library'],
     ['platform.html','Platform map','Product documentation, tools and integrations'],
     ['wiki-recipes.html','Code examples','Short Cedron Lab and Cedron references'],

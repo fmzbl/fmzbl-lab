@@ -46,7 +46,7 @@
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron.svg" width="70" height="70" alt="">Orbit</h1>
 <p class="intro">Orbit lets a Cedron program express a relationship before every value is known. In Equilibrium, the artist chooses the pieces. Orbit finds the suspension points that balance them.</p>
-<div class="actions"><a class="solid" href="cedron.html?example=orbit-balance#play">Cedron playground →</a><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#operators">Operators</a></div></div>
+<div class="actions"><a class="solid" href="cedron.html?example=orbit-balance#play">Cedron playground →</a><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#operators">Operators</a><a class="under" href="equilibrium.html">Equilibrium automaton</a></div></div>
 <figure class="sample"><figcaption>Equilibrium · suspension point</figcaption><pre><code>o[(= (* 5 x) (* 3 (- 178 x)))]o[
   (solve x)]o</code></pre></figure>
 </section>
@@ -72,7 +72,7 @@
 <div class="op"><h3>Integrate <code>(integrate x)</code></h3><p>Antiderivatives for polynomials, sums, powers and simple rules; defers what it cannot reduce.</p><pre>o[(expt x 2)]o[(integrate x)]o</pre></div>
 <div class="op"><h3>Substitute <code>(substitute x v)</code></h3><p>Replace a name with a value and reduce. Several substitutions compose in one run.</p><pre>o[(+ x y)]o[(substitute x 2)]o[(substitute y 3)]o</pre></div>
 <div class="op"><h3>Normalize <code>(normalize rule)</code></h3><p>Apply a rewrite rule, or a whole rule set, until the expression reaches a normal form.</p><pre>o[(not (and a b))]o[(normalize (=> (not (and ?a ?b)) (or (not ?a) (not ?b))))]o</pre></div>
-<div class="op"><h3>Discover <code>(discover ?f)</code></h3><p>From examples, search function families — powers, affine, quadratic, cubic, binary operators — and return the first that fits.</p><pre>o[(= (?f 2) 4) (= (?f 3) 9)]o[(discover ?f)]o[(?f 5)]o</pre></div>
+<div class="op"><h3>Discover <code>(discover ?f)</code></h3><p>From examples, search function families including powers, affine, quadratic, cubic, binary operators - and return the first that fits.</p><pre>o[(= (?f 2) 4) (= (?f 3) 9)]o[(discover ?f)]o[(?f 5)]o</pre></div>
 <div class="op"><h3>Witness <code>(witness domain…)</code></h3><p>Given two expressions and a domain, find the first input where they disagree, or prove they agree throughout the range.</p><pre>o[(witness ((x 0 10)) (<= x 5) (< x 5))]o</pre></div>
 <div class="op"><h3>Constraints <code>(inspect) (verify)</code></h3><p>Comparisons and logical forms accumulate as constraints; inequalities filter roots, and the result is verified before binding.</p><pre>o[(and (> x 0) (< x 10))]o[(= (square x) 25)]o[(solve x)]o</pre></div>
 <div class="op"><h3>Exact partial results</h3><p>An unresolved question stays visible instead of failing, and a contradiction returns the empty list.</p><pre>o[(= (+ x y) 10)]o[(solve x)]o</pre></div>
