@@ -1,10 +1,11 @@
 """Verify the product pages load cleanly in the local preview on desktop and mobile."""
 from playwright.sync_api import sync_playwright, expect
 import sys
+from shutil import which
 
 base = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8349').rstrip('/') + '/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path="/usr/bin/brave-browser", args=['--no-sandbox', '--headless=new'])
+    browser = pw.chromium.launch(executable_path=which("brave-browser"), args=['--no-sandbox', '--headless=new'])
     page = browser.new_page()
     page.set_default_timeout(16000)
     errors = []
