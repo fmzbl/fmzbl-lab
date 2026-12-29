@@ -570,15 +570,15 @@ function reportNode(report) {
   section('Strengths', report.strengths, (li, item) => { li.textContent = item })
   section('Creative uses', report.creativeUses, (li, item) => {
     const b = document.createElement('b'); b.textContent = (item.title || 'Use case') + (item.audience ? ` · ${item.audience}` : '')
-    li.append(b, item.idea ? ' — ' + item.idea : '')
+    li.append(b, item.idea ? ' · ' + item.idea : '')
   })
   section('Product ideas', report.productIdeas, (li, item) => {
     const b = document.createElement('b'); b.textContent = item.title || 'Idea'
-    li.append(b, item.idea ? ' — ' + item.idea : '')
+    li.append(b, item.idea ? ' · ' + item.idea : '')
   })
   section('Next builds', report.nextBuilds, (li, item) => {
     const b = document.createElement('b'); b.textContent = item.title || 'Build'
-    li.append(b, item.why ? ' — ' + item.why : '')
+    li.append(b, item.why ? ' · ' + item.why : '')
   })
   return wrap
 }

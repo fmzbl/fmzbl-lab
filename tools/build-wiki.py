@@ -183,7 +183,7 @@ for family, names in families.items():
         pages[key]=('Plugin catalog',title)
         description=raw.split('\n\n')[1].replace('\n',' ')
         description=re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',description).split('. ')[0].rstrip('.')
-        catalog_text+=f'- **[{title}]({url(key)})** — {description}.\n'
+        catalog_text+=f'- **[{title}]({url(key)})** · {description}.\n'
     catalog_text+='\n'
 reverse = {source:key for key,source in sources.items()}
 files = set(git(P,'ls-files').splitlines())
@@ -303,7 +303,7 @@ for key,(doc,original) in docs.items():
     output=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(fulltitle)} · FMZBL Lab wiki</title>
-<meta name="description" content="{escape(fulltitle)} — FMZBL Lab wiki reference.">
+<meta name="description" content="{escape(fulltitle)} · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/{url(key)}"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>

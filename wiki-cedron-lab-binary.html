@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Binary mode — a run whose shape you choose · FMZBL Lab wiki</title>
-<meta name="description" content="Binary mode — a run whose shape you choose — FMZBL Lab wiki reference.">
+<title>Binary mode · a run whose shape you choose · FMZBL Lab wiki</title>
+<meta name="description" content="Binary mode · a run whose shape you choose · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-binary.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -56,7 +56,7 @@
 <a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
-<article><h1 id="binary-mode--a-run-whose-shape-you-choose">Binary mode — a run whose shape you choose</h1>
+<article><h1 id="binary-mode--a-run-whose-shape-you-choose">Binary mode · a run whose shape you choose</h1>
 <p class="lead">Normally a program decides its own path. In binary mode the program is a tree of <strong>forks</strong>, and a person opens one door at a time.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(# cedron-lab/binary)
 
@@ -65,9 +65,9 @@
 <p>Run that, and Cedron Lab raises a fullscreen screen with two doors on it. <code>←</code> and <code>→</code> move; enter or a click opens one. The branch behind the other door is never expanded.</p>
 <hr/>
 <section><h2 id="why-this-is-worth-a-mode">Why this is worth a mode</h2>
-<p><code>%</code> — Cedron's binary gate — is <strong>lazy</strong>. It runs its condition, then expands exactly one continuation and never looks at the other. So a fork tree six deep costs six steps, not sixty-four.</p>
+<p><code>%</code> · Cedron's binary gate · is <strong>lazy</strong>. It runs its condition, then expands exactly one continuation and never looks at the other. So a fork tree six deep costs six steps, not sixty-four.</p>
 <p>And when the condition is a hand on an arrow key, deciding costs <strong>zero model calls</strong>. What gets paid for is the work behind the door that was opened.</p>
-<p>That is Cedron's central claim — cost readable off the page before it is paid — applied to exploration, which is otherwise the one shape that defeats it. The game is not decoration on top: it is what makes a person willing to sit through six decisions.</p>
+<p>That is Cedron's central claim, cost readable off the page before it is paid · applied to exploration, which is otherwise the one shape that defeats it. The game is not decoration on top: it is what makes a person willing to sit through six decisions.</p>
 <hr/>
 </section><section><h2 id="the-vocabulary">The vocabulary</h2>
 <p><code>cedron-lab/binary</code> is embedded in Cedron Lab and cannot be shadowed by a file, because a composer is told to write against these macros and a program whose vocabulary might not be installed is a program that might not parse.</p>
@@ -95,25 +95,25 @@
 </table>
 <p>Every form is a gate and an obtain. Neither fires, so <strong>the vocabulary costs zero</strong>.</p>
 <h3 id="captions-are-separate-from-the-work">Captions are separate from the work</h3>
-<p>Four operands, not two, and this is forced rather than chosen. A caption is interpolated into the fork's source string, and only written text interpolates — a branch that is real work (<code>("write it")</code>) has no characters to contribute, so a two-parameter door would arrive at the host with two blank signs.</p>
+<p>Four operands, not two, and this is forced rather than chosen. A caption is interpolated into the fork's source string, and only written text interpolates · a branch that is real work (<code>("write it")</code>) has no characters to contribute, so a two-parameter door would arrive at the host with two blank signs.</p>
 <p>Keep captions short. They are read at a glance, not studied.</p>
 <hr/>
 </section><section><h2 id="how-it-works-underneath">How it works underneath</h2>
 <p>Nothing was added to the language. A <code>door</code> is one <code>%</code> whose condition is one <code>(&amp;: …)</code>:</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(~ door (left-caption left right-caption right)
   '(% (&amp;: ($ "door:" ,left-caption "␟" ,right-caption)) ,left ,right))</code></pre></div>
-<p><code>(&amp;)</code> would not do: it hands the host only the name an enclosing <code>=</code> is about to bind, and a macro cannot parameterize that name. Macro hygiene does make those names unique per expansion — enough to <em>route</em> a delivery — but a unique id is not a caption, and a picker with no captions is not a choice.</p>
+<p><code>(&amp;)</code> would not do: it hands the host only the name an enclosing <code>=</code> is about to bind, and a macro cannot parameterize that name. Macro hygiene does make those names unique per expansion, enough to <em>route</em> a delivery, but a unique id is not a caption, and a picker with no captions is not a choice.</p>
 <p><code>(&amp;: source)</code> interpolates its operand exactly as a <code>$</code> operand does. That is the channel.</p>
 <p>The host recognises the <code>door:</code> scheme <strong>before any path resolution</strong>, so a fork never reaches the filesystem and a path is never mistaken for a fork. The left door is <code>%</code>'s <code>when-one</code> branch, so the source reads in the order the screen draws.</p>
 <hr/>
 </section><section><h2 id="the-screens">The screens</h2>
-<p><strong>Terminal</strong> — the fork takes the whole screen. Not for drama: a lazy <code>%</code> means the branch behind each door has not been expanded yet, so there is genuinely nothing else to show, and a run browser underneath would only be input the past of a program asking about its future.</p>
+<p><strong>Terminal</strong> · the fork takes the whole screen. Not for drama: a lazy <code>%</code> means the branch behind each door has not been expanded yet, so there is genuinely nothing else to show, and a run browser underneath would only be input the past of a program asking about its future.</p>
 <div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>← →      choose
 enter    or click opens it
 tab      flip, to compare the two captions without deciding
-esc      decide later — the run stays parked, f reopens</code></pre></div>
+esc      decide later · the run stays parked, f reopens</code></pre></div>
 <p>A click decides. The two targets are half a screen each and the screen only exists while a program is waiting on this question.</p>
-<p><strong>Visual</strong> — the same thing as a <strong>which way</strong> section, opened and selected automatically when a run stops at a fork. It holds no state: the question belongs to the run, so a door opened in one window stops worker a question in a torn-off tab showing the same run.</p>
+<p><strong>Visual</strong> · the same thing as a <strong>which way</strong> section, opened and selected automatically when a run stops at a fork. It holds no state: the question belongs to the run, so a door opened in one window stops worker a question in a torn-off tab showing the same run.</p>
 <hr/>
 </section><section><h2 id="what-the-record-says">What the record says</h2>
 <p>The door not taken is named too:</p>
@@ -122,20 +122,20 @@ esc      decide later — the run stays parked, f reopens</code></pre></div>
 <hr/>
 </section><section><h2 id="getting-a-program">Getting a program</h2>
 <p><code>cedron_agent::composer::compose_binary_program</code> turns an intent into a fork tree up front, with captions written for every level. A valid reply normally takes one model draw; malformed Cedron source can trigger up to two corrective retries.</p>
-<p>The tree is therefore <strong>fixed before you play</strong>: your choices select a path through a tree that already exists, and the runtime cost of each path can be read before starting. This does not include the separate composition draws used to create the program. The alternative — regenerating each level as you descend, using <code>&gt;&lt;</code> — would react to your choices but costs a call per level and stops being readable up front.</p>
+<p>The tree is therefore <strong>fixed before you play</strong>: your choices select a path through a tree that already exists, and the runtime cost of each path can be read before starting. This does not include the separate composition draws used to create the program. The alternative, regenerating each level as you descend, using <code>&gt;&lt;</code> · would react to your choices but costs a call per level and stops being readable up front.</p>
 <blockquote>
 <p>The composer function exists and shares the orchestration composer's validation path, but <strong>nothing calls it yet</strong>: there is no <code>/binary</code> command or stance. Programs are written by hand today. See <code>examples/binary.cedr</code>.</p>
 </blockquote>
 <hr/>
 </section><section><h2 id="try-it">Try it</h2>
-<p><strong>Binary mode needs an interactive host.</strong> Open <code>examples/binary.cedr</code> in the terminal editor or the visual editor and run it — those are the two surfaces with a picker to answer the fork.</p>
+<p><strong>Binary mode needs an interactive host.</strong> Open <code>examples/binary.cedr</code> in the terminal editor or the visual editor and run it, those are the two surfaces with a picker to answer the fork.</p>
 <p>From a shell you can check that it parses and expands, but not run it:</p>
 <div class="sample"><div class="bar">bash<button type="button">Copy</button></div><pre class="bash" tabindex="0"><code>cedron-lab ai run --dry "$(cat examples/binary.cedr)"</code></pre></div>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>event    module cedron-lab/binary loaded · 3 definition(s)
 event    macro door expanded · 255 remaining
 diagnostic no input available for port `door:explain it␟change it`
 diagnostic binary gate must return `0` or `1`, but returned no value</code></pre></div>
-<p>That is the correct outcome, and it shows the whole chain working: the module loaded, the macro expanded, and the fork reached the host carrying both captions — there is simply nobody there to open a door. A detached or piped run gets the same result, so binary mode and <code>/background</code> do not combine.</p>
+<p>That is the correct outcome, and it shows the whole chain working: the module loaded, the macro expanded, and the fork reached the host carrying both captions · there is simply nobody there to open a door. A detached or piped run gets the same result, so binary mode and <code>/background</code> do not combine.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-architecture.html"><small>Previous</small>Architecture</a><a href="wiki-cedron-lab-bootstrap.html"><small>Next</small>Bootstrap</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/BINARY.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

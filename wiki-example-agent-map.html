@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent Map · FMZBL Lab wiki</title>
-<meta name="description" content="Agent Map — FMZBL Lab wiki reference.">
+<meta name="description" content="Agent Map · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-example-agent-map.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -188,8 +188,8 @@ cedron-lab plugin run agent-map report</code></pre></div>
         (list "label" (string-append "Scheduler · "
           (cond ((equal? (cedron-lab/read "/state/scheduler/active") "true") "working")
                 ((cedron-lab/read "/state/scheduler/active") "idle") (else "unavailable"))
-          "    /    Active runs · " (or (cedron-lab/read "/state/runs_active") "—")
-          "    /    Actions · " (or (cedron-lab/read "/state/actions_active") "—")))
+          "    /    Active runs · " (or (cedron-lab/read "/state/runs_active") " - ")
+          "    /    Actions · " (or (cedron-lab/read "/state/actions_active") " - ")))
         (list "small" (string-append (cedron-lab/get "count" "0") " reports · Last reported status · Refreshes every 2 seconds"))
         (list "canvas" 640 144 "map"
           (list "rect" 0 0 640 144 "#101b29")

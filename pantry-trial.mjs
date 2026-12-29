@@ -13,7 +13,7 @@ function read(text,header){
   if(text.length>32768)throw Error('Use a file smaller than 32 KB.')
   const [first,...lines]=text.trim().split(/\r?\n/)
   const delimiter=first.includes('\t')?'\t':','
-  if(first.split(delimiter).join(',')!==header)throw Error('Expected columns in this order — '+header+'.')
+  if(first.split(delimiter).join(',')!==header)throw Error('Expected columns in this order · '+header+'.')
   if(!lines.length||lines.length>50)throw Error('Include 1 to 50 sites.')
   const ids=new Set()
   return lines.map((line,i)=>{

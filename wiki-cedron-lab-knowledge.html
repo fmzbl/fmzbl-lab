@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bundled knowledge for agents and scripts · FMZBL Lab wiki</title>
-<meta name="description" content="Bundled knowledge for agents and scripts — FMZBL Lab wiki reference.">
+<meta name="description" content="Bundled knowledge for agents and scripts · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-knowledge.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -64,12 +64,12 @@
 <li><strong>One shared module</strong>: <code>cedron_core::knowledge</code> owns the topic table, headings, listing, term search, bounded reads, and bounds. <code>cedron-agent</code> re-exports it, <code>cedron-plugin</code> serves it through its <code>RecordHost</code>, and <code>cedron-project::script_host</code> serves it through <code>cedron-lab/knowledge</code>. No crate reads the workspace, network, environment, or collection for an answer; all operations are deterministic functions of the embedded table and arguments.</li>
 <li><strong>Pure API</strong>:
 <ul>
-<li><code>knowledge::topics()</code> — <code>&amp;[Topic { id, title, summary, body }]</code></li>
-<li><code>knowledge::headings(body)</code> — Markdown section headings</li>
-<li><code>knowledge::list(query, limit)</code> — filtered topic list + headings/summaries</li>
-<li><code>knowledge::search(query, limit)</code> — case-insensitive, all-term ranked search with bounded single-line excerpts</li>
-<li><code>knowledge::read(topic_id, max_bytes, max_lines)</code> — one topic with title/id/summary header, hard limits, and an explicit truncation marker</li>
-<li><code>knowledge::perform(action, argument, limit)</code> — shared dispatcher for <code>list</code> / <code>search</code> / <code>read</code> used by script bindings.</li>
+<li><code>knowledge::topics()</code> · <code>&amp;[Topic { id, title, summary, body }]</code></li>
+<li><code>knowledge::headings(body)</code> · Markdown section headings</li>
+<li><code>knowledge::list(query, limit)</code> · filtered topic list + headings/summaries</li>
+<li><code>knowledge::search(query, limit)</code> · case-insensitive, all-term ranked search with bounded single-line excerpts</li>
+<li><code>knowledge::read(topic_id, max_bytes, max_lines)</code> · one topic with title/id/summary header, hard limits, and an explicit truncation marker</li>
+<li><code>knowledge::perform(action, argument, limit)</code> · shared dispatcher for <code>list</code> / <code>search</code> / <code>read</code> used by script bindings.</li>
 </ul></li>
 </ul>
 <h3 id="bundled-topics">Bundled topics</h3>

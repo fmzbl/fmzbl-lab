@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The formula — a migration note · FMZBL Lab wiki</title>
-<meta name="description" content="The formula — a migration note — FMZBL Lab wiki reference.">
+<title>The formula · a migration note · FMZBL Lab wiki</title>
+<meta name="description" content="The formula · a migration note · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-formula.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -56,7 +56,7 @@
 <a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
-<article><h1 id="the-formula--a-migration-note">The formula — a migration note</h1>
+<article><h1 id="the-formula--a-migration-note">The formula · a migration note</h1>
 <p class="lead"><strong>The formula language is retired.</strong> Cedron Lab has one orchestration language, and it is Cedron: see <a href="wiki-cedron-ai.html"><code>CEDRON_AI.md</code></a> for what it is and <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/cedron-conformance/README.md"><code>../cedron-conformance/README.md</code></a> for what is proven about it.</p>
 <p>A <code>CEDRON_FORMULA</code> written in the old syntax still works. It is read, translated once on load, and the run prints the Cedron program to write instead. That translation goes away a release from now; this note is how you do it by hand before then.</p>
 <section><h2 id="why">Why</h2>
@@ -136,17 +136,17 @@
 </tr>
 </tbody>
 </table>
-<p>A whole program binds the task once, because a Cedron program <em>is</em> the prompt and has no arguments — <code>(&amp;)</code> obtains it:</p>
+<p>A whole program binds the task once, because a Cedron program <em>is</em> the prompt and has no arguments · <code>(&amp;)</code> obtains it:</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>; (gather vote (spread 5 fire))
 (= task (&amp;) ([vote] ($ task) ($ task) ($ task) ($ task) ($ task)))</code></pre></div>
 <p><strong>The spread width becomes a written count.</strong> That is the point rather than a cost of the change: a Cedron program's price is countable by reading it, and a width hidden behind <code>${CEDRON_K}</code> is exactly what stopped a formula's price from worker. <code>cedron-lab ai run</code> and the run browser show the firing count before launch.</p>
 </section><section><h2 id="two-things-the-translation-cannot-carry">Two things the translation cannot carry</h2>
-<p><strong><code>(check "cmd")</code> loses its command.</strong> A Cedron mediator head is one atom, so <code>[check]</code> names a gate and cannot carry a command into one. Set the verifier as <code>CEDRON_GATE</code> and run with <code>--allow-tools</code>; a program that names <code>[check]</code> without command authority is refused rather than answering unverified. This is a deliberate narrowing — a program is a thing people share, and running one should not be able to start a subprocess the person running it did not choose.</p>
+<p><strong><code>(check "cmd")</code> loses its command.</strong> A Cedron mediator head is one atom, so <code>[check]</code> names a gate and cannot carry a command into one. Set the verifier as <code>CEDRON_GATE</code> and run with <code>--allow-tools</code>; a program that names <code>[check]</code> without command authority is refused rather than answering unverified. This is a deliberate narrowing · a program is a thing people share, and running one should not be able to start a subprocess the person running it did not choose.</p>
 <p><strong><code>(mirror P)</code> loses its threshold.</strong> <code>Gate::Mirror(P)</code> scored each candidate against <em>the task</em>, under <code>P</code>. <code>[mirror]</code> is an ordinary symbol mediator scored against <em>the mediator's own word</em>. They are not the same gate, and the translation says so when it runs.</p>
 </section><section><h2 id="three-things-that-changed-deliberately">Three things that changed, deliberately</h2>
 <ul>
-<li><strong>A vote with no majority refuses.</strong> <code>formula</code> returned a candidate — whichever one thread scheduling put first. A panel whose branches agree about nothing has found no signal, and reporting one anyway is a false ship.</li>
-<li><strong>The bowtie does not translate.</strong> A Cedron square's mediator is handed every accepted firing since the square started, not the values its branches returned — so a gate nested inside a vote has its verdict discarded. Write the stages as an arrow instead, where the stage boundary keeps them apart.</li>
+<li><strong>A vote with no majority refuses.</strong> <code>formula</code> returned a candidate · whichever one thread scheduling put first. A panel whose branches agree about nothing has found no signal, and reporting one anyway is a false ship.</li>
+<li><strong>The bowtie does not translate.</strong> A Cedron square's mediator is handed every accepted firing since the square started, not the values its branches returned · so a gate nested inside a vote has its verdict discarded. Write the stages as an arrow instead, where the stage boundary keeps them apart.</li>
 <li><strong>A piped stage reads no runtime-authored text.</strong> <code>formula</code> appended <code>Work so far:</code>; Cedron authors nothing but <code>INPUT:</code>.</li>
 </ul>
 <p>Each is pinned in <code>cedron-agent/tests/formula_equivalence.rs</code>, which is also where the rest of the evidence lives.</p>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cedron Lab · FMZBL Lab wiki</title>
-<meta name="description" content="Cedron Lab — FMZBL Lab wiki reference.">
+<meta name="description" content="Cedron Lab · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-identity.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -104,7 +104,7 @@
 <li><strong>Preserve earned colour.</strong> Contour is the resting identity. Existing Cedron Lab tint and chroma progress continues to grow from it. Danger never joins a tint.</li>
 </ol>
 </section><section><h2 id="semantic-colour">Semantic colour</h2>
-<p>The shipped palette is <code>cedron_core::theme::palette</code> in <code>cedron-core/src/theme.rs</code>. Both modes are measured in the design library's <code>tokens/contrast.json</code> — that file lives in the separate <code>fmzbl</code> repository (<code>fmzbl/fmzbl/tokens/contrast.json</code>), not in this tree; Cedron Lab copies those token values, it does not host the source. The table below is that value set, not an aspiration: if a row and the code disagree, the code is the identity.</p>
+<p>The shipped palette is <code>cedron_core::theme::palette</code> in <code>cedron-core/src/theme.rs</code>. Both modes are measured in the design library's <code>tokens/contrast.json</code>, that file lives in the separate <code>fmzbl</code> repository (<code>fmzbl/fmzbl/tokens/contrast.json</code>), not in this tree; Cedron Lab copies those token values, it does not host the source. The table below is that value set, not an aspiration: if a row and the code disagree, the code is the identity.</p>
 <table>
 <thead>
 <tr>
@@ -197,10 +197,10 @@
 </table>
 <p>Two consequences are deliberate, not oversights:</p>
 <ul>
-<li><strong>Ground, Surface and Surface alt step apart, and the window draws that step.</strong> <code>cedron-visual/src/theme.rs</code> copies <code>ground</code>, <code>chrome</code> and <code>fill</code> straight from <code>cedron_core::theme::palette</code> in its <code>surfaces</code> function, so the tints the palette stores are exactly what the window paints. The three names stay distinct on purpose — a call site that means "a control" should not have to say "the page" — but they are not held equal, and the test <code>surfaces_step_up_from_the_page</code> asserts the opposite: light mode is one white plane over a grey fill (<code>chrome == ground &gt; fill</code>), and dark mode lightens upward (<code>ground &lt; chrome &lt; fill</code>).</li>
-<li><strong>Action, Information, Secondary text and Heading carry no hue of their own at rest.</strong> <code>accent</code> and <code>secondary</code> are the ink; <code>mid</code> and <code>faint</code> are the same grey. There is no information or warning hue to show — <code>cedron-visual/src/theme.rs</code> resolves <code>State::Info</code> to <code>secondary</code> and <code>State::Warning</code> to <code>warning()</code>, which is the ink. Those roles exist for a tint, which may move <code>accent</code> and <code>secondary</code> while contrast correction keeps them legible, and for a written label. <code>danger</code> and <code>success</code> are the only hues at rest, and a tint never moves them.</li>
+<li><strong>Ground, Surface and Surface alt step apart, and the window draws that step.</strong> <code>cedron-visual/src/theme.rs</code> copies <code>ground</code>, <code>chrome</code> and <code>fill</code> straight from <code>cedron_core::theme::palette</code> in its <code>surfaces</code> function, so the tints the palette stores are exactly what the window paints. The three names stay distinct on purpose · a call site that means "a control" should not have to say "the page" · but they are not held equal, and the test <code>surfaces_step_up_from_the_page</code> asserts the opposite: light mode is one white plane over a grey fill (<code>chrome == ground &gt; fill</code>), and dark mode lightens upward (<code>ground &lt; chrome &lt; fill</code>).</li>
+<li><strong>Action, Information, Secondary text and Heading carry no hue of their own at rest.</strong> <code>accent</code> and <code>secondary</code> are the ink; <code>mid</code> and <code>faint</code> are the same grey. There is no information or warning hue to show · <code>cedron-visual/src/theme.rs</code> resolves <code>State::Info</code> to <code>secondary</code> and <code>State::Warning</code> to <code>warning()</code>, which is the ink. Those roles exist for a tint, which may move <code>accent</code> and <code>secondary</code> while contrast correction keeps them legible, and for a written label. <code>danger</code> and <code>success</code> are the only hues at rest, and a tint never moves them.</li>
 </ul>
-<p>Colour supports a label or symbol; it never replaces one. Keyboard focus is not a separate hue — <code>focus()</code> is the ink, as <code>accent</code> is at rest — so focus is told from activation by the label beside it.</p>
+<p>Colour supports a label or symbol; it never replaces one. Keyboard focus is not a separate hue · <code>focus()</code> is the ink, as <code>accent</code> is at rest · so focus is told from activation by the label beside it.</p>
 </section><section><h2 id="type-and-geometry">Type and geometry</h2>
 <ul>
 <li><strong>Inter Tight Medium</strong>: page and panel titles</li>
@@ -215,9 +215,9 @@
 </section><section><h2 id="workspace-shell">Workspace shell</h2>
 <p>The native workspace follows the Contour shell: a header, persistent navigation, task views, and a quiet status footer.</p>
 <ul>
-<li><strong>Header.</strong> The <em>Cedron Lab</em> wordmark sits over the sidebar so brand and navigation read as one column. The command bar takes the centre. Context — working directory and model — are pills on the right; the model pill opens a search over every model.</li>
+<li><strong>Header.</strong> The <em>Cedron Lab</em> wordmark sits over the sidebar so brand and navigation read as one column. The command bar takes the centre. Context, working directory and model · are pills on the right; the model pill opens a search over every model.</li>
 <li><strong>Tabs.</strong> A selected tab is told apart by the accent rule under it and its stronger type, never by a raised block. A tab's close mark appears when it is selected or reached for.</li>
-<li><strong>Pages.</strong> Chat, Settings, Runs and the Portfolio home read as pages: an Inter Tight title, a plain sentence about what the place is for, and its actions at the right — one filled primary, the rest outlined. Content keeps a reading measure (about 920 px) and centres in the tab; the Bundle map is the exception and takes the room it is given.</li>
+<li><strong>Pages.</strong> Chat, Settings, Runs and the Portfolio home read as pages: an Inter Tight title, a plain sentence about what the place is for, and its actions at the right · one filled primary, the rest outlined. Content keeps a reading measure (about 920 px) and centres in the tab; the Bundle map is the exception and takes the room it is given.</li>
 <li><strong>States.</strong> Ready and complete are moss, live work is the accent, waiting on a person is amber, stopped is danger, and an abstained run is information blue. The label always travels with the colour.</li>
 <li><strong>Empty places</strong> open with a short editorial line and a sentence about what will be there.</li>
 <li><strong>Motif.</strong> Home carries the one golden spiral, a hairline behind the introduction, running off the page.</li>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Storage and memory management · FMZBL Lab wiki</title>
-<meta name="description" content="Storage and memory management — FMZBL Lab wiki reference.">
+<meta name="description" content="Storage and memory management · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-storage.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -60,9 +60,9 @@
 <p class="lead">Cedron Lab keeps durable state for chats, runs, graphs, sandboxes, detached processes, crash/performance logs, Orchestration lineages, visual memory, model context metadata, plugins, Telegram job logs, caches, artifacts and benchmark output. This document describes the shared subsystem that bounds that growth and the in-process caches that can otherwise grow without limit.</p>
 <p>The implementation lives in <code>cedron-core/src/storage/</code>:</p>
 <ul>
-<li><code>mod.rs</code> — root discovery, area catalog, retention policy, safe scanning, dry-run planning, atomic apply, automatic GC and status.</li>
-<li><code>cache.rs</code> — bounded memory containers and capped streaming/file helpers.</li>
-<li><code>tests.rs</code> — isolated tests for discovery, safety, quotas, TTL, LRU, TTL cache expiry, log trimming, sandbox isolation and memory bounds.</li>
+<li><code>mod.rs</code> · root discovery, area catalog, retention policy, safe scanning, dry-run planning, atomic apply, automatic GC and status.</li>
+<li><code>cache.rs</code> · bounded memory containers and capped streaming/file helpers.</li>
+<li><code>tests.rs</code> · isolated tests for discovery, safety, quotas, TTL, LRU, TTL cache expiry, log trimming, sandbox isolation and memory bounds.</li>
 </ul>
 <p>The CLI is <code>src/storage_cmd.rs</code>, wired to <code>cedron-lab storage</code> in <code>src/main.rs</code>.</p>
 <section><h2 id="architecture">Architecture</h2>
@@ -73,13 +73,13 @@
                                        scan_area() (bounded, no symlink follow)
                                                               │
                                                               ▼
-                       Storage::plan()  — pure deterministic dry-run
+                       Storage::plan() , pure deterministic dry-run
                                                               │
                                                               ▼
-                       Storage::apply() — per-entry safety re-check, report
+                       Storage::apply(), per-entry safety re-check, report
                                                               │
                                                               ▼
-                       Storage::auto_gc() — throttled background sweep</code></pre></div>
+                       Storage::auto_gc(), throttled background sweep</code></pre></div>
 <p><code>Storage::plan</code> never mutates the filesystem. It measures direct children of each area (a directory is measured recursively without following symlinks and treated as one unit so a session directory or sandbox is never half-deleted), applies retention rules, then checks the global total quota across areas. <code>apply</code> works from that plan only: it never walks an area on its own.</p>
 <h3 id="owned-roots">Owned roots</h3>
 <p><code>Roots::from_env()</code> resolves only Cedron Lab-owned locations and honours: <code>HOME</code>, <code>CEDRON_HOME</code>, <code>CEDRON_SESSION_DIR</code>, <code>XDG_CACHE_HOME</code>, <code>XDG_CONFIG_HOME</code>, <code>CEDRON_PROCESSES_DIR</code>, <code>CEDRON_DIAGNOSTICS_DIR</code>, <code>CEDRON_VISUAL_MEMORY_DIR</code>, <code>CEDRON_HISTORY_DIR</code>, <code>CEDRON_TMP_DIR</code> and <code>CEDRON_TEST_SANDBOX</code>.</p>
@@ -503,17 +503,17 @@ cedron-lab storage config</code></pre></div>
 </section><section><h2 id="memoryram-management">Memory/RAM management</h2>
 <p><code>cedron_core::storage::cache</code> is the shared bounded-memory toolkit:</p>
 <ul>
-<li><code>BoundedCache&lt;K, V&gt;</code> — LRU + optional TTL + caller-supplied weighted byte budget, with <code>CacheStats</code> (entries, bytes, hits, misses, evictions, expired, rejected). Oversized single entries are rejected without flushing the cache.</li>
-<li><code>BoundedQueue&lt;T&gt;</code> — FIFO bounded by entries and weighted bytes; drops oldest first and reports <code>DropStats</code> (entries/bytes dropped, rejected).</li>
-<li><code>BoundedBytes</code> — UTF-8-safe bounded tail buffer for previews/tool output.</li>
+<li><code>BoundedCache&lt;K, V&gt;</code> · LRU + optional TTL + caller-supplied weighted byte budget, with <code>CacheStats</code> (entries, bytes, hits, misses, evictions, expired, rejected). Oversized single entries are rejected without flushing the cache.</li>
+<li><code>BoundedQueue&lt;T&gt;</code> · FIFO bounded by entries and weighted bytes; drops oldest first and reports <code>DropStats</code> (entries/bytes dropped, rejected).</li>
+<li><code>BoundedBytes</code> · UTF-8-safe bounded tail buffer for previews/tool output.</li>
 <li>File/stream helpers: <code>read_capped</code>, <code>copy_capped</code>, <code>tail_bytes</code> (line-aligned option), <code>trim_file_tail</code> (atomic). Constants: <code>DEFAULT_MEMORY_CACHE_BYTES</code> (8 MiB), <code>DEFAULT_LOG_MAX_BYTES</code> (4 MiB), <code>DEFAULT_CACHE_ENTRIES</code> (256).</li>
 </ul>
 <p>The default in-process budget is also exposed as <code>Policy::memory_cache_budget()</code> / <code>CEDRON_STORAGE_MEMORY_CACHE_KB</code>.</p>
 <p>Integrated call sites (small targeted edits; regenerable caches only):</p>
 <ul>
-<li><code>cedron-agent/src/provider.rs</code> — model context-window metadata cache bounded via <code>BoundedCache</code> instead of an unbounded <code>HashMap</code>; its on-disk files live under <code>sessions/model-context</code>, which the storage area prunes too.</li>
-<li><code>cedron-project/src/playbook.rs</code> — compiled project images cache bounded by entry count and weight.</li>
-<li><code>cedron-project/src/topology.rs</code> — per-workspace token rollup cache bounded so long-lived portfolios do not retain every Director path forever.</li>
+<li><code>cedron-agent/src/provider.rs</code> · model context-window metadata cache bounded via <code>BoundedCache</code> instead of an unbounded <code>HashMap</code>; its on-disk files live under <code>sessions/model-context</code>, which the storage area prunes too.</li>
+<li><code>cedron-project/src/playbook.rs</code> · compiled project images cache bounded by entry count and weight.</li>
+<li><code>cedron-project/src/topology.rs</code> · per-workspace token rollup cache bounded so long-lived portfolios do not retain every Director path forever.</li>
 <li><code>cedron-core/src/retained.rs</code> already bounds streamed run/frontend logs; storage handles their on-disk counterparts.</li>
 </ul>
 <p>Recall/evidence that is required is not evicted by a memory cache; only regenerable metadata/compiled caches are bounded. On-disk visual-memory originals remain durable and are only subject to the explicit storage area quota/TTL policy.</p>
@@ -528,7 +528,7 @@ cedron-lab storage config</code></pre></div>
 <ul>
 <li><strong>Rust engine (authoritative):</strong> scanning, retention policy evaluation, path containment/symlink safety, atomic apply/trim, locking/throttling, quotas and bounded-memory containers live in <code>cedron-core::storage</code>. These are security, transaction and performance boundaries; scripts cannot bypass them.</li>
 <li><strong>Cedron (read-only/automation surface):</strong> <code>(cedron-lab/storage action argument limit)</code> exposes <code>status</code>, <code>plan</code>, <code>config</code> and <code>areas</code> for scripts, plugins and config scripts. Cleanup mutations are intentionally not a script binding; automation calls the explicit <code>cedron-lab storage clean</code>/<code>gc</code> CLI or the Rust API, so a script never silently deletes user state. User-visible retention knobs are the <code>CEDRON_STORAGE_*</code> configuration keys (editable through config scripts once added to <code>config::CONFIG_KEYS</code>).</li>
-<li><strong>Cedron:</strong> not used here — storage is host state and process/filesystem authority, which belongs beneath Cedron's pure language boundary.</li>
+<li><strong>Cedron:</strong> not used here · storage is host state and process/filesystem authority, which belongs beneath Cedron's pure language boundary.</li>
 </ul>
 </section><section><h2 id="extension-guide">Extension guide</h2>
 <p>To manage a new Cedron Lab-owned location:</p>

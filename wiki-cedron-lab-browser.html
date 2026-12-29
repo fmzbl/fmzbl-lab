@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reading the open web · FMZBL Lab wiki</title>
-<meta name="description" content="Reading the open web — FMZBL Lab wiki reference.">
+<meta name="description" content="Reading the open web · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-browser.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -64,11 +64,11 @@
 <section><h2 id="the-one-thing-to-understand-first">The one thing to understand first</h2>
 <p><strong><code>site_search</code> is not a web search engine.</strong> It searches only the pages <code>crawl</code> has already read.</p>
 <div class="sample"><div class="bar">Example<button type="button">Copy</button></div><pre tabindex="0"><code>crawl a site  →  extract text  →  index it  →  search the index</code></pre></div>
-<p>If a search returns nothing, that means nothing relevant has been crawled — not that nothing exists. The tool descriptions and the empty-corpus message both say so outright, because a model that mistakes this for a web search reads an empty result as "this does not exist".</p>
+<p>If a search returns nothing, that means nothing relevant has been crawled, not that nothing exists. The tool descriptions and the empty-corpus message both say so outright, because a model that mistakes this for a web search reads an empty result as "this does not exist".</p>
 <h3 id="why-it-is-built-this-way">Why it is built this way</h3>
-<p>Every keyless web-search option is somebody else's index, wrapped, and the usual free one — scraping a search engine's HTML endpoint — is against their terms. Crawling and indexing yourself removes third-party terms from the question entirely. What remains is <code>robots.txt</code>, and that is honoured as control flow rather than as a promise in a README.</p>
+<p>Every keyless web-search option is somebody else's index, wrapped, and the usual free one · scraping a search engine's HTML endpoint · is against their terms. Crawling and indexing yourself removes third-party terms from the question entirely. What remains is <code>robots.txt</code>, and that is honoured as control flow rather than as a promise in a README.</p>
 <h3 id="what-it-is-good-at">What it is good at</h3>
-<p>A <strong>bounded corpus</strong>: a documentation set, a reference site, an organisation's own pages. There it beats a search API outright — local, instant, free per query, no rate limit, and better the more you crawl. It will not compete with a general search engine on open-ended questions, and is not meant to.</p>
+<p>A <strong>bounded corpus</strong>: a documentation set, a reference site, an organisation's own pages. There it beats a search API outright, local, instant, free per query, no rate limit, and better the more you crawl. It will not compete with a general search engine on open-ended questions, and is not meant to.</p>
 <hr/>
 </section><section><h2 id="the-rules-as-code">The rules, as code</h2>
 <p>These are the crawler's actual branches, not documentation of intent.</p>
@@ -81,7 +81,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>robots.txt</code> fetched, parsed, obeyed — groups, longest-match, <code>Allow</code> ties, wildcards</td>
+<td><code>robots.txt</code> fetched, parsed, obeyed · groups, longest-match, <code>Allow</code> ties, wildcards</td>
 <td><code>robots.rs</code></td>
 </tr>
 <tr>
@@ -111,11 +111,11 @@
 </tbody>
 </table>
 <p>Two distinctions worth knowing, because both are easy to get wrong:</p>
-<p><strong>An absent <code>robots.txt</code> is not an unreadable one.</strong> A <code>404</code> means "no rules, go ahead". A timeout, a <code>500</code>, or a <code>403</code> means the rules are unknown — and unknown forbids everything. A closed door is not an invitation.</p>
+<p><strong>An absent <code>robots.txt</code> is not an unreadable one.</strong> A <code>404</code> means "no rules, go ahead". A timeout, a <code>500</code>, or a <code>403</code> means the rules are unknown, and unknown forbids everything. A closed door is not an invitation.</p>
 <p><strong>An empty <code>Disallow:</code> allows everything.</strong> It is the spelling for "no restrictions". Read as a path prefix it matches every path and silently forbids the entire site.</p>
 <h3 id="the-line-that-is-not-crossed">The line that is not crossed</h3>
 <p>This renders JavaScript, because much of the public web needs it and renderers are what search engines have always used. It does <strong>not</strong> defeat bot detection, spoof fingerprints, rotate identities, solve challenges, or reach anything behind a login or a paywall. When a site declines to serve an honest client, it stops and says so.</p>
-<p>No tool offers a way around this — there is no <code>ignore_robots</code>, no <code>set_user_agent</code>, no stealth mode — and tests assert those names never appear and that the <code>User-Agent</code> contains no borrowed browser string.</p>
+<p>No tool offers a way around this, there is no <code>ignore_robots</code>, no <code>set_user_agent</code>, no stealth mode, and tests assert those names never appear and that the <code>User-Agent</code> contains no borrowed browser string.</p>
 <hr/>
 </section><section><h2 id="cedron-lab-brings-its-own-browser">Cedron Lab brings its own browser</h2>
 <p><strong>Cedron Lab never launches the browser you use.</strong> Your profile holds the cookies and live sessions for everything you are signed into; an agent driving it is an agent authenticated as you, everywhere. It would also break the one promise this crate makes: that it reads what is <em>public</em>.</p>
@@ -127,7 +127,7 @@
 <h3 id="one-browser-two-visibility-modes">One browser, two visibility modes</h3>
 <p>Both modes use Cedron Lab's own full Chromium through CDP and execute JavaScript. Headless adds <code>--headless=new</code>; watched mode omits it, so the window is the actual agent session rather than a replay or a second browser.</p>
 <h3 id="macos-unpacks-with-ditto">macOS unpacks with <code>ditto</code></h3>
-<p><code>unzip</code> extracts the bytes but breaks a signed <code>.app</code> bundle's code signature, after which macOS refuses to run it — silently. No error, no output, a process that sits there until killed. Linux uses <code>unzip</code>; macOS uses <code>ditto</code>.</p>
+<p><code>unzip</code> extracts the bytes but breaks a signed <code>.app</code> bundle's code signature, after which macOS refuses to run it, silently. No error, no output, a process that sits there until killed. Linux uses <code>unzip</code>; macOS uses <code>ditto</code>.</p>
 <hr/>
 </section><section><h2 id="watching-it-work">Watching it work</h2>
 <p>Rendering is normally invisible. The <strong>watch</strong> stance opens a real window so you can see every page as it is read.</p>
@@ -137,16 +137,16 @@
 <p>Headless is the default because it works over ssh, in CI, and on a fan-out that would otherwise open one window per branch.</p>
 <hr/>
 </section><section><h2 id="two-tiers-so-chromium-stays-off-the-hot-path">Two tiers, so Chromium stays off the hot path</h2>
-<p>A rendered fetch costs a process launch and seconds. An HTTP fetch costs a socket. Most of what an agent reads — documentation, reference material, articles, source forges — is real HTML.</p>
+<p>A rendered fetch costs a process launch and seconds. An HTTP fetch costs a socket. Most of what an agent reads, documentation, reference material, articles, source forges · is real HTML.</p>
 <ol type="1">
 <li>fetch over HTTP and extract;</li>
-<li>if the result is a near-empty page with several <code>&lt;script&gt;</code> tags, it is the shape of an unrendered application — <strong>only then</strong> launch the browser;</li>
+<li>if the result is a near-empty page with several <code>&lt;script&gt;</code> tags, it is the shape of an unrendered application, <strong>only then</strong> launch the browser;</li>
 <li>keep the rendered version only if it is actually better.</li>
 </ol>
 <p>The detection is deliberately conservative. Worker wrong toward "do not render" costs a thin result; being wrong the other way costs seconds on every page.</p>
 <hr/>
 </section><section><h2 id="the-live-browser">The live browser</h2>
-<p>Fetching reads a page. <strong>A live browser lets a model use one</strong> — click a link, fill a search box, scroll a list that loads as you go, and go back.</p>
+<p>Fetching reads a page. <strong>A live browser lets a model use one</strong>, click a link, fill a search box, scroll a list that loads as you go, and go back.</p>
 <p>This is a different capability from <code>fetch</code>, and the difference is whether the browser stays put. <code>fetch</code> returns text and forgets the page; <code>browse_open</code> leaves the browser <em>on</em> that page, so the next click happens there. That is what makes "click the second result" mean anything.</p>
 <table>
 <thead>
@@ -184,27 +184,27 @@
 </table>
 <p><code>browse_click</code> takes visible text because that is how a person describes a click. <code>"next page"</code> beats <code>nav &gt; ul &gt; li:nth-child(3) &gt; a</code>, and a model writes the first far more reliably than the second.</p>
 <h3 id="it-obeys-the-same-gate">It obeys the same gate</h3>
-<p>Interaction is not a way around politeness. Every navigation passes <code>robots.txt</code>, the per-host rate limit, and the backoff exactly as a <code>curl</code> fetch does — a browser that could reach what <code>curl</code> was refused would make the rules decorative.</p>
+<p>Interaction is not a way around politeness. Every navigation passes <code>robots.txt</code>, the per-host rate limit, and the backoff exactly as a <code>curl</code> fetch does · a browser that could reach what <code>curl</code> was refused would make the rules decorative.</p>
 <p>What interaction adds is <em>within</em> a page: clicking a link the crawler would have followed anyway, filling a search box, scrolling. None of that is a request the site did not invite.</p>
 <h3 id="one-browser-opened-lazily">One browser, opened lazily</h3>
 <p>The browser starts on the first interactive tool call and is killed when the session ends. Unlike a detached run it is a window onto work rather than the work itself, so leaving it resident would be a leak with nothing naming it.</p>
 <p>A session that only fetches and searches never starts one.</p>
 <h3 id="how-it-is-driven">How it is driven</h3>
-<p>The Chrome DevTools Protocol, over one WebSocket — and since this crate has no dependencies, the stack underneath is written here:</p>
+<p>The Chrome DevTools Protocol, over one WebSocket, and since this crate has no dependencies, the stack underneath is written here:</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>json.rs   JSON, because CDP speaks it
 ws.rs     a WebSocket client: handshake, masking, continuation frames
 cdp.rs    the session: id-matched calls, evaluate, navigate
 browser.rs  a browser held open, and the actions on it</code></pre></div>
-<p>There is no TLS anywhere in it. The debugging endpoint is plain HTTP on loopback, so a <code>TcpStream</code> reaches it directly — which is exactly why this was tractable without a crate.</p>
+<p>There is no TLS anywhere in it. The debugging endpoint is plain HTTP on loopback, so a <code>TcpStream</code> reaches it directly, which is exactly why this was tractable without a crate.</p>
 <p>Replies and events share one socket, and a reply can arrive after several unrelated events, so every command carries an id and the session reads until it sees that id. A client assuming the next message was its answer would work until the first page that fired a lifecycle event at the wrong moment.</p>
 <h3 id="everything-the-model-types-is-quoted">Everything the model types is quoted</h3>
-<p>A selector or a search phrase containing <code>"</code> would otherwise close the string literal it is placed in and the remainder would run as code — script injection into our own page. Every value crosses into a script through JSON encoding, and a test asserts it using a real injection payload.</p>
+<p>A selector or a search phrase containing <code>"</code> would otherwise close the string literal it is placed in and the remainder would run as code, script injection into our own page. Every value crosses into a script through JSON encoding, and a test asserts it using a real injection payload.</p>
 <h3 id="watching-it">Watching it</h3>
 <p>This is where the watch toggle earns its place: with a live session there is something to watch. <code>/browser watch</code> opens a real window and you see the model click and type, in the actual navigation rather than a replay.</p>
 <p>Headless and watched both use the same full Chromium process and tool path.</p>
 <hr/>
 </section><section><h2 id="ranking">Ranking</h2>
-<p>BM25 with a title boost, multiplied by PageRank over the crawled link graph. BM25 says "this page is about your words"; PageRank says "the rest of the site treats this page as important". A documentation index wants both — the tutorial everything links to should beat the changelog entry mentioning the same term once.</p>
+<p>BM25 with a title boost, multiplied by PageRank over the crawled link graph. BM25 says "this page is about your words"; PageRank says "the rest of the site treats this page as important". A documentation index wants both, the tutorial everything links to should beat the changelog entry mentioning the same term once.</p>
 <p>The index is persisted to <code>~/.cedron/browser/index.txt</code> and survives between sessions, which is the whole reason a crawled corpus beats a search API: the crawling is paid for once.</p>
 <hr/>
 </section><section><h2 id="the-tools-an-agent-gets">The tools an agent gets</h2>
@@ -227,7 +227,7 @@ browser.rs  a browser held open, and the actions on it</code></pre></div>
 </tr>
 <tr>
 <td><code>site_search</code></td>
-<td>search the pages <code>crawl</code> has read — <strong>not</strong> the open web</td>
+<td>search the pages <code>crawl</code> has read · <strong>not</strong> the open web</td>
 </tr>
 <tr>
 <td><code>browse_open</code></td>
@@ -272,7 +272,7 @@ browser.rs  a browser held open, and the actions on it</code></pre></div>
 </tr>
 <tr>
 <td><strong>Visual</strong></td>
-<td>the <strong>web</strong> tab — read / crawl / search, install, watch toggle</td>
+<td>the <strong>web</strong> tab · read / crawl / search, install, watch toggle</td>
 </tr>
 <tr>
 <td><strong>Terminal / TUI</strong></td>
@@ -304,7 +304,7 @@ CEDRON_BROWSER_BINARY    an already-provisioned browser to use instead</code></p
 <p><code>CEDRON_BROWSER_BINARY</code> is for a host that has placed an automation build somewhere itself. It is not a way to point Cedron Lab at your everyday Chrome; see above for why that would be a bad idea.</p>
 <hr/>
 </section><section><h2 id="transport">Transport</h2>
-<p><code>std</code> has no TLS, and hand-writing TLS 1.3 is security-critical cryptography where a subtle error means silent interception. So the socket belongs to the system <code>curl</code> — the same shell-out Cedron Lab already uses to reach <code>claude</code> and <code>ollama</code>, and exactly what the no-default-features build calls itself: shell-out backends only. Everything above the socket is <code>std</code>.</p>
+<p><code>std</code> has no TLS, and hand-writing TLS 1.3 is security-critical cryptography where a subtle error means silent interception. So the socket belongs to the system <code>curl</code> · the same shell-out Cedron Lab already uses to reach <code>claude</code> and <code>ollama</code>, and exactly what the no-default-features build calls itself: shell-out backends only. Everything above the socket is <code>std</code>.</p>
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-cedron-lab-bootstrap.html"><small>Previous</small>Bootstrap</a><a href="wiki-cedron-lab-bundle.html"><small>Next</small>Bundles</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/BROWSER.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>

@@ -13,4 +13,4 @@
                 ((starts? "docs/") "Preview the rendered page and follow its links")
                 ((starts? "tests/") "Run the changed test and its neighboring cases")
                 (else "Assign a reviewer and identify a test"))))
-        (if task (string-append "- [ ] " task " — " path) #f)))))
+        (if task (string-append "- [ ] " task " · " path) #f)))))

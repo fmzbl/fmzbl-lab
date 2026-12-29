@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Differentiable tensors in Cedron · FMZBL Lab wiki</title>
-<meta name="description" content="Differentiable tensors in Cedron — FMZBL Lab wiki reference.">
+<meta name="description" content="Differentiable tensors in Cedron · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-tensor.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -61,17 +61,17 @@
 <section><h2 id="current-implementation-and-planned-layers">Current implementation and planned layers</h2>
 <p>The crate currently implements the first two layers only:</p>
 <ol type="1">
-<li><strong>Tensor value</strong> — dense shape plus <code>f32</code> values. No graph and no model.</li>
-<li><strong>Backend contract</strong> — allocation, readback, elementwise add/multiply, and matrix multiplication. The dependency-free CPU backend defines their meaning.</li>
+<li><strong>Tensor value</strong> · dense shape plus <code>f32</code> values. No graph and no model.</li>
+<li><strong>Backend contract</strong> · allocation, readback, elementwise add/multiply, and matrix multiplication. The dependency-free CPU backend defines their meaning.</li>
 </ol>
 <p>The following are design direction, not APIs available in <code>cedron-tensor</code> yet:</p>
 <ol start="3" type="1">
-<li><strong>Operations</strong> — reductions, broadexecuting, and neural operations composed from the base where practical.</li>
-<li><strong>Gradient tape</strong> — reverse-mode differentiation.</li>
-<li><strong>Parameters and optimizer</strong> — named tensors and optimizers.</li>
-<li><strong>Model</strong> — embedding, normalization, attention, and feed-forward layers.</li>
-<li><strong>Cedron crossing</strong> — explicit host capabilities for bounded data, training, evaluation, and checkpoints.</li>
-<li><strong>Accelerator</strong> — another backend behind the same contract.</li>
+<li><strong>Operations</strong> · reductions, broadexecuting, and neural operations composed from the base where practical.</li>
+<li><strong>Gradient tape</strong> · reverse-mode differentiation.</li>
+<li><strong>Parameters and optimizer</strong> · named tensors and optimizers.</li>
+<li><strong>Model</strong> · embedding, normalization, attention, and feed-forward layers.</li>
+<li><strong>Cedron crossing</strong> · explicit host capabilities for bounded data, training, evaluation, and checkpoints.</li>
+<li><strong>Accelerator</strong> · another backend behind the same contract.</li>
 </ol>
 <p>Add each layer only when it has a useful, testable role. Keep an operation as composition until profiling shows that a dedicated kernel matters.</p>
 <p>For example, the current CPU backend can multiply two matrices:</p>

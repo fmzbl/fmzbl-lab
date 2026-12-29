@@ -1,4 +1,4 @@
-//! cedron-lite — reusable browser-side agent workspace primitives.
+//! cedron-lite · reusable browser-side agent workspace primitives.
 //!
 //! Canonical source: cedron-lab/cedron-lite/src/index.js. The static site syncs a
 //! copy to fmzbl-studio/assets/play/cedron-lite.js (see sync-site.sh).
@@ -825,11 +825,11 @@ export function createAgentSession({
     }
     if (report.productIdeas.length) {
       lines.push('## Product ideas', '')
-      for (const item of report.productIdeas) lines.push(`- **${item.title || 'Idea'}** — ${item.idea}`, '')
+      for (const item of report.productIdeas) lines.push(`- **${item.title || 'Idea'}** · ${item.idea}`, '')
     }
     if (report.nextBuilds.length) {
       lines.push('## Next builds', '')
-      for (const item of report.nextBuilds) lines.push(`- **${item.title || 'Build'}** — ${item.why}`, '')
+      for (const item of report.nextBuilds) lines.push(`- **${item.title || 'Build'}** · ${item.why}`, '')
     }
     return lines.join('\n').trim() + '\n'
   }

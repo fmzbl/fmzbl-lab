@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cedron configuration: cedron.cedr and config.cedr · FMZBL Lab wiki</title>
-<meta name="description" content="Cedron configuration: cedron.cedr and config.cedr — FMZBL Lab wiki reference.">
+<meta name="description" content="Cedron configuration: cedron.cedr and config.cedr · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-config-script.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -236,7 +236,7 @@
 cedron-lab config init             # create $CEDRON_HOME/cedron.cedr if absent
 cedron check FILE.cedr  # parse/compile, typecheck embedded Cedron; no forms run</code></pre></div>
 <p><code>cedron-lab config scripts</code> reports what startup would load: each discovered file is parsed and compiled for the report, and a missing project file shows <code>none</code> or <code>missing</code>; the command does not execute the listed scripts beyond the normal startup loading every ordinary command performs.</p>
-<p>Which surfaces load configuration scripts: every command dispatched through the main Cedron Lab worker after <code>cedron_core::config::load</code> and credential loading — terminal/REPL/TUI, <code>cedron-lab visual</code>, <code>cedron-lab config</code>, <code>cedron-lab bundle</code>/<code>cedron-lab scheduler</code>, <code>cedron-lab ai</code>, <code>cedron-lab app</code>, <code>cedron</code> and the other ordinary CLI commands. The early special paths <code>cedron-lab bootstrap</code>, <code>cedron-lab plugin</code> (plugin administration), <code>cedron-lab telegram</code> and <code>cedron-lab plane</code> return before that startup path and do not load configuration scripts. <code>cedron run</code>/<code>eval</code> runs with an explicit capability set as described below.</p>
+<p>Which surfaces load configuration scripts: every command dispatched through the main Cedron Lab worker after <code>cedron_core::config::load</code> and credential loading · terminal/REPL/TUI, <code>cedron-lab visual</code>, <code>cedron-lab config</code>, <code>cedron-lab bundle</code>/<code>cedron-lab scheduler</code>, <code>cedron-lab ai</code>, <code>cedron-lab app</code>, <code>cedron</code> and the other ordinary CLI commands. The early special paths <code>cedron-lab bootstrap</code>, <code>cedron-lab plugin</code> (plugin administration), <code>cedron-lab telegram</code> and <code>cedron-lab plane</code> return before that startup path and do not load configuration scripts. <code>cedron run</code>/<code>eval</code> runs with an explicit capability set as described below.</p>
 </section><section><h2 id="standalone-script-command">Standalone script command</h2>
 <p>The general Cedron host is also available without a plugin manifest or a configuration file:</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron check cedron/examples/invoice.cedr

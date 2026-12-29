@@ -22,7 +22,7 @@
     'observe': 'reads workspace/window state',
     'propose': 'can queue operator-approved proposals'
   };
-  const CAPABILITY_FALLBACK = 'declared capability — review in host docs';
+  const CAPABILITY_FALLBACK = 'declared capability · review in host docs';
 
   const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
   const MAX_FILE_ROWS = 200;
@@ -520,7 +520,7 @@
             let target = normalized;
             if (!target.endsWith('.cedr') && recMap.has(target + '.cedr')) target += '.cedr';
             if (recMap.has(target)) {
-              d.targetText = 'file ' + target + ' — present in the loaded bundle';
+              d.targetText = 'file ' + target + ' · present in the loaded bundle';
             } else {
               d.status = 'warn';
               d.statusLabel = 'Not in bundle';
@@ -558,9 +558,9 @@
         } else if (isStd) {
           d.status = 'embedded';
           d.statusLabel = 'Embedded std';
-          d.targetText = 'embedded standard module — no local file needed';
+          d.targetText = 'embedded standard module · no local file needed';
         } else if (recMap.has(target)) {
-          d.targetText = prefix + 'resolves to ' + target + ' — present in the loaded bundle';
+          d.targetText = prefix + 'resolves to ' + target + ' · present in the loaded bundle';
         } else {
           d.status = 'warn';
           d.statusLabel = 'Not in bundle';
@@ -842,13 +842,13 @@
     const manifestCard = card('Manifest summary', manifest.found ? 'Entry manifest' : 'Not found',
       h('dl', { class: 'kv' },
         kv('Name', manifest.found ? (manifest.name || 'Not declared') : 'Not available'),
-        kv('Version', manifest.version !== null ? manifest.version : (manifest.found ? '0.1.0 (assumed; not declared)' : '—')),
-        kv('API', manifest.api ? manifest.api : (manifest.found ? '1 (default)' : '—')),
+        kv('Version', manifest.version !== null ? manifest.version : (manifest.found ? '0.1.0 (assumed; not declared)' : 'N/A')),
+        kv('API', manifest.api ? manifest.api : (manifest.found ? '1 (default)' : 'N/A')),
         kv('Package', model.modeLabel + ' · ' + records.length + (records.length === 1 ? ' file' : ' files')),
         kv('Entry', entry ? entry.path : 'Not found'),
         kv('Entry syntax', model.entrySyntaxLabel),
-        kv('Manifest clauses', manifest.found ? String(manifest.clauseCount) : '—'),
-        kv('Other top-level forms', manifest.otherTop.length ? manifest.otherTop.map(t => t.name + ' ×' + t.count).join(', ') : (manifest.found ? 'None' : '—'))));
+        kv('Manifest clauses', manifest.found ? String(manifest.clauseCount) : 'N/A'),
+        kv('Other top-level forms', manifest.otherTop.length ? manifest.otherTop.map(t => t.name + ' ×' + t.count).join(', ') : (manifest.found ? 'None' : 'N/A'))));
     if (manifestIssues.length) manifestCard.appendChild(issueList(manifestIssues));
     frag.appendChild(manifestCard);
 

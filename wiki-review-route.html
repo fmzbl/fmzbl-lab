@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turn a diff into a review plan · FMZBL Lab wiki</title>
-<meta name="description" content="Turn a diff into a review plan — FMZBL Lab wiki reference.">
+<meta name="description" content="Turn a diff into a review plan · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-review-route.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -73,7 +73,7 @@ cedron-lab plugin try my-review.cedr run release/invoice-batch.cedr</code></pre>
 cedron-lab plugin try review-route.cedr run release/invoice-batch.cedr</code></pre></div>
 <p>Expect the following output.</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>review-route ok
-- [ ] Verify the release checklist and rollback plan — release/invoice-batch.cedr</code></pre></div>
+- [ ] Verify the release checklist and rollback plan · release/invoice-batch.cedr</code></pre></div>
 <p>The separator in the task line is an em dash typed by the plugin itself. That punctuation appears on a few pages where the output is quoted literally; the prose around it avoids the character.</p>
 </section><section><h2 id="read-the-rule">Read the rule</h2>
 <p><a download="" href="assets/guides/review-route.cedr">Download review-route.cedr</a></p>
@@ -92,7 +92,7 @@ cedron-lab plugin try review-route.cedr run release/invoice-batch.cedr</code></p
                 ((starts? "docs/") "Preview the rendered page and follow its links")
                 ((starts? "tests/") "Run the changed test and its neighboring cases")
                 (else "Assign a reviewer and identify a test"))))
-        (if task (string-append "- [ ] " task " — " path) #f)))))</code></pre></div>
+        (if task (string-append "- [ ] " task " · " path) #f)))))</code></pre></div>
 <p>The outer <code>let</code> defines a small prefix checker. It compares the lengths first so a one-character path is safe to test. The first matching branch wins. The last branch asks for a human decision on unfamiliar files. Only blank lines disappear.</p>
 </section><section><h2 id="connect-it-to-git">Connect it to Git</h2>
 <p>Check the project registry with <code>cedron-lab plugin list</code>. If another plugin already uses this name, try this in a fresh project. Install from the repository root where you want to run the command.</p>

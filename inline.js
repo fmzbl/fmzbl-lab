@@ -114,7 +114,7 @@ docs/release-notes.md</textarea></label>
                    (string=? prefix (substring path 0 n)))
               ${JSON.stringify(t)}
               "Assign a reviewer")
-          " — " path)))`
+          " · " path)))`
     code.textContent=`(plugin "my-review"
   (version "0.1.0")
   (hook run (path)

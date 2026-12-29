@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cedron Lab Graphics core and Cedron bindings · FMZBL Lab wiki</title>
-<meta name="description" content="Cedron Lab Graphics core and Cedron bindings — FMZBL Lab wiki reference.">
+<meta name="description" content="Cedron Lab Graphics core and Cedron bindings · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-graphics.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -430,7 +430,7 @@ let program = Program::with_runtime(source, &amp;runtime)?;</code></pre></div>
 </ul>
 </section><section><h2 id="renderers-and-backends">Renderers and backends</h2>
 <ul>
-<li><strong>SVG</strong> (<code>render_svg</code>): full scene model — custom paths and shapes with fills/strokes/dashes/fill rules, linear/radial gradients with spread modes, pattern fills, opacity, all 16 blend modes via <code>mix-blend-mode</code>, affine transforms, clip paths, masks (alpha/luminance/invert), drop-shadow/blur/glow filters, text with family/size/weight/style/spacing/alignment/baseline and multi-line <code>&lt;tspan&gt;</code> output, inline RGBA images encoded as PNG data URIs, and nested groups. All text/attributes are XML-escaped.</li>
+<li><strong>SVG</strong> (<code>render_svg</code>): full scene model · custom paths and shapes with fills/strokes/dashes/fill rules, linear/radial gradients with spread modes, pattern fills, opacity, all 16 blend modes via <code>mix-blend-mode</code>, affine transforms, clip paths, masks (alpha/luminance/invert), drop-shadow/blur/glow filters, text with family/size/weight/style/spacing/alignment/baseline and multi-line <code>&lt;tspan&gt;</code> output, inline RGBA images encoded as PNG data URIs, and nested groups. All text/attributes are XML-escaped.</li>
 <li><strong>HTML</strong> (<code>render_html</code>): escaped <code>&lt;!doctype html&gt;</code> wrapper around the SVG with optional title and validated <code>extra_css</code>.</li>
 <li><strong>Software PNG/PPM</strong> (<code>render_rgba</code>/<code>render_png</code>/<code>render_ppm</code>): pure-std, deterministic rasterizer for custom paths (fill rules), shapes, solid and linear/radial gradient paints, pattern fills, strokes (distance-based, caps/joins approximated), groups/transforms/opacity/blend modes, clips, inline images with fill/contain/cover nearest sampling, and background. Text is approximated with glyph-cell rectangles; masks are treated as clips and filters are skipped with a warning in <code>RasterImage::warnings</code>. Canvas/PNG limits: <code>MAX_RASTER_DIMENSION = 4096</code>.</li>
 </ul>

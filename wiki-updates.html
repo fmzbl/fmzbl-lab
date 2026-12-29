@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cedron Lab updates and releases · FMZBL Lab wiki</title>
-<meta name="description" content="Cedron Lab updates and releases — FMZBL Lab wiki reference.">
+<meta name="description" content="Cedron Lab updates and releases · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-updates.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -217,7 +217,7 @@ cedron-lab update channel stable|prerelease</code></pre></div>
 <li><code>prerelease</code>: <code>https://api.github.com/repos/fmzbl-studio/cedron-lab/releases?per_page=30</code></li>
 </ul>
 <p>The parser accepts a single GitHub release object, an array of release objects, or <code>{"releases":[...]}</code>. Fields used: <code>tag_name</code> (may start with <code>v</code>), <code>prerelease</code>, <code>draft</code>, <code>html_url</code>, <code>body</code>, <code>published_at</code>, and <code>assets[]</code> with <code>name</code>, <code>browser_download_url</code> and optional <code>size</code>. Draft releases are ignored. Tags must be valid SemVer (<code>major.minor.patch[-prerelease][+build]</code>); comparison delegates to <code>cedron::version::Version</code>. The <code>prerelease</code> channel also admits tags with a SemVer pre-release suffix.</p>
-<p>Assets are <strong>raw binaries</strong>, not archives — no external unpacker or archive crate is used:</p>
+<p>Assets are <strong>raw binaries</strong>, not archives, no external unpacker or archive crate is used:</p>
 <ul>
 <li>Binary asset: <code>cedron-&lt;version&gt;-&lt;target&gt;</code> (Windows: <code>cedron-&lt;version&gt;-&lt;target&gt;.exe</code>).</li>
 <li>Checksum asset: <code>&lt;binary asset&gt;.sha256</code>, containing either a bare 64-hex SHA-256 digest or <code>sha256sum</code>/BSD-style lines naming the asset (for example <code>&lt;hex&gt;  cedron-0.1.0-x86_64-unknown-linux-gnu</code>). Multiple lines are allowed if one names the asset.</li>
@@ -280,7 +280,7 @@ cedron-lab update channel stable|prerelease</code></pre></div>
 <ol type="1">
 <li>Refuse immediately if <code>CEDRON_TEST_SANDBOX</code> is set (CLI never overrides it).</li>
 <li>Fetch the release feed and choose the current target's asset and <code>.sha256</code>; reject missing assets/checksums, non-HTTP URLs, oversize metadata and oversize downloads.</li>
-<li>Download the checksum and binary with size bounds and the configured timeout (bounded overall, not only per read), compute SHA-256 with a std-only FIPS 180-4 implementation in <code>cedron-update</code>, and compare digests in constant time. A mismatch — including a truncated or partial download — rejects it; nothing is written to the installation path and no temp file is left behind. Each request is bounded by <code>CEDRON_UPDATE_TIMEOUT_S</code>; an offline network error is silent at startup and recorded in state for the failure backoff.</li>
+<li>Download the checksum and binary with size bounds and the configured timeout (bounded overall, not only per read), compute SHA-256 with a std-only FIPS 180-4 implementation in <code>cedron-update</code>, and compare digests in constant time. A mismatch · including a truncated or partial download · rejects it; nothing is written to the installation path and no temp file is left behind. Each request is bounded by <code>CEDRON_UPDATE_TIMEOUT_S</code>; an offline network error is silent at startup and recorded in state for the failure backoff.</li>
 <li>Stage the binary in a private <code>0600</code> temp file beside the target, set the executable permissions (preserving the existing mode's executable bits on Unix, default <code>0755</code>), sync it, and run <code>&lt;staged&gt; --version</code> with a timeout. The command must succeed, identify Cedron Lab, and report the release's expected version. A failed smoke test or timeout removes the temp file and leaves the old binary untouched.</li>
 <li>Copy the old binary to <code>&lt;path&gt;.previous</code> (via temp + rename), then atomically rename the staged binary over the target. If the rename fails, the temp file is removed and the old binary remains. Record the from/to version, asset, checksum and timestamp in <code>history</code>.</li>
 <li>Rollback smoke-tests <code>.previous</code>, stages a copy beside the target, swaps it in with rename, keeps the replaced binary as the new <code>.previous</code>, and records the rollback in history. Rollback of a failed startup is possible whenever <code>.previous</code> exists.</li>

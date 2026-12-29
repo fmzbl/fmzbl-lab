@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Detached runs · FMZBL Lab wiki</title>
-<meta name="description" content="Detached runs — FMZBL Lab wiki reference.">
+<meta name="description" content="Detached runs · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-runs.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -64,7 +64,7 @@
 /background off</code></pre></div>
 <p>Without <code>on</code> or <code>off</code>, <code>/background</code> toggles the setting. In Visual, select <strong>background</strong> beside the run button on the Runs tab. From a shell, start a program directly:</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab processes run '(? "the long task")'</code></pre></div>
-<p>The shell command prints the run ID. A run started from <code>/background</code> or Visual also appears in the Runs view. Cedron Lab adopts live detached runs from the registry when reopened, so they can be followed there and from the Processes tab. Lists and detail views show a readable label — the name you gave the run, the source filename or first meaningful line, the command/program summary, the workspace, status, age and model where applicable — rather than only an ID or PID. Renaming persists in the run record and process registry, and leaving the name empty restores the automatic label.</p>
+<p>The shell command prints the run ID. A run started from <code>/background</code> or Visual also appears in the Runs view. Cedron Lab adopts live detached runs from the registry when reopened, so they can be followed there and from the Processes tab. Lists and detail views show a readable label, the name you gave the run, the source filename or first meaningful line, the command/program summary, the workspace, status, age and model where applicable, rather than only an ID or PID. Renaming persists in the run record and process registry, and leaving the name empty restores the automatic label.</p>
 <p><code>config.cedr</code> settings beside the program apply to detached runs, including resume. See <a href="wiki-settings.html#program-run-configuration-configcedr">Program run configuration</a>.</p>
 </section><section><h2 id="list-and-control-runs">List and control runs</h2>
 <table>

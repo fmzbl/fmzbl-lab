@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Project · FMZBL Lab wiki</title>
-<meta name="description" content="The Project — FMZBL Lab wiki reference.">
+<meta name="description" content="The Project · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-project.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -57,7 +57,7 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
 <article><h1 id="the-project">The Project</h1>
-<p class="lead">A <strong>Project</strong> is a sandbox that holds Directors. A <strong>Director</strong> is a workspace of workers — itself, its managers, its workers — and every one of them is a Cedron program you can read. A <strong>playbook</strong> is a Cedron program that changes any of it. A <strong>rule</strong> is a standing instruction every worker in the project reads. A <strong>watcher</strong> makes a worker permanent. The <strong>history</strong> remembers what happened, and folding it is how the shape of the system becomes visible. <strong>Scheduler</strong> is the lead of the portfolio: you say what should be true and it writes the playbook.</p>
+<p class="lead">A <strong>Project</strong> is a sandbox that holds Directors. A <strong>Director</strong> is a workspace of workers · itself, its managers, its workers, and every one of them is a Cedron program you can read. A <strong>playbook</strong> is a Cedron program that changes any of it. A <strong>rule</strong> is a standing instruction every worker in the project reads. A <strong>watcher</strong> makes a worker permanent. The <strong>history</strong> remembers what happened, and folding it is how the shape of the system becomes visible. <strong>Scheduler</strong> is the lead of the portfolio: you say what should be true and it writes the playbook.</p>
 <p>Three front ends share one model (<code>cedron-project</code>): the Project section of the visual Director workspace, <code>cedron-lab bundle …</code> in a shell, and <code>/bundle …</code> in the terminal app. A playbook planned in a shell is byte-for-byte the playbook a window would plan.</p>
 <section><h2 id="the-layers">The layers</h2>
 <table>
@@ -154,7 +154,7 @@ Bring me one report with evidence, blockers and a release recommendation.</code>
 └───────────────┴──────────────┴───────────────────┴───────────────────┘</code></pre></div>
 <ul>
 <li><p><strong>Scheduler</strong> is the main interface of the whole system and is always there. It has a <strong>Conversation</strong> panel for your chat and a separate <strong>Project messages</strong> panel for incoming reports, execution receipts and scheduled results. Wide views show them side by side; narrow views put Project messages above Conversation, with the shared input below both, or use tabs when short. Each transcript scrolls independently and both share the one message box below. In <strong>Director reports</strong>, choose <strong>Reply in main input</strong> to direct your next message to a report; <strong>Cancel reply</strong> returns to ordinary chat without losing your draft. The split is saved with the messages and also appears on Home. Use <strong>⇱</strong> on <strong>Conversation</strong> (or right-click its header and choose <strong>Give it a window of its own</strong>) to move the conversation and its message input together. This works on Home, in Portfolio, and in Director chat; closing that window returns the whole conversation, with its draft and caret intact. The transcript/input divider remains resizable. Project messages can also move independently. Background updates and notification layout changes preserve the draft's keyboard focus, caret and selection; selecting another field still transfers focus normally. Ask it to investigate or carry out work; it uses tools across portfolios and proposes effects for acceptance with Apply. Auto-accept effects applies eligible non-destructive plans automatically, including a proposal already waiting when the setting is on. Stopped work, destructive plans and revisions explicitly requested for review remain held. Resuming a portfolio waits for earlier accepted effects to dispatch and keeps their results visible. The model is the one Cedron Lab is configured with, changeable in the panel's header, and the conversation is kept in <code>scheduler.jsonl</code>. Background answers and proposed effects remain on disk until a window collects them. Collection is exclusive across windows and the worker supervisor, so reopening cannot submit the same proposal twice or mistake a collected answer for a crashed worker. Turns and accepted casts keep the selected catalogue even when their working directory contains another project's Bundle. An open Director's workspace lock does not block a proposal: accepted effects go to that workspace's inbox for its owner to apply. Closed workspaces accept the supported effects through the background host. Execution receipts distinguish queued work from applied work.</p></li>
-<li><p><strong>Chain</strong> is always there too: what is under the rung you are on — portfolios, then projects, then Directors, then agents, then that agent's turns. One row shape everywhere: an icon for the kind of thing, its name, what it holds, and chips for <em>open</em>, <em>active</em>, <em>working</em>, <em>permanent</em>. Names, details and status badges wrap on separate lines in narrow panels. Click the row to navigate; right-click gives the other actions (open a Director's workspace, make a project active, dissolve one).</p></li>
+<li><p><strong>Chain</strong> is always there too: what is under the rung you are on · portfolios, then projects, then Directors, then agents, then that agent's turns. One row shape everywhere: an icon for the kind of thing, its name, what it holds, and chips for <em>open</em>, <em>active</em>, <em>working</em>, <em>permanent</em>. Names, details and status badges wrap on separate lines in narrow panels. Click the row to navigate; right-click gives the other actions (open a Director's workspace, make a project active, dissolve one).</p></li>
 <li><p><strong>Map</strong> opens as a hierarchy: portfolios contain projects, projects contain Directors, and Directors contain their managers and worker agents. Parent cards connect to their own children; sibling branches occupy separate bands. Rules appear under the project they govern. <strong>Expand Map</strong> fills the portfolio area; <strong>Return to panels</strong> restores the surrounding workspace.</p>
 <p>Teams start collapsed so the overview stays readable. Cards show how many projects, Directors or agents they contain. Use <strong>+ / −</strong> to expand or collapse a branch. Select a card for its actions; double-click to open its isolated output. Breadcrumbs above the diagram let you return to any ancestor. Opening Map from a selected item reveals that item and its ancestry. <strong>Inside</strong> scopes the diagram to a branch, <strong>Up</strong> goes to its parent, and <strong>Overview</strong> returns to the whole hierarchy with teams collapsed. Search finds hidden descendants too. A status filter opens the paths to matching agents, without changing the folds saved for the unfiltered view.</p>
 <p>Wide panels show a branching diagram. Narrow panels automatically use an indented outline with the same parent-child connections and readable names. Drag the diagram to pan and scroll to zoom; in the outline, scroll moves through the hierarchy. <strong>Fit</strong> shows the current branch. <strong>Configure</strong> controls summaries, the grid, the navigator and an optional outline at any size. Up to eight named views save folds, scope and navigation settings. Old flat rack layouts migrate to the hierarchy. Large graphs only paint visible cards, and running agents do not reorder sibling branches.</p>
@@ -165,11 +165,11 @@ Bring me one report with evidence, blockers and a release recommendation.</code>
 </ul>
 <p>Chat messages, Director and agent replies, Scheduler reports, Inbox threads and activity records display dates and times in the local machine's timezone. Saved instants remain unchanged; timezone and daylight-saving rules apply when displaying them. Older messages without a recorded timestamp say <strong>Time not recorded</strong>.</p>
 <ul>
-<li><strong>Rules</strong>, <strong>Memory</strong>, <strong>Playbooks</strong> and <strong>Bootstrap</strong> are a project's own instruments. They are off until you ask for them, and their switches explain why they are unavailable ("Rules belong to a project — open one") rather than doing nothing.</li>
+<li><strong>Rules</strong>, <strong>Memory</strong>, <strong>Playbooks</strong> and <strong>Bootstrap</strong> are a project's own instruments. They are off until you ask for them, and their switches explain why they are unavailable ("Rules belong to a project, open one") rather than doing nothing.</li>
 </ul>
-<p>The header states the chain in words — <code>Portfolios › Root › Zone › Ledger</code> — and each step is a button back to that rung. Under it, the panel switches: the two permanent panels are not among them, because they are the place. Each rung remembers its own arrangement, so going down and coming back returns you to the shape you left.</p>
+<p>The header states the chain in words, <code>Portfolios › Root › Zone › Ledger</code> · and each step is a button back to that rung. Under it, the panel switches: the two permanent panels are not among them, because they are the place. Each rung remembers its own arrangement, so going down and coming back returns you to the shape you left.</p>
 <h3 id="total-control">Total control</h3>
-<p>Everything in the chain can be changed and everything can be removed — from the Portfolio's panels, from a playbook, or from a shell — and every removal asks first.</p>
+<p>Everything in the chain can be changed and everything can be removed, from the Portfolio's panels, from a playbook, or from a shell, and every removal asks first.</p>
 <table>
 <thead>
 <tr>
@@ -183,13 +183,13 @@ Bring me one report with evidence, blockers and a release recommendation.</code>
 <tr>
 <td>a portfolio</td>
 <td>right-click it → Dissolve</td>
-<td>—</td>
+<td>·</td>
 <td><code>cedron-lab bundle portfolio rm NAME --force</code></td>
 </tr>
 <tr>
 <td>a portfolio <em>and</em> its Directors</td>
 <td>the same, ticking <em>and unmake its Directors</em></td>
-<td>—</td>
+<td>·</td>
 <td><code>… --force --directors</code></td>
 </tr>
 <tr>
@@ -219,7 +219,7 @@ Bring me one report with evidence, blockers and a release recommendation.</code>
 <tr>
 <td>a playbook</td>
 <td>Playbooks → Delete</td>
-<td>—</td>
+<td>·</td>
 <td><code>cedron-lab bundle playbook rm NAME</code></td>
 </tr>
 <tr>
@@ -237,7 +237,7 @@ Bring me one report with evidence, blockers and a release recommendation.</code>
 </tbody>
 </table>
 <p>The root portfolio can be dissolved too. Its directory is the catalogue's own, so it is emptied rather than removed: every project in it goes and a bare <code>origin</code> is left, because something must be open.</p>
-<p>Dissolving a project or a portfolio <strong>keeps its Directors by default</strong>: their workspaces and their work stay, returned to <code>origin</code> in the first case and belonging to nothing in the second. Say <code>--directors</code> — or tick <em>and unmake its Directors with their workspaces</em> in the window's dialog, or write <code>(delete where)</code> in a playbook — and every Director in it is deleted too, agents, programs, conversation and history with it. That is the one removal here that cannot be undone by placing something back, so it is never the default and the names of the Directors it took are printed either way. A Director a window is holding open is refused <strong>before</strong> anything is removed, so a dissolve never leaves a world half-gone: either the whole of it goes, or none of it does. Stopping an agent stops it and can be resumed; erasing it cannot.</p>
+<p>Dissolving a project or a portfolio <strong>keeps its Directors by default</strong>: their workspaces and their work stay, returned to <code>origin</code> in the first case and belonging to nothing in the second. Say <code>--directors</code>, or tick <em>and unmake its Directors with their workspaces</em> in the window's dialog, or write <code>(delete where)</code> in a playbook · and every Director in it is deleted too, agents, programs, conversation and history with it. That is the one removal here that cannot be undone by placing something back, so it is never the default and the names of the Directors it took are printed either way. A Director a window is holding open is refused <strong>before</strong> anything is removed, so a dissolve never leaves a world half-gone: either the whole of it goes, or none of it does. Stopping an agent stops it and can be resumed; erasing it cannot.</p>
 <h3 id="generated-names">Generated names</h3>
 <p>New names describe the work: <strong>API Testing</strong>, <strong>Release Coordinator</strong>, or <strong>Deployment Monitor</strong>. Scheduler and managers are instructed to name creations by purpose. If a playbook omits a name, Cedron Lab derives a short name from the task or objective and adds a small identifier, without another model call. When no purpose is available it uses a plain role, such as <strong>Work area</strong> or <strong>Task worker</strong>. Explicit names and saved names remain intact; generated names can be used by later effects in the same plan.</p>
 <h3 id="choosing-models">Choosing models</h3>
@@ -250,8 +250,8 @@ Bring me one report with evidence, blockers and a release recommendation.</code>
 </ul>
 <p>Each change is a effect, so it lands in that Director's Activity and in the history even when the Director is closed.</p>
 <h3 id="more-than-one-portfolio">More than one portfolio</h3>
-<p>A portfolio holds projects the way a project holds Directors. Two portfolios share <strong>nothing</strong> — separate registries, projects, rules, memory and playbooks — and only Scheduler speaks to both. The first one is <code>root</code>: it is the root directory itself, so a Cedron Lab that predates portfolios has exactly one and nothing to migrate. Each later one gets its own directory and its own <code>origin</code>.</p>
-<p>A Director belongs to exactly one project, in exactly one portfolio, and reads that portfolio's rules and memory. Placing it somewhere removes it from everywhere else. Dissolving a portfolio deletes its projects but keeps its Directors: their workspaces and work remain, belonging to nothing until something places them — <code>cedron-lab bundle director rm DIRECTOR --force</code> takes a Director's workspace itself, and refuses while a window holds it open. <code>--directors</code> on the dissolve takes every one of them with it, refusing the whole dissolve if any single Director is open.</p>
+<p>A portfolio holds projects the way a project holds Directors. Two portfolios share <strong>nothing</strong> · separate registries, projects, rules, memory and playbooks · and only Scheduler speaks to both. The first one is <code>root</code>: it is the root directory itself, so a Cedron Lab that predates portfolios has exactly one and nothing to migrate. Each later one gets its own directory and its own <code>origin</code>.</p>
+<p>A Director belongs to exactly one project, in exactly one portfolio, and reads that portfolio's rules and memory. Placing it somewhere removes it from everywhere else. Dissolving a portfolio deletes its projects but keeps its Directors: their workspaces and work remain, belonging to nothing until something places them · <code>cedron-lab bundle director rm DIRECTOR --force</code> takes a Director's workspace itself, and refuses while a window holds it open. <code>--directors</code> on the dissolve takes every one of them with it, refusing the whole dissolve if any single Director is open.</p>
 <p>Because the root portfolio <em>is</em> the catalogue's directory, a project's folder and another portfolio's folder are siblings. Neither is allowed to take the other's name: a project named after a portfolio is given a suffixed id, and a portfolio named after a project likewise.</p>
 <div class="sample"><div class="bar">console<button type="button">Copy</button></div><pre class="console" tabindex="0"><code>$ cedron-lab bundle portfolios              every portfolio; the open one acts by default
 $ cedron-lab bundle portfolio new "Far Shore"
@@ -296,7 +296,7 @@ $ cedron-lab bundle --mv far-shore rules      act inside one without opening it<
 </tr>
 </tbody>
 </table>
-<p>Positions are four-dimensional (<code>cedron_project::simulation</code>): activity lifts a worker out of its Director's plane through <code>w</code>, and bonded projects pull together in <code>w</code> as well as in space. Drag to rotate; Alt-drag, Q/E or the <code>xw</code>/<code>yw</code> dials turn through the fourth dimension; Shift- or right-drag pans; scroll zooms; double-click flies to a body. Space pauses time, 0.5×–10× sets its speed, Fit (F) resets the camera, Names (L) toggles labels. Colours follow the Cedron Lab theme — a night sky on a dark theme, a pale chart on a light one — and only the projects' hues are its own. The art is SVG under <code>cedron-visual/assets/topology/</code>; the camera lives in <code>topology.json</code> beside the catalogue.</p>
+<p>Positions are four-dimensional (<code>cedron_project::simulation</code>): activity lifts a worker out of its Director's plane through <code>w</code>, and bonded projects pull together in <code>w</code> as well as in space. Drag to rotate; Alt-drag, Q/E or the <code>xw</code>/<code>yw</code> dials turn through the fourth dimension; Shift- or right-drag pans; scroll zooms; double-click flies to a body. Space pauses time, 0.5×–10× sets its speed, Fit (F) resets the camera, Names (L) toggles labels. Colours follow the Cedron Lab theme · a night sky on a dark theme, a pale chart on a light one, and only the projects' hues are its own. The art is SVG under <code>cedron-visual/assets/topology/</code>; the camera lives in <code>topology.json</code> beside the catalogue.</p>
 <p>The tools (keys 1–7) act on what you click, and each becomes a effect:</p>
 <table>
 <thead>
@@ -345,7 +345,7 @@ $ cedron-lab bundle --mv far-shore rules      act inside one without opening it<
 </tbody>
 </table>
 <h3 id="how-a-effect-reaches-an-agent">How a effect reaches an agent</h3>
-<p>The Portfolio never edits a Director's workspace behind its back. A effect for a Director open in this window runs in that Director's workspace immediately; a effect for a closed Director is left in its <code>project/inbox/</code> and that Director is opened in the background so it runs; founding a Director creates it, gives it its objective and opens it. Project and portfolio effects — rules, connections, memory, dissolution — are files, and apply at once. Everything appears in the Director's Activity and in the history.</p>
+<p>The Portfolio never edits a Director's workspace behind its back. A effect for a Director open in this window runs in that Director's workspace immediately; a effect for a closed Director is left in its <code>project/inbox/</code> and that Director is opened in the background so it runs; founding a Director creates it, gives it its objective and opens it. Project and portfolio effects, rules, connections, memory, dissolution · are files, and apply at once. Everything appears in the Director's Activity and in the history.</p>
 </section><section><h2 id="playbooks">Playbooks</h2>
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>(
   (constitution)
@@ -360,12 +360,12 @@ $ cedron-lab bundle --mv far-shore rules      act inside one without opening it<
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>((zone "Operations")
  (create-in "Operations" "Connector Review"
    "Check the proposed payload against the client contract and report missing fields."))</code></pre></div>
-<p>The framework is the Bundle — Zones, Units and their Associates, Directive, knowledge and Guidance — typed and always in scope; <a href="wiki-cedron-lab-bundle.html">BUNDLE.md</a> is its reference and covers keeping a Bundle in a repository.</p>
+<p>The framework is the Bundle, Zones, Units and their Associates, Directive, knowledge and Guidance · typed and always in scope; <a href="wiki-cedron-lab-bundle.html">BUNDLE.md</a> is its reference and covers keeping a Bundle in a repository.</p>
 <ul>
 <li><strong>A playbook fires no model.</strong> Every prompt in it must be a effect; anything else is refused. Planning is free, total and deterministic.</li>
 <li><strong>Planning is transactional.</strong> A playbook that fails anywhere applies nothing.</li>
-<li><strong>Effects converge on names.</strong> Convening a name that exists with the same task, or defining a rule with the same text, changes nothing; a different task or text is the change. ModelCall a playbook twice and you still have one Project — a playbook is a declaration, not a script. This is what makes an definition castable and a bootstrap safe to run on a timer.</li>
-<li><strong>Effects are typed, checked and shown before they happen.</strong> The whole playbook is type-checked first — a Rule where a Worker belongs is refused — and <code>cedron-lab bundle plan</code> and the consent panel in the window show the same list.</li>
+<li><strong>Effects converge on names.</strong> Convening a name that exists with the same task, or defining a rule with the same text, changes nothing; a different task or text is the change. ModelCall a playbook twice and you still have one Project, a playbook is a declaration, not a script. This is what makes an definition castable and a bootstrap safe to run on a timer.</li>
+<li><strong>Effects are typed, checked and shown before they happen.</strong> The whole playbook is type-checked first · a Rule where a Worker belongs is refused · and <code>cedron-lab bundle plan</code> and the consent panel in the window show the same list.</li>
 </ul>
 <p>The framework, in <code>(# bundle/…)</code> (see <a href="wiki-cedron-lab-bundle.html">BUNDLE.md</a> for the full framework):</p>
 <table>
@@ -386,7 +386,7 @@ $ cedron-lab bundle --mv far-shore rules      act inside one without opening it<
 </tr>
 <tr>
 <td><code>knowledge</code></td>
-<td><code>remember</code>, <code>note</code> — writing what an Zone knows</td>
+<td><code>remember</code>, <code>note</code> · writing what an Zone knows</td>
 </tr>
 <tr>
 <td><code>zones</code></td>
@@ -415,7 +415,7 @@ $ cedron-lab bundle --mv far-shore rules      act inside one without opening it<
 </tbody>
 </table>
 </section><section><h2 id="emergence-a-project-that-grows-its-own-directors">Emergence: a project that grows its own Directors</h2>
-<p>A project may hold a <code>bootstrap</code> — a playbook whose gates are counts over its own state, evaluated on a slow tick by every host that has it open:</p>
+<p>A project may hold a <code>bootstrap</code>, a playbook whose gates are counts over its own state, evaluated on a slow tick by every host that has it open:</p>
 <div class="sample"><div class="bar">ai<button type="button">Copy</button></div><pre class="ai" tabindex="0"><code>((# bundle/provisioning)
  (when-unitless "Steward" "Take stock of this project and report what it is for.")
  (when-crowded "12" "Coordinator" "Find the duplicated work and collapse it.")
@@ -479,23 +479,23 @@ cedron-lab bundle plan ./change.cedr --mv NAME --in ZONE --director UNIT
 cedron-lab bundle cast ./change.cedr --mv NAME --in ZONE --director UNIT --yes</code></pre></div>
 <p>The last command explicitly accepts that file's effects from the shell. Live window controls that request a visual confirmation retain that confirmation; the CLI's <code>--yes</code> and <code>--force</code> forms cover intentional acceptance and removal. <code>CEDRON_APP_WINDOW=PID</code> selects a particular runtime when several are open.</p>
 <p>For the tool-free playbook preview workflow, use <code>cedron-lab scheduler "..." --plan</code>. Proposed effects in either CLI mode are applied only with <code>--yes</code>.</p>
-<p>In preview mode, if the planner refuses what it wrote, it is shown <strong>every attempt so far</strong> — each playbook beside the exact refusal it earned — and asked again, six times by default (<code>CEDRON_SCHEDULER_ATTEMPTS</code>, capped at twelve). Showing only the newest refusal is how six attempts become one attempt made six times: from inside the fourth, the three identical failures before it never happened. A refused playbook changes nothing at all, so the ceiling protects the bill and nothing else.</p>
+<p>In preview mode, if the planner refuses what it wrote, it is shown <strong>every attempt so far</strong> · each playbook beside the exact refusal it earned, and asked again, six times by default (<code>CEDRON_SCHEDULER_ATTEMPTS</code>, capped at twelve). Showing only the newest refusal is how six attempts become one attempt made six times: from inside the fourth, the three identical failures before it never happened. A refused playbook changes nothing at all, so the ceiling protects the bill and nothing else.</p>
 <p>One model call gets its own time budget, <code>CEDRON_SCHEDULER_TIMEOUT_S</code>, defaulting to 900 seconds and falling back to <code>CEDRON_CHAT_TIMEOUT_S</code> when unset.</p>
 <p><strong>Scheduler works, and delegates when that is better.</strong> Every request is read in one of three ways:</p>
 <ul>
-<li><strong>Work</strong> (the default): Scheduler does it itself, as a full agent — reads and edits files, runs commands and tests, searches the web, operates the app — with an agent's budget: <code>CEDRON_SCHEDULER_STEPS</code> steps to start (200; the budget grows while the work advances), no per-turn command ration, and <code>CEDRON_SCHEDULER_WORK_TIMEOUT_S</code> for the whole turn (7200 seconds). It may still hand the work to a worker when it judges a worker clearly more accurate — long, parallel, or another Unit's domain — and says why in one line.</li>
+<li><strong>Work</strong> (the default): Scheduler does it itself, as a full agent · reads and edits files, runs commands and tests, searches the web, operates the app · with an agent's budget: <code>CEDRON_SCHEDULER_STEPS</code> steps to start (200; the budget grows while the work advances), no per-turn command ration, and <code>CEDRON_SCHEDULER_WORK_TIMEOUT_S</code> for the whole turn (7200 seconds). It may still hand the work to a worker when it judges a worker clearly more accurate, long, parallel, or another Unit's domain, and says why in one line.</li>
 <li><strong>Self only</strong>: told to do it itself ("do it yourself", "don't delegate", "hacelo vos mismo"), Scheduler carries it out personally and never delegates.</li>
-<li><strong>Delegate</strong>: asked to delegate ("delegate…", "have the steward…"), or the request is about the Bundle's workers (Units, Associates, stewards, effects, Bundles), or a worker's report arrives — Scheduler decides and charges workers, with its small fixed orchestrating budget, as before. The agent uses the standard Conductor context and token budgets and provider tool dialect.</li>
+<li><strong>Delegate</strong>: asked to delegate ("delegate…", "have the steward…"), or the request is about the Bundle's workers (Units, Associates, stewards, effects, Bundles), or a worker's report arrives, Scheduler decides and charges workers, with its small fixed orchestrating budget, as before. The agent uses the standard Conductor context and token budgets and provider tool dialect.</li>
 </ul>
 <p>A worker that exits before saving a result reports the executable, exit code and its diagnostic output. Exit 97 with “blocked in offline audit” identifies an audit stub: check <code>CEDRON_BIN</code> and <code>PATH</code> in the launching environment. Such a failure is not evidence that a model ran or that the requested work completed.</p>
 </section><section><h2 id="what-only-a-running-director-can-do">What only a running Director can do</h2>
-<p>Project state is files, so a shell changes it directly. Agents are processes: inviting, charging, binding, watching and resuming need a host runtime, which can be the editor or the headless project host. A terminal <strong>queues</strong> those effects in that Director's <code>project/inbox/</code> — or in the project's, for a Director that does not exist yet — and says so. The next host applies them on its next poll. Nothing is lost and nothing is reported as done that has not happened: <code>cedron-lab bundle cast</code> prints <code>✔</code> for applied and <code>⋯</code> for queued.</p>
+<p>Project state is files, so a shell changes it directly. Agents are processes: inviting, charging, binding, watching and resuming need a host runtime, which can be the editor or the headless project host. A terminal <strong>queues</strong> those effects in that Director's <code>project/inbox/</code>, or in the project's, for a Director that does not exist yet, and says so. The next host applies them on its next poll. Nothing is lost and nothing is reported as done that has not happened: <code>cedron-lab bundle cast</code> prints <code>✔</code> for applied and <code>⋯</code> for queued.</p>
 </section><section><h2 id="running-in-the-background">Running in the background</h2>
 <p>A project used to live only while somebody was looking at it: close every window and executings sit undelivered, a bootstrap grows nothing, and the work resumes whenever a person next opens the window that was implicitly hosting it.</p>
 <div class="sample"><div class="bar">console<button type="button">Copy</button></div><pre class="console" tabindex="0"><code>$ cedron-lab bundle run
 $ cedron-lab bundle run --in sandbox --every 30
 $ cedron-lab bundle run --once            # one pass, here, printed</code></pre></div>
-<p>A <strong>background host</strong> is a process whose whole job is to be that host. It draws nothing. Every pass it walks every project of every portfolio — or the one <code>--in</code>/<code>--mv</code> names — drains each inbox, applies every effect that is the Project's own, and lets each bootstrap think on the same slow tick a window uses. It registers itself like any other detached run, so it outlives the shell that started it:</p>
+<p>A <strong>background host</strong> is a process whose whole job is to be that host. It draws nothing. Every pass it walks every project of every portfolio, or the one <code>--in</code>/<code>--mv</code> names · drains each inbox, applies every effect that is the Project's own, and lets each bootstrap think on the same slow tick a window uses. It registers itself like any other detached run, so it outlives the shell that started it:</p>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>cedron-lab bundle run [--in U] [--mv M] [--every S]   start one
 cedron-lab bundle run --once                          do a single pass here instead
 cedron-lab bundle hosts                               what is hosting
@@ -503,7 +503,7 @@ cedron-lab bundle stop                                end it
 cedron-lab processes log &lt;id&gt;                           every effect it has applied</code></pre></div>
 <p>In the window it is a tickbox. <strong>Portfolio → Detail → Host → "Runs in the background"</strong>, on a project or on the whole portfolio: ticking it starts the same detached process, which then appears in the <strong>Actions</strong> tab as a job whose log is every effect it has applied. A project already covered by a broader host shows the box ticked and disabled, naming the host that is keeping it running, because the row that started a host is the only one that offers to end it.</p>
 <p>One host per scope, held by an advisory lock and a check against the running processes: two hosts over the same project are refused by name rather than doubling every bootstrap, and two over different projects are none of each other's business.</p>
-<p><strong>Founding works with nothing open.</strong> A Director is a workspace on disk before it is a process, so a background host writes the same workspace a window writes and leaves the Director's first objective in its own inbox. The Director exists, belongs to its project, and is listed by <code>cedron-lab bundle directors</code> — closed, with its objective waiting.</p>
+<p><strong>Founding works with nothing open.</strong> A Director is a workspace on disk before it is a process, so a background host writes the same workspace a window writes and leaves the Director's first objective in its own inbox. The Director exists, belongs to its project, and is listed by <code>cedron-lab bundle directors</code>, closed, with its objective waiting.</p>
 <p><strong>Charged work runs too.</strong> For a closed Director, the host applies invitations, charges, bindings, watches and accepted resumes under the workspace lock. It then runs queued turns with the full Conductor tool loop, writing completion status, session history and tool traces. A workspace held by an editor remains that editor's to drive; its effects are queued for the owning runtime. Periodic watcher scheduling still belongs to the runtime holding the worker.</p>
 <p>Director workspaces keep messages, control receipts and orchestration history in append-only <code>history/*.jsonl</code> files. The version 2 <code>workspace.json</code> commits the exact byte lengths and record counts alongside current agent state, so a small command does not rewrite the entire archive or stall the Portfolio window. Existing version 1 workspaces migrate on opening; interrupted appends are ignored beyond the committed lengths. Keep the history directory with the workspace when copying or backing it up. Older visual builds cannot open version 2 workspaces; both Cedron Lab worktrees support the new format.</p>
 </section><section><h2 id="commands">Commands</h2>
@@ -527,11 +527,11 @@ cedron-lab scheduler "what you need" [--plan] [--yes]</code></pre></div>
 cedron-lab bundle import ~/code/loki      cast a project into a world here</code></pre></div>
 <p><code>export</code> writes two things into the directory:</p>
 <ul>
-<li><strong><code>portfolio.cedr</code> — the program, the source.</strong> Every project of the portfolio as the Cedron that would rebuild it: the projects, their rules, their connections, their Directors, each Director's household — workers, watchers, links — and each project's bootstrap as a comment. Readable, diffable, castable anywhere.</li>
-<li><strong><code>projects/</code> — the memory.</strong> One folder per project carrying its history, playbooks, casts, rules and bootstrap: the files a executing cannot speak.</li>
+<li><strong><code>portfolio.cedr</code> · the program, the source.</strong> Every project of the portfolio as the Cedron that would rebuild it: the projects, their rules, their connections, their Directors, each Director's household, workers, watchers, links · and each project's bootstrap as a comment. Readable, diffable, castable anywhere.</li>
+<li><strong><code>projects/</code> · the memory.</strong> One folder per project carrying its history, playbooks, casts, rules and bootstrap: the files a executing cannot speak.</li>
 </ul>
-<p>Both are plain files a repository versions; nothing needs Cedron Lab to read them. <code>import</code> casts the program into the catalogue of this store — projects are created, rules defined, Directors founded with their households — and lays the carried memory back over what the executing built. Founding is files, so a Director arrives whole; only its <em>turns</em> are left for the first window that opens it, and its first objective waits in its own inbox.</p>
-<p>Every effect converges on ids and names, so importing the same project twice builds one world, not two. That convergence is what makes the project a declaration rather than a backup: cast it after a clone, cast it after a change, cast it on a machine that has never seen the world — each pass brings the local store to the shape the program declares.</p>
+<p>Both are plain files a repository versions; nothing needs Cedron Lab to read them. <code>import</code> casts the program into the catalogue of this store, projects are created, rules defined, Directors founded with their households, and lays the carried memory back over what the executing built. Founding is files, so a Director arrives whole; only its <em>turns</em> are left for the first window that opens it, and its first objective waits in its own inbox.</p>
+<p>Every effect converges on ids and names, so importing the same project twice builds one world, not two. That convergence is what makes the project a declaration rather than a backup: cast it after a clone, cast it after a change, cast it on a machine that has never seen the world, each pass brings the local store to the shape the program declares.</p>
 </section><section><h2 id="from-inside-a-director">From inside a Director</h2>
 <p>Agent 0's control channel carries <code>project.state</code>, <code>project.plan</code>, <code>project.cast</code>, <code>project.add_rule</code>, <code>project.remember</code> and <code>project.recall</code>. With Auto off a cast becomes a proposal the user consents to in the Project section; with Auto on Director may act. Subordinate managers cannot legislate: a rule is an instruction to every worker in the project, including their own parent.</p>
 </section></article>

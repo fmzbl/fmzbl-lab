@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What a configuration audit sends to the model · FMZBL Lab wiki</title>
-<meta name="description" content="What a configuration audit sends to the model — FMZBL Lab wiki reference.">
+<meta name="description" content="What a configuration audit sends to the model · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-agent-efficiency.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -149,7 +149,7 @@ target/efficiency-replay tasks.log</code></pre></div>
 <td style="text-align: right;">332,109 → 141,518</td>
 <td style="text-align: right;">57.39%</td>
 <td style="text-align: right;">not measured</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">·</td>
 </tr>
 </tbody>
 </table>
@@ -225,7 +225,7 @@ target/efficiency-replay tasks.log</code></pre></div>
 <div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>LONG_GOV turns=240 checkpoints=56 full_bytes=120648 total_prompt_bytes=417378 max_prompt_bytes=10528 facts_in_prompt=223 facts_via_recall=57</code></pre></div>
 <p>Every one of the 280 fact/checkpoint checks survived (223 literally in the prompt, 57 exactly recallable from the retained archive), and the largest rendered prompt was 10,528 bytes against a 120,648-byte full transcript (91.3% smaller). This measures one synthetic long conversation, not model answer quality or provider billing.</p>
 </section><section><h2 id="running-a-paired-benchmark">Running a paired benchmark</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/bench/paired/paired_run.rs"><code>bench/paired/paired_run.rs</code></a> (Rust, stdlib only) runs one frozen task directory through both Cedron Lab and the baseline agent. Each attempt gets a fresh isolated copy under bubblewrap and a fresh home, repeats alternate agent order, task content digests are checked before and after, and the independent grader runs without agent credentials. Raw stdout/stderr receipts are saved beside the CSV. The CSV columns match <code>bench/paired/paired.rs</code>; provider-reported calls/tokens/cost are recorded only when parsed from real receipts, otherwise left empty—never estimated.</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/bench/paired/paired_run.rs"><code>bench/paired/paired_run.rs</code></a> (Rust, stdlib only) runs one frozen task directory through both Cedron Lab and the baseline agent. Each attempt gets a fresh isolated copy under bubblewrap and a fresh home, repeats alternate agent order, task content digests are checked before and after, and the independent grader runs without agent credentials. Raw stdout/stderr receipts are saved beside the CSV. The CSV columns match <code>bench/paired/paired.rs</code>; provider-reported calls/tokens/cost are recorded only when parsed from real receipts, otherwise left empty · never estimated.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>rustc --edition=2021 bench/paired/paired_run.rs -o target/paired-run
 target/paired-run --preflight --tasks q-js py-cache-bug data-py py-config-rename
 target/paired-run \

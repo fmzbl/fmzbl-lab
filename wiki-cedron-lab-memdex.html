@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The memdex: memory as an index · FMZBL Lab wiki</title>
-<meta name="description" content="The memdex: memory as an index — FMZBL Lab wiki reference.">
+<meta name="description" content="The memdex: memory as an index · FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-cedron-lab-memdex.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -58,14 +58,14 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
 <article><h1 id="the-memdex-memory-as-an-index">The memdex: memory as an index</h1>
 <p class="lead">Cedron Lab gives the model a compact index of earlier turns and history facts. Each key points to the full entry in the local store. The model can request a key through <code>recall</code> or search by words.</p>
-<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>EARLIER_TURNS=212 (before #240, not included above) — MEMORY INDEX: `recall` with a key (m:…) or a #number fetches that turn in full; with words it searches them all
-… 150 older, not listed — `recall` with words finds them
+<div class="sample"><div class="bar">text<button type="button">Copy</button></div><pre class="text" tabindex="0"><code>EARLIER_TURNS=212 (before #240, not included above), MEMORY INDEX: `recall` with a key (m:…) or a #number fetches that turn in full; with words it searches them all
+… 150 older, not listed · `recall` with words finds them
 m:3f9a1c2b #88 user 09-23 "the staging deploy must never touch prod…"
-m:c01d7e55 #89 assistant 09-23 "Agreed — deploys go through the staging gate first…"
+m:c01d7e55 #89 assistant 09-23 "Agreed, deploys go through the staging gate first…"
 
 MEMORY INDEX (18 earlier distinct facts; ×n = seen n times; `recall` a key for the whole fact):
-m:b71e04d9 ×40 09-24 "Warden found regression — in the payment tests"
-m:e88aef14 09-25 "Security founded origin — Review every change to the…"</code></pre></div>
+m:b71e04d9 ×40 09-24 "Warden found regression, in the payment tests"
+m:e88aef14 09-25 "Security founded origin, Review every change to the…"</code></pre></div>
 <p>An index line contains a key, a reference, a date and up to 56 characters of text. The byte budget covers the entries and any omission notice. History entries already shown in the digest are excluded.</p>
 <section><h2 id="following-a-conversation-range">Following a conversation range</h2>
 <p>Once 64 messages fall outside the recent window, Cedron Lab can group them into a tree with up to eight children per node. A range preserves the original message numbers. Use <code>recall(query="span:0-63")</code> to expand that range, then <code>recall(turns=[3])</code> to read a source message. Explicit ranges have priority over keyword matches in the same retrieval budget.</p>
@@ -110,7 +110,7 @@ m:e88aef14 09-25 "Security founded origin — Review every change to the…"</co
 <ul>
 <li><strong>Pure only.</strong> A command is sealed only when it is provably read-only. It must be built from an allowlist (<code>cat</code>, <code>grep</code>, <code>rg</code>, <code>sed -n</code>, <code>find</code> without <code>-exec</code>/<code>-delete</code>, <code>ls</code>, <code>wc</code>, read-only <code>git</code> subcommands, <code>anything --help</code>, …) joined by pipes, <code>&amp;&amp;</code>, <code>||</code> or <code>;</code>, optionally inside <code>bash -lc '…'</code> or after <code>cd DIR &amp;&amp;</code>. Redirects into anything but <code>/dev/null</code>, substitutions, <code>$VAR</code>, subshells, background jobs and environment prefixes are not sealed.</li>
 <li><strong>Fingerprinted.</strong> The seal hashes the size and nanosecond mtime of everything the action can read: named files, whole trees for recursive commands (up to 40,000 entries, skipping <code>.git</code>, <code>target</code> and <code>node_modules</code>), the program binaries, and <code>.git</code> state for <code>git</code>. A path that does not exist is sealed as absent, so creating it breaks the seal.</li>
-<li><strong>Answered by key.</strong> If an identical action ran under the same seal — in this turn, an earlier turn, another chat, Scheduler or an agent working in the same directory — the observation is served from memory as <code>(from memory m:…)</code> followed by the original output. Nothing runs, and Scheduler's command allowance is not spent. Otherwise the action runs and its output is remembered, when it completed (<code>exit 0</code> or <code>exit 1</code>) and fits in 64 KiB.</li>
+<li><strong>Answered by key.</strong> If an identical action ran under the same seal · in this turn, an earlier turn, another chat, Scheduler or an agent working in the same directory · the observation is served from memory as <code>(from memory m:…)</code> followed by the original output. Nothing runs, and Scheduler's command allowance is not spent. Otherwise the action runs and its output is remembered, when it completed (<code>exit 0</code> or <code>exit 1</code>) and fits in 64 KiB.</li>
 <li><strong>Escape hatch.</strong> A command ending in <code># fresh</code> always runs, and its output refreshes the memory.</li>
 </ul>
 <p>The system prompt's <code>MEMORY FIRST</code> rule tells every model the same thing: use the memory index, kept notes and evidence handles before running a command.</p>
