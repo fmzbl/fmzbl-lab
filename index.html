@@ -2,51 +2,52 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cedron Lab — AI software development and review | FMZBL Lab</title>
-<meta name="description" content="Direct AI agents, inspect their changes and test whether a proposed fix preserves the rules your software depends on.">
+<title>Cedron — Software as a creative medium · FMZBL Lab</title>
+<meta name="description" content="Compose a kinetic sculpture with Cedron. Explore how FMZBL Lab is building tools that let people shape the software they use.">
 <link rel="canonical" href="https://fmzbl.com/">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="front.css">
-
+<script type="module" src="mobile.js"></script>
 </head><body>
 <header><a class="brand" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="#products">Products</a><a href="about.html">Company</a><a href="wiki.html">Docs</a></nav>
 <a class="button" href="agent.html#workspace">Open Lab Lite ↗</a></header>
 <main id="main">
 <section class="hero">
-<div><div class="stamp"><img src="assets/cedron-lab.svg" width="32" height="32" alt="">Cedron Lab</div>
-<h1>Review what<br>AI <em>changes.</em></h1>
-<p>Cedron Lab is a desktop workspace for teams building software with AI agents. Inspect the commands an agent ran, review its edits and test where the new version behaves differently.</p>
-<a class="button" href="versions.html">Cedron Lab releases</a> <a class="link" href="cedron-lab.html">Product overview</a>
+<div><div class="stamp"><img src="assets/cedron.svg" width="32" height="32" alt="">Cedron</div>
+<h1>Software as a <em>creative medium.</em></h1>
+<p>We believe the people closest to a problem should be able to shape the software that solves it. Cedron is our language for putting that idea into practice.</p>
+<a class="button" href="#work">Explore the idea ↓</a> <a class="link" href="script.html">The language</a>
 </div>
-<figure>
-<figcaption>Orbit Witness <span>Budget review</span></figcaption>
-<h2>Shared token limit</h2>
-<p>The proposed rule rounded up each agent’s allowance. With 15 agents, it permitted 4,110 tokens against a limit of 4,096.</p>
-<fieldset><legend>Comparison reports</legend>
-<input type="radio" name="version" id="patch" checked><label for="patch">Proposed change</label>
-<input type="radio" name="version" id="repair"><label for="repair">Correction</label>
-<div class="before"><strong>11</strong> cases over budget
-<div class="bar"></div>
-<a href="assets/examples/ceiling.json">View original report ↗</a></div>
-<div class="after"><strong>0</strong> cases over budget
-<div class="bar"></div>
-<a href="assets/examples/floor.json">View corrected report ↗</a></div>
-</fieldset>
-<small>65,536 cases tested · 1–16 agents · 1–4,096 tokens each</small>
+<figure id="studio">
+<figcaption><span>Study № 1 &nbsp; / &nbsp; Equilibrium</span><a href="#source" id="inspect">o[]o</a></figcaption>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 494" role="group" aria-label="A mobile with four suspended arms and five painted shapes"></svg>
+<div class="controls"><button id="shuffle" disabled>Recompose ↻</button><button id="pause" disabled>Pause</button><button id="save" disabled>Save SVG ↓</button></div>
+<small id="state" role="status">Loading the Cedron interpreter…</small>
+<noscript>Enable JavaScript to compose a mobile.</noscript>
 </figure>
 </section>
-<section id="examples" class="row"><h2>Applied work</h2>
-<div><a href="pantry.html?case=texas"><h3>Food distribution ↗</h3><p>Could June’s lunch counts have predicted demand in July? Compare delivery plans using public records from 28 summer meal sites in Texas.</p></a>
-<a href="cedron-lab.html#reproduce"><h3>AI spending controls ↗</h3><p>Examine the rounding error behind the budget review. Cedron Lab turns the first discrepancy into a test that can catch the same error in future releases.</p></a></div></section>
-<section id="products" class="row"><h2>Products</h2>
+<section class="row" id="work"><h2>The art of leaving things open</h2>
+<div><p>Change the weight of a single piece and the balance shifts all the way up the sculpture. An artist working by hand might have to retie every thread above it.</p>
+<p>With Equilibrium, the artist chooses the shapes and weights. The program finds a way to keep every arm level.</p>
+<p>Cedron’s Orbit operator, <a class="link" href="orbit.html">o[]o</a>, takes that rule and finds all four suspension points together. Each time you recompose the piece, Cedron solves a new set of equations in your browser.</p>
+<details id="source"><summary>The score for this composition</summary>
+<p>Each equation sets the left and right turning moments equal. The unknowns are distances from the left end of each rod. The model treats the rods and threads as weightless and each hanging piece as a point load.</p>
+<pre id="program"></pre><p id="answer"></p>
+<a class="link" href="cedron.html#play">Open the Cedron editor ↗</a></details></div></section>
+<section class="row"><h2>Who writes the rules?</h2>
+<div><p>In a sculpture, balance has a precise meaning. In a food distribution network, it depends on whom you ask.</p>
+<p>We simulated deliveries across 1,468 summer meal sites in Texas. Compared with splitting the supply equally, our planner covered more lunches overall. It also left more sites short.</p>
+<p>Which outcome should take priority? That decision belongs to the people responsible for the meals. They need to see the consequences of each rule and have the means to change it.</p>
+<a class="link" href="pantry-study.html">Read the distribution study ↗</a></div></section>
+<section id="products" class="row"><h2>From an idea to a working tool</h2>
 <div>
-<a href="lite.html"><img src="assets/cedron-lite.svg" alt=""><h3>Cedron Lab Lite →</h3><p>A browser workspace for Cedron projects. Optional AI models run locally on your device.</p></a>
-<a href="cedron-lab.html"><img src="assets/cedron-lab.svg" alt=""><h3>Cedron Lab →</h3><p>A desktop and terminal workspace for managing AI agents across software projects.</p></a>
-<a href="script.html"><img src="assets/cedron.svg" alt=""><h3>Cedron →</h3><p>A programming language for automation. Its Orbit engine can solve for unknown inputs and infer rules from examples.</p></a>
-<a href="plugins.html"><img src="assets/cedron-plugins.svg" alt=""><h3>Plugins →</h3><p>Shared review and automation tools that people and AI agents can run in Cedron Lab.</p></a>
+<a href="script.html"><img src="assets/cedron.svg" alt=""><h3>Cedron →</h3><p>Write the rules. The same language that balances the mobile can work backward from a delivery target or describe a sequence of decisions for an AI model.</p></a>
+<a href="lite.html"><img src="assets/cedron-lite.svg" alt=""><h3>Cedron Lab Lite →</h3><p>Develop an idea in the browser. Keep the program and its visual output side by side as you try different assumptions.</p></a>
+<a href="cedron-lab.html"><img src="assets/cedron-lab.svg" alt=""><h3>Cedron Lab →</h3><p>Bring AI agents into the project. The desktop workspace keeps their work open to review, down to the first case where a proposed change breaks a rule.</p></a>
+<a href="plugins.html"><img src="assets/cedron-plugins.svg" alt=""><h3>Plugins →</h3><p>Give the whole team a tool they can use. Package the program as a desktop panel, a scheduled task or an action available to an agent.</p></a>
 </div></section>
-<section id="clients" class="row"><h2>Work with us</h2><div><p>FMZBL Lab is a software and AI company in Montevideo, Uruguay. We build Cedron and develop custom software for teams.</p><a class="link" href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a></div></section>
+<section id="clients" class="row"><h2>FMZBL Lab</h2><div><p>We’re a software and AI company in Montevideo, Uruguay. We develop Cedron and work with organizations building tools for their own fields.</p><a class="link" href="about.html">Our approach →</a></div></section>
 </main>
-<footer id="company"><a href="about.html">FMZBL Lab</a><a href="versions.html">Downloads</a><a href="wiki.html">Documentation</a></footer>
+<footer id="company"><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a><a href="wiki.html">Docs</a></footer>
 </body></html>

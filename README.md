@@ -13,9 +13,11 @@
 
 ## Site structure
 
-[Home](index.html) compares two recorded Orbit Witness reports. The
-[Cedron Lab](cedron-lab.html), [Cedron](script.html) and [Cedron Lab Lite](lite.html)
-pages open with a patch comparison, a function search and a workflow inspection. The Lab comparison uses original CLI reports in assets/examples. The other demos execute in the existing Cedron worker. Use python3 tools/check-showcase.py http://127.0.0.1:8000 to test the product pages against a local server.
+[Home](index.html) introduces Cedron through Equilibrium, a kinetic mobile.
+`mobile.js` runs four balance equations through the browser build of Orbit,
+then projects the rotating rods into SVG. The product pages introduce the
+language, studio, desktop workspace and plugin system before their guides.
+Run `python3 tools/check-showcase.py http://127.0.0.1:8000` against a local server.
 [About](about.html) covers the company and contact details. The
 [playground directory](playgrounds.html) routes readers to the appropriate
 editor. Company pages use `front.css`. Documentation navigation, search and footer live in `commons.js` and

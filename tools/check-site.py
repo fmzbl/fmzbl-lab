@@ -65,10 +65,18 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            page.click('label[for="repair"]')
-            assert page.locator('.after').is_visible()
-            page.click('label[for="patch"]')
-            assert page.locator('.before').is_visible()
+            page.emulate_media(reduced_motion='reduce')
+            page.locator('#pause').click()
+            piece = page.locator('#art [role="button"]').first
+            original = page.text_content('#program')
+            piece.press('Enter')
+            assert page.text_content('#program') != original
+            page.click('#inspect')
+            assert page.locator('#source').get_attribute('open') is not None
+            with page.expect_download() as download:
+                page.click('#save')
+            assert '<svg' in download.value.path().read_text()
+            page.emulate_media(reduced_motion='no-preference')
         if name == 'cedron-start.html':
             page.fill('#trial input','APP-42 Round up')
             assert 'OK' in page.inner_text('#trial output')

@@ -21,7 +21,9 @@ with sync_playwright() as pw:
             if name == 'about':
                 expect(page.locator('#contact a')).to_have_attribute('href', 'mailto:hello@fmzbl.com')
             if name == 'index':
-                expect(page.locator('.before strong')).to_have_text('11')
+                expect(page.locator('#art [role="button"]')).to_have_count(5)
+                page.click('#shuffle')
+                expect(page.locator('#answer')).to_contain_text('Suspension points')
             if name == 'cedron':
                 page.click('#run')
                 expect(page.locator('#result')).to_have_text('25', timeout=15000)
