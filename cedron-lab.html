@@ -43,26 +43,15 @@
 <main id="main"><section class="mast showcase">
 <div><h1><img src="assets/cedron-lab.svg" width="64" height="64" alt="">Cedron Lab</h1>
 <p class="intro">A desktop workspace for directing AI agents and reviewing the decisions they make across a project.</p></div>
-<div><p class="intro">A team agrees on a spending limit. An agent changes how the allowance is divided. The total looks right until a rounding error puts it over budget. Orbit Witness finds the first case where the two rules disagree and turns it into a test.</p>
-<div class="actions"><a class="solid" href="#reproduce">Compare the rules →</a><a class="under" href="versions.html">Releases</a></div></div>
-</section><section class="band detail" id="reproduce"><div>
-<h2>Check a patch against the rules.</h2>
-<p>Orbit Witness compares the original rule with a patch across a range of inputs and returns the first case where they disagree, as a test your coding agent can run.</p>
-<p>Give the failing test to your coding agent. Ask it to fix the rule, then review its diff and rerun the comparison.</p>
-<a class="under" href="assets/examples/budget.cedr" download>Download the failing test</a>
-<a class="under" href="cedron-start.html#scheduler">Ask an agent to review</a></div>
-<div><pre>cedron-lab orbit witness \
-  --domain 'tokens=1..4096,agents=1..16' \
-  '(&lt;= (* tokens agents) 4096)' \
-  '(&lt;= tokens (ceiling (/ 4096 agents)))'
-
-cedr --safe budget.cedr</pre>
-<p>The reports below and the test come from the local Cedron Lab command. Use a <a class="under" href="https://github.com/fmzbl-studio/cedron-lab" target="_blank" rel="noopener">Cedron Lab source build</a> with Orbit Witness and its matching <code>cedr</code>. In the downloaded test, change <code>ceiling</code> to <code>floor</code> and run it again to get <code>#t</code>.</p>
-<a class="under" href="assets/examples/ceiling.json">Patch report</a>
-<a class="under" href="assets/examples/floor.json">Repair report</a></div>
+<div><p class="intro">Each project retains its own instructions and history. Teams can delegate work across projects while keeping a record of the decisions and changes behind each release.</p>
+<div class="actions"><a class="solid" href="versions.html">Releases →</a><a class="under" href="cedron-start.html">Getting started</a></div></div>
+</section>
+<section class="band detail" id="reproduce"><div><h2>Project continuity</h2></div>
+<div><p>Cedron Lab keeps an agent’s actions alongside the files it worked on. A colleague returning to the project can trace a change to the original request and review the work in context.</p>
+<p>Recurring procedures can become plugins, giving the team a common way to carry out the work across projects.</p></div>
 </section><section class="band"><h2>Explore Cedron Lab</h2><div class="index">
 <a href="wiki-project.html"><h3>Projects and agents</h3><p>How Cedron Lab works with a repository and the agents in it.</p></a>
-<a href="plugins.html"><h3>CI scheduling</h3><p>Balance a test suite across workers using measured durations.</p></a>
+<a href="plugins.html"><h3>Plugins</h3><p>Extend the workspace with shared tools and custom interfaces.</p></a>
 <a href="script.html"><h3>Cedron</h3><p>Discover a function from examples and solve for an unknown.</p></a>
 <a href="handbook.html"><h3>Command handbook</h3><p>Look up a terminal command or troubleshoot an installation.</p></a>
 </div></section></main>
