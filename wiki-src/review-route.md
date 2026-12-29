@@ -34,7 +34,7 @@ Expect the following output.
 
 ```text
 review-route ok
-- [ ] Verify the release checklist and rollback plan — release/invoice-batch.cedr
+- [ ] Verify the release checklist and rollback plan · release/invoice-batch.cedr
 ```
 
 The separator in the task line is an em dash typed by the plugin itself. That punctuation appears on a few pages where the output is quoted literally; the prose around it avoids the character.
