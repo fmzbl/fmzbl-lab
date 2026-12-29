@@ -40,6 +40,11 @@ details{background:#f2f1ea;border-radius:12px;padding:4px 18px 10px;border:0}
 details pre{background:#131c20;border-radius:8px}
 #program{font-size:14px}
 #state{font-size:14px;color:#444b49;padding:10px 2px}
+.how-card{background:#131c20;color:#f8f6e9;border-radius:18px;padding:26px 28px;box-shadow:8px 8px 0 #ff5135}
+.how-card pre{margin:0 0 16px;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.how-card .how-note{font-size:15px;color:#dbdfcf;max-width:none;line-height:1.55}
+.how-card .link{color:#b6ee72}
+@media(max-width:800px){#how{grid-template-columns:100%!important}}
 </style>
 </head><body class="lab-home" data-app>
 <header><a class="brand" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
@@ -88,12 +93,22 @@ details pre{background:#131c20;border-radius:8px}
 </div>
 </div>
 
-<section class="row" style="grid-template-columns:100%"><div>
+<section class="row" id="how" style="grid-template-columns:1fr 1fr;gap:6%"><div>
 <h2 style="max-width:none">How it works</h2>
-<p>Every cell holds one of the five <em>Homeward</em> forms or is empty. Each form has a weight: the same weights that balance the mobile on the <a href="./#studio" class="link">home page</a>. The impulse at a cell is the weighted sum of its six three-dimensional neighbours. The next value is <b>(impulse + previous) mod 6</b>, a second-order rule that is its own inverse: yesterday is <b>(next − impulse) mod 6</b>.</p>
+<p style="max-width:52ch">Every cell holds one of the five <em>Homeward</em> forms or is empty. Each form has a weight: the same weights that balance the mobile on the <a href="./#studio" class="link">home page</a>. The impulse at a cell is the weighted sum of its six three-dimensional neighbours. The next value is <b>(impulse + previous) mod 6</b>, a second-order rule that is its own inverse: yesterday is <b>(next − impulse) mod 6</b>.</p>
 <p>Time travel uses that reversibility. Rewind steps back through the generations you have visited; when you reach the first, Orbit solves the equation backwards for a predecessor, so the lattice keeps travelling. Editing a cell in the past forks a new branch of the timeline. The Orbit program on the right is rebuilt at every step: the suspension points of the mobile's four rods come from the live total weights of the lattice.</p>
 <p><a href="orbit.html" class="link">More about Orbit →</a> <a href="cedron.html?example=orbit-balance#play" class="link">The balance equations in the playground →</a></p>
-</div></section>
+</div>
+<div class="how-card" aria-label="Example of the reversible rule">
+<pre><code>; forward: the impulse from six neighbours
+(define (impulse state) (mod (weighted-sum state) 6))
+(define next (mod (+ (impulse current) previous) 6))
+
+; backward: the same equation, solved for yesterday
+(define previous (mod (- next (impulse current)) 6))</code></pre>
+<p class="how-note">The automaton runs on a 7 × 7 × 4 grid with periodic edges. Each cell holds one of five forms from <em>Homeward</em> or is empty; its weight is the one the mobile uses on the <a href="./#studio" class="link">home page</a>. The Orbit solver evaluates the suspension points and the backward step in the browser build of Cedron.</p>
+</div>
+</section>
 </main>
 <footer id="company"><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a><a href="wiki.html">Docs</a></footer>
 <script defer src="launch.js"></script><script type="module" src="equilibrium.js"></script>
