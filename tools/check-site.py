@@ -65,12 +65,11 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            assert " ".join(page.inner_text("h1").split()) == "FMZBL Lab"
-            page.click('#pause')
-            assert page.locator('figure.paused').count() == 1
-            page.emulate_media(reduced_motion='reduce')
-            assert not page.locator('#pause').is_visible()
-            page.emulate_media(reduced_motion='no-preference')
+            page.wait_for_function("document.querySelector('output').value === '120'")
+            page.locator('#goal').press('End')
+            page.wait_for_function("document.querySelector('output').value === '240'")
+            page.locator('#goal').press('Home')
+            page.wait_for_function("document.querySelector('output').value === '20'")
         if name == 'cedron-start.html':
             page.fill('#trial input','APP-42 Round up')
             assert 'OK' in page.inner_text('#trial output')

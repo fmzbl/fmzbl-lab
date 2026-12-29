@@ -13,12 +13,12 @@
 
 ## Site structure
 
-[Home](index.html) introduces the lab and the two main products. The
+[Home](index.html) shows a live break-even calculation using Cedron Orbit. The
 [Cedron Lab](cedron-lab.html), [Cedron](script.html) and [Cedron Lab Lite](lite.html)
 pages open with a patch comparison, a function search and a workflow inspection. The Lab comparison runs in JavaScript with original CLI reports in assets/examples. The other demos execute in the existing Cedron worker. Use python3 tools/check-showcase.py http://127.0.0.1:8000 to test the product pages against a local server.
 [About](about.html) covers the company and contact details. The
 [playground directory](playgrounds.html) routes readers to the appropriate
-editor. Shared navigation, search and footer live in `commons.js` and
+editor. Company pages use `front.css`. Documentation navigation, search and footer live in `commons.js` and
 `commons.css`. The application logos and interactive mosaic are
 local assets.
 

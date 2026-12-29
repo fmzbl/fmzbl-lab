@@ -18,8 +18,9 @@ with sync_playwright() as pw:
             if page.evaluate('document.documentElement.scrollWidth > innerWidth'):
                 errors.append((name, width, 'overflow'))
             if name == 'about':
-                page.locator('video').evaluate('(v) => { v.muted = true; return v.play() }')
-                assert page.locator('video').evaluate('v => Math.abs(v.duration - 57.6) < 0.03')
+                expect(page.locator('#contact a')).to_have_attribute('href', 'mailto:hello@fmzbl.com')
+            if name == 'index':
+                expect(page.locator('output')).to_have_text('120')
             if name == 'cedron':
                 page.click('#run')
                 expect(page.locator('#result')).to_have_text('25', timeout=15000)

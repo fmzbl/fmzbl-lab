@@ -1,147 +1,49 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FMZBL Lab · Language, runtime and workspace for agentic software</title>
-<meta name="description" content="FMZBL Lab is a software and AI lab in Montevideo, Uruguay. We design and build our own language, runtime and workspace for agentic software.">
-<meta property="og:title" content="FMZBL Lab · Language, runtime and workspace for agentic software"><meta property="og:description" content="FMZBL Lab is a software and AI lab in Montevideo, Uruguay. We design and build our own language, runtime and workspace for agentic software.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedron by FMZBL Lab — Tools for everyday decisions</title>
+<meta name="description" content="Build a calculator, check invoices or plan a delivery with Cedron. Try a live example in your browser.">
 <link rel="canonical" href="https://fmzbl.com/">
 <link rel="icon" href="assets/mark.svg">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-medium.woff2" crossorigin>
-<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="commons.css">
-<script defer src="commons.js"></script>
-<script defer src="motion.js"></script>
-<style>
-.index .band{width:min(89%,1440px);margin:0 auto;padding:clamp(44px,5.4vw,80px) 0;border-top:1px solid var(--ink)}
-.index .band h2{font-size:clamp(28px,2.6vw,44px);letter-spacing:-.04em}
-.index .band.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8%;align-items:start}
-.index .band.detail>*{min-width:0}
-.index .band p{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:54ch;margin-top:16px}
-.index .band .under{display:inline-block;margin-top:22px;font-size:16px;margin-right:20px}
-.index .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:30px;border-top:1px solid var(--ink)}
-.index .directory a{display:block;padding:24px 0 26px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none;min-width:0}
-.index .directory h3{font-size:clamp(22px,2vw,30px);line-height:1.08;margin:0 0 6px}
-.index .directory p,.index .index p{margin:0;font-size:15px;line-height:1.5;color:#494944}
-.index .directory a:hover h3,.index .index a:hover h3{color:var(--action)}
-.index .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;margin-top:30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.index .index a{display:block;padding:24px 0 26px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none;min-width:0}
-.index .index a:nth-last-child(-n+2){border-bottom:0}
-.index .index h3{font-size:clamp(22px,2vw,30px);line-height:1.08;margin:0 0 6px}
-.index .clients .essay{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:60ch;margin-top:16px}
-.index .clients-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5%;margin-top:26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.index .clients-grid>div{padding:20px 0 24px}
-.index .clients-grid h3{font-size:clamp(20px,1.8vw,26px);margin:0 0 6px}
-.index .clients-grid p{margin:0;font-size:15px;line-height:1.5;color:#494944}
-.index .clients-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
-.index .clients-cta .under{margin-top:0;font-size:15px;color:#62625c}
-
-.index .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:34px}
-.index .product{min-width:0}
-.index .product a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(18px,2.4vw,30px);align-items:start;height:100%;padding:clamp(26px,3vw,42px);border:1px solid var(--rule);border-radius:18px;color:inherit;text-decoration:none;overflow:hidden;background:var(--paper);isolation:isolate}
-.index .product a:hover{border-color:var(--ink)}
-.index .product a:hover h3{color:var(--action)}
-.index .product img{position:relative;z-index:1;display:block;width:clamp(64px,7vw,88px);height:auto;border-radius:22px;box-shadow:0 10px 30px #1919181f}
-.index .product h3{position:relative;z-index:1;grid-column:2;font-size:clamp(24px,2.2vw,34px);line-height:1.06;margin:0 0 8px;align-self:center}
-.index .product p{position:relative;z-index:1;grid-column:2;margin:0;font-size:clamp(15px,1.3vw,18px);line-height:1.5;color:#494944;max-width:34ch}
-.index .product .go{position:absolute;left:clamp(26px,3vw,42px);bottom:clamp(26px,3vw,42px);z-index:1;font:22px/1 Arial;color:var(--ink);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
-.index .product a:hover .go{opacity:1;transform:none}
-.index .product-shape{position:absolute;z-index:0;right:clamp(-46px,-3.6vw,-30px);bottom:clamp(-50px,-3.8vw,-32px);width:clamp(130px,14vw,200px);height:auto;opacity:.16;pointer-events:none;transition:opacity .25s,transform .25s}
-.index .product a:hover .product-shape{opacity:.34;transform:scale(1.06) rotate(6deg)}
-
-@media(max-width:760px){
- .index .band.detail{grid-template-columns:1fr;gap:22px}
- .index .products,.index .directory,.index .index,.index .clients-grid{grid-template-columns:1fr}
- .index .index a:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
- .index .index a:last-child{border-bottom:0}
-}
-</style>
-</head><body class="lab-home index">
-<a class="skip" href="#main">Skip to content</a>
-<header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
-<nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
+<link rel="stylesheet" href="front.css">
+<script defer src="ticket.js"></script>
+</head><body>
+<header><a class="brand" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
+<nav><a href="#products">Products</a><a href="about.html">Company</a><a href="wiki.html">Docs</a></nav>
+<a class="button" href="agent.html#workspace">Open Lab Lite ↗</a></header>
 <main id="main">
-<section class="front">
-<div>
-<h1>FMZBL Lab</h1>
-<p class="intro">FMZBL Lab is a software and AI lab in Montevideo, Uruguay. We design and build our own language, runtime and workspace for agentic software.</p>
-<div class="actions"><a class="solid" href="#products">Products ↓</a><a class="under" href="about.html">About the lab</a></div>
+<section class="hero">
+<div><div class="stamp"><img src="assets/cedron.svg" width="32" height="32" alt="">Cedron</div>
+<h1>Start with<br>the <em>goal.</em></h1>
+<p>How many tickets will cover the venue? How much stock will last the week? With Cedron, you can write a calculation once and work it in either direction.</p>
+<a class="button" href="script.html">Explore Cedron →</a> <a class="link" href="#examples">See examples</a>
 </div>
-<figure class="stage">
-<svg viewBox="0 0 480 360" role="img" aria-label="A moving mosaic of the lab’s circles, arcs and overlapping shapes"><defs>
-<g id="fan"><path d="M0 120A120 120 0 0 1 120 0V120Z"/><path fill="var(--paper)" d="M35 120A85 85 0 0 1 120 35V120Z"/><path d="M70 120A50 50 0 0 1 120 70V120Z"/></g>
-<g id="moon"><circle r="60" cx="60" cy="60"/><path fill="var(--paper)" d="M60 0a60 60 0 0 0 0 120Z"/><circle cx="60" cy="60" r="30" fill="var(--ink)"/></g>
-<g id="wave"><path d="M0 60a60 60 0 0 1 120 0Z"/><path d="M0 60a60 60 0 0 0 120 0Z" fill="var(--paper)"/><path d="M0 60a30 30 0 0 0 60 0a30 30 0 0 1 60 0" fill="var(--ink)"/></g>
-<g id="petal"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z"/></g>
-<g id="sun"><circle r="60" cx="60" cy="60"/><circle r="36" cx="60" cy="60" fill="var(--paper)"/><circle cx="60" cy="60" r="13" fill="var(--ink)"/></g>
-<clipPath id="eclipseClip"><rect x="120" y="120" width="120" height="120"/></clipPath>
-<clipPath id="blackDisc"><circle id="cut" cx="133" cy="95" r="69"/></clipPath>
-</defs>
-<g fill="var(--ink)"><g transform="translate(0 0)"><g class="turn"><use href="#fan" fill="var(--ink)" transform="rotate(0 60 60)"/></g></g>
-<g transform="translate(120 0)"><g class="turn"><use href="#petal" fill="var(--coral)" transform="rotate(0 60 60)"/></g></g>
-<g transform="translate(240 0)"><g class="turn"><use href="#wave" fill="var(--coral)" transform="rotate(0 60 60)"/></g></g>
-<g transform="translate(360 0)"><g class="turn"><use href="#fan" fill="var(--ink)" transform="rotate(90 60 60)"/></g></g>
-<g transform="translate(0 120)"><rect width="120" height="120" fill="var(--coral)"/><g class="turn"><use href="#moon" fill="var(--ink)" transform="rotate(-90 60 60)"/></g></g>
-<g transform="translate(360 120)"><g class="turn"><use href="#petal" fill="var(--ink)" transform="rotate(90 60 60)"/><circle cx="30" cy="90" r="21" fill="var(--coral)"/></g></g>
-<g transform="translate(0 240)"><g class="turn"><use href="#petal" fill="var(--ink)" transform="rotate(0 60 60)"/><circle cx="90" cy="90" r="21" fill="var(--coral)"/></g></g>
-<g transform="translate(360 240)"><rect width="120" height="120" fill="var(--ink)"/><g class="turn"><use href="#sun" fill="var(--coral)" transform="rotate(0 60 60)"/></g></g>
-<g transform="translate(120 120)"><g id="eclipse" clip-path="url(#eclipseClip)">
-<path transform="translate(98 119) scale(3.76923) translate(-26 -26)" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" d="M30.25 26 C30.4375 26.55632 30.51402 27.18791 30.44617 27.84166 C30.37832 28.49542 30.16563 29.17061 29.8007 29.8007 C29.43577 30.43079 28.91848 31.01488 28.27218 31.48553 C27.62588 31.95619 26.85085 32.3125 26 32.5 C25.14915 32.6875 24.22316 32.70545 23.2973 32.5249 C22.37144 32.34434 21.44666 31.96488 20.60831 31.39169 C19.76996 30.8185 19.0191 30.05163 18.43574 29.13322 C17.85237 28.21481 17.4375 27.14537 17.25 26 M39.25 26 C39.4375 27.73442 39.27977 29.54364 38.76109 31.28581 C38.2424 33.02799 37.36263 34.70153 36.16466 36.16466 C34.96669 37.62779 33.45106 38.87896 31.71633 39.80045 C29.98161 40.72194 28.02895 41.3125 26 41.5 C23.97105 41.6875 21.86743 41.47121 19.85315 40.83981 C17.83887 40.20842 15.91574 39.16188 14.24435 37.75565 C12.57296 36.34942 11.15502 34.5842 10.12082 32.57737 C9.08662 30.57054 8.4375 28.32347 8.25 26 M48.25 26 C48.4375 28.91252 48.04552 31.89937 47.076 34.72997 C46.10648 37.56056 44.55963 40.23245 42.52862 42.52862 C40.49761 44.82479 37.98363 46.74303 35.16048 48.11537 C32.33734 49.4877 29.20704 50.3125 26 50.5 C12.45 51.29 0.5 40.3 0.5 25"/>
-<path d="M0 120a98 98 0 0 1 196 0Z" fill="var(--coral)"/>
-<circle id="black" cx="133" cy="95" r="69"/>
-<g clip-path="url(#blackDisc)"><path fill="var(--paper)" d="M0 120a98 98 0 0 1 196 0Z"/></g>
-<circle cx="215" cy="170" r="19" fill="var(--coral)"/>
-</g></g></g></svg>
-<figcaption><button type="button" id="pause" aria-label="Pause animation" aria-pressed="false">Ⅱ</button></figcaption></figure></section>
-
-<section class="band" id="products">
-<h2>Our suite of products</h2>
-<div class="products">
-<article class="product">
-<a href="cedron-lab.html">
-<svg class="product-shape" aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="var(--coral)"/><path d="M0 120A120 120 0 0 1 120 0V120Z" fill="var(--ink)"/></svg>
-<img src="assets/cedron-lab.svg" width="84" height="84" alt="">
-<h3>Cedron Lab</h3>
-<p>A workspace for coding agents. Reviews their patches against the original code and turns a difference into a failing test.</p>
-<span class="go" aria-hidden="true">→</span>
-</a></article>
-<article class="product">
-<a href="script.html">
-<svg class="product-shape" aria-hidden="true" viewBox="0 0 120 120"><path d="M0 120A120 120 0 0 1 120 0A120 120 0 0 1 0 120Z" fill="var(--ink)"/><circle cx="60" cy="60" r="26" fill="var(--coral)"/></svg>
-<img src="assets/cedron.svg" width="84" height="84" alt="">
-<h3>Cedron</h3>
-<p>A language for automation with a symbolic operator: it discovers functions from examples and solves backward.</p>
-<span class="go" aria-hidden="true">→</span>
-</a></article>
-<article class="product">
-<a href="lite.html">
-<svg class="product-shape" aria-hidden="true" viewBox="0 0 120 120"><path d="M0 120A120 120 0 0 1 120 0V120Z" fill="var(--coral)"/><circle cx="120" cy="120" r="44" fill="var(--ink)"/></svg>
-<img src="assets/cedron-lite.svg" width="84" height="84" alt="">
-<h3>Cedron Lab Lite</h3>
-<p>The same runtime and an agent chat, in a browser tab.</p>
-<span class="go" aria-hidden="true">→</span>
-</a></article>
-<article class="product">
-<a href="plugins.html">
-<svg class="product-shape" aria-hidden="true" viewBox="0 0 120 120"><path d="M0 0h120A120 120 0 0 1 0 120Z" fill="var(--ink)"/><path d="M0 120V60a60 60 0 0 1 120 0v60Z" fill="var(--coral)"/></svg>
-<img src="assets/cedron-plugins.svg" width="84" height="84" alt="">
-<h3>Plugins</h3>
-<p>Extensions for Cedron Lab: checks, tools and interfaces written in Cedron.</p>
-<span class="go" aria-hidden="true">→</span>
-</a></article>
+<div class="poster">
+<div class="art">
+<div class="ticket">
+<div><small>Community concert</small>
+<output for="goal" aria-live="polite">120</output> tickets needed
+</div><div class="stub">$25<span>ADMIT ONE</span><i></i></div>
 </div>
+</div>
+<div class="control">
+<label for="goal">Venue cost <b id="cost">$3,000</b></label>
+<input type="range" id="goal" min="500" max="6000" step="250" value="3000" aria-describedby="status">
+<div id="status">Move the slider to try Cedron at $25 per ticket.</div>
+</div></div>
 </section>
-
-<section class="band detail clients" id="clients">
+<section id="examples" class="row"><h2>Made with Cedron</h2>
+<div><a href="pantry.html"><h3>Plan a food delivery ↗</h3><p>Enter what each pantry has and how much it uses per day. See where to send each box and which locations could still run short.</p></a>
+<a href="wiki-example-invoice-review.html"><h3>Review invoices ↗</h3><p>Send an invoice to accounting for review. If someone submits the same reference twice, both submissions point to one request.</p></a></div></section>
+<section id="products" class="row"><h2>Build your own tool</h2>
 <div>
-<h2>Work with the lab.</h2>
-<p class="essay">FMZBL Lab is a software and AI lab in Montevideo, Uruguay. Alongside our own products we take on client work across software and AI: custom tools, integrations, agents, data and anything that benefits from a careful, tested build.</p>
-<div class="clients-grid">
-<div><h3>Custom software</h3><p>Web and desktop applications, developer tools, automation and the infrastructure that runs them.</p></div>
-<div><h3>AI systems</h3><p>Agents, model workflows, evaluation harnesses and the checks that make their output trustworthy.</p></div>
-<div><h3>Advice &amp; support</h3><p>Architecture review, technical writing, maintenance, commercial licensing and support for deployments.</p></div>
-</div>
-<div class="clients-cta"><a class="solid" href="mailto:hello@fmzbl.com?subject=Working%20with%20FMZBL%20Lab">hello@fmzbl.com</a><span class="under">Based in Montevideo, we work with teams anywhere.</span></div>
-</div>
-</section>
+<a href="lite.html"><img src="assets/cedron-lite.svg" alt=""><h3>Cedron Lab Lite →</h3><p>Open a sample project in your browser. Edit a rule and see the result without installing anything.</p></a>
+<a href="cedron-lab.html"><img src="assets/cedron-lab.svg" alt=""><h3>Cedron Lab →</h3><p>Work with AI on your desktop. Review the files it changed and see which tests passed before you accept a fix.</p></a>
+<a href="script.html"><img src="assets/cedron.svg" alt=""><h3>Cedron →</h3><p>The programming language behind these tools. Use it to turn a calculation or a recurring check into a program you can share.</p></a>
+<a href="plugins.html"><img src="assets/cedron-plugins.svg" alt=""><h3>Plugins →</h3><p>Save a check as a reusable action so everyone on your team follows the same rules.</p></a>
+</div></section>
+<section id="clients" class="row"><h2>Work with us</h2><div><p>FMZBL Lab is a software and AI company in Montevideo, Uruguay. We build Cedron and develop custom software for teams.</p><a class="link" href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a></div></section>
 </main>
-<footer class="lab-end" id="company"><div><a href="about.html">About FMZBL Lab</a><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a><a href="versions.html">Downloads</a></div></footer>
+<footer id="company"><a href="about.html">FMZBL Lab</a><a href="versions.html">Downloads</a><a href="wiki.html">Documentation</a></footer>
 </body></html>
