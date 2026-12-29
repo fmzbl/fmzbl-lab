@@ -580,7 +580,7 @@ Rules:
 export const PROJECT_BRIEF = `FMZBL Lab (Montevideo) builds Cedron Lab and Cedron.
 Cedron Lab is a desktop and terminal workspace for coding agents: projects, agent runs, Scheduler, task board, time ledger, handoff, release desk, and a plugin host with capabilities, settings, persistent state, hooks and native UI panels. Public plugin examples include commit-check, release-desk, change-impact, test-shards, incident-desk, invoice-review, review-route and notes-audit.
 Cedron is a standalone Lisp-style programming language and runtime (command cedr): pure standard modules (list, string, json, csv, statistics, cli, test, flow, format, http, ui, ai), typed AI workflows with p"..." prompts, -> branches, ai-typecheck-ok? and ai-run local gates, std/ui interface trees and charts, plugin authoring, and a WebAssembly browser runtime.
-FMZBL Lab also runs a public site and wiki with live examples, a plugin inspector, proof receipts and browser playgrounds.`
+FMZBL Lab also runs a public site and wiki with live examples, plugin triage, proof receipts and a browser workbench.`
 
 const EXPLORE_SYSTEM = `You are Cedron Lab Lite reviewing FMZBL Lab's own project. Read the provided project notes and workspace files, then return one JSON object only with this exact shape:
 {"strengths":[string,string,string],"creative_uses":[{"title":string,"audience":string,"idea":string}],"product_ideas":[{"title":string,"idea":string}],"next_builds":[{"title":string,"why":string}]}

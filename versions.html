@@ -14,12 +14,12 @@
 <a href="#run">Confirm the version</a>
 </aside>
 <article><section id="choose"><h2>Choose a package</h2>
-<p>For Orbit and the symbolic standard library, use a <a href="cedron.html#install">current source build</a> or <a href="cedron.html?example=orbit-library#play">try the browser runtime</a>. These features arrived after 0.1.0.</p>
+<p>Cedron 0.1.0 includes Orbit. <a href="cedron.html?example=orbit-library#play">Explore Orbit in the browser</a> or download the standalone runner.</p>
 <p>If you are following a tutorial, the <a href="cedron-start.html#install">desktop installation guide</a> builds both tools from source. For a specific version, use the files attached to the releases below.</p>
 <ul><li><a href="https://github.com/fmzbl-studio/cedron-lab/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron Lab 0.1.0</a> runs the workspace and hosts plugins.</li>
 <li><a href="https://github.com/fmzbl-studio/cedron/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron 0.1.0</a> runs standalone programs. You can use it independently of Cedron Lab.</li>
-<li><a href="https://github.com/fmzbl-studio/cedron-plugins/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron Lab Plugins 0.1.0</a> provides the example collection as a ZIP. Extract it and inspect the manifest for the example you want to try.</li></ul>
-<p>The 0.1.0 downloads predate the change to <code>cedr</code> and <code>.cedr</code>. The original command is <code>cedron</code>. Use the current source build for the examples in this wiki.</p>
+<li><a href="https://github.com/fmzbl-studio/cedron-plugins/releases/tag/v0.1.0" target="_blank" rel="noopener">Cedron Plugins 0.1.0</a> provides the example collection as a ZIP. Extract it and inspect the manifest for the example you want to try.</li></ul>
+<p>The language runner uses the <code>cedr</code> command and <code>.cedr</code> files. The Windows installer is listed under Cedron Lab.</p>
 </section>
 <section id="platform"><h2>Match the filename</h2>
 <table><thead><tr><th>System</th><th>Filename ending</th></tr></thead><tbody>
@@ -30,13 +30,13 @@
 <tr><td>Linux ARM64 with glibc</td><td><code>aarch64-unknown-linux-gnu</code></td></tr></tbody></table><p>Download the program and its matching <code>.sha256</code> file. Keep the original filenames until you finish the check.</p>
 </section>
 <section id="verify"><h2>Check the download</h2>
-<p>Open a terminal in the download folder. These examples use the standalone language runner. Substitute the exact filename you downloaded.</p><div class="sample"><div class="bar">Linux</div><pre><code>sha256sum cedron-0.1.0-x86_64-unknown-linux-gnu</code></pre></div><div class="sample"><div class="bar">macOS · Apple silicon</div><pre><code>shasum -a 256 cedron-0.1.0-aarch64-apple-darwin</code></pre></div><div class="sample"><div class="bar">Windows · PowerShell</div><pre><code>Get-FileHash -Algorithm SHA256 .\cedron-0.1.0-x86_64-pc-windows-msvc.exe</code></pre></div><p>Compare all 64 hexadecimal characters with the digest in the matching file. Letter case does not matter. If they differ, stop and check the download and platform.</p>
+<p>Open a terminal in the download folder. These examples use the standalone language runner. Substitute the exact filename you downloaded.</p><div class="sample"><div class="bar">Linux</div><pre><code>sha256sum cedr-0.1.0-x86_64-unknown-linux-gnu</code></pre></div><div class="sample"><div class="bar">macOS · Apple silicon</div><pre><code>shasum -a 256 cedr-0.1.0-aarch64-apple-darwin</code></pre></div><div class="sample"><div class="bar">Windows · PowerShell</div><pre><code>Get-FileHash -Algorithm SHA256 .\cedr-0.1.0-x86_64-pc-windows-msvc.exe</code></pre></div><p>Compare all 64 hexadecimal characters with the digest in the matching file. Letter case does not matter. If they differ, stop and check the download and platform.</p>
 </section>
 <section id="run"><h2>Confirm the version</h2>
-<p>For a local check of the archived release, use the actual filename you verified. Here are examples for Linux x64 and Windows x64.</p>
-<div class="sample"><div class="bar">Linux</div><pre><code>chmod +x ./cedron-0.1.0-x86_64-unknown-linux-gnu
-./cedron-0.1.0-x86_64-unknown-linux-gnu --version</code></pre></div>
-<div class="sample"><div class="bar">Windows · PowerShell</div><pre><code>.\cedron-0.1.0-x86_64-pc-windows-msvc.exe --version</code></pre></div>
+<p>Run the verified file with <code>--version</code>. The commands below assume Linux x64 or Windows x64.</p>
+<div class="sample"><div class="bar">Linux</div><pre><code>chmod +x ./cedr-0.1.0-x86_64-unknown-linux-gnu
+./cedr-0.1.0-x86_64-unknown-linux-gnu --version</code></pre></div>
+<div class="sample"><div class="bar">Windows · PowerShell</div><pre><code>.\cedr-0.1.0-x86_64-pc-windows-msvc.exe --version</code></pre></div>
 <p>For an installation of the current <code>cedr</code> command, see <a href="cedron.html#install">Build the current runner</a>.</p>
 </section>
 </article></div></main>

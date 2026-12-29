@@ -54,3 +54,50 @@ for draw,size in pieces:
     out.append('  `'+illustration(draw,size)+'`,')
 out.append(']')
 (root/'homeward-art.js').write_text('\n'.join(out)+'\n')
+
+# Wide original compositions using the same drawing functions as the film.
+def print_svg(name, width, height, draw):
+    data = BytesIO()
+    surface = cairo.SVGSurface(data, width, height)
+    film.c = cairo.Context(surface)
+    draw()
+    surface.finish()
+    drawing = data.getvalue().decode()
+    drawing = re.sub(r'id="surface\d+"', 'id="scene"', drawing)
+    (root/'assets'/f'{name}.svg').write_text(drawing)
+
+def coast():
+    film.tr(720,0)
+    film.circle(342,118,96,film.R)
+    film.horizon(218,19,164,film.K,film.P,film.R,film.K)
+    film.horizon(273,116,218,film.R,film.K,film.P,film.R)
+    film.end()
+    for x,y,r,u,j in [(70,101,36,1,1),(191,65,24,0,2),(323,98,51,.66,0),
+                      (496,68,30,1,2),(632,109,25,0,0),(780,80,47,1,1),
+                      (907,49,24,.45,0),(1183,106,43,1,0),(1350,62,33,0,2)]:
+        film.bird(x,y,r,u,-.19,j)
+    for x,y,r,color in [(112,45,13,film.R),(412,45,20,film.K),(567,119,12,film.K),
+                        (855,123,17,film.R),(1068,86,27,film.P),(1279,57,18,film.K)]:
+        film.flash(x,y,r,color)
+
+def flight():
+    for i,(x,y,r) in enumerate([(45,55,27),(120,43,21),(182,60,13)]):
+        film.bird(x,y,r,1-i*.46,-.19,[0,2,1][i])
+    film.flash(85,20,10,film.R)
+    film.flash(154,65,7,film.K)
+
+def mosaic():
+    for i,kind in enumerate([2,5,7,3,8,1,6,9,4,2,5,7,8,3,1,6]):
+        film.tr(i*90,0)
+        bg,ink,accent=[(film.G,film.D,film.R),(film.A,film.K,film.P),
+                       (film.D,film.G,film.A),(film.P,film.D,film.R)][i%4]
+        film.box(0,0,90,90,bg)
+        if i in (2,7,12):
+            film.bird(46,48,26,.15*i,-.2,i%3,i==2)
+        else:
+            film.tile(kind,45,45,90,i%4*film.pi/2,pal=(bg,ink,accent))
+        film.end()
+
+print_svg('coast',1440,274,coast)
+print_svg('flight',212,90,flight)
+print_svg('mosaic',1440,90,mosaic)

@@ -248,6 +248,9 @@ for key,(doc,original) in docs.items():
             if link.scheme or link.netloc:
                 continue
             target=posixpath.normpath(posixpath.join(posixpath.dirname(path),link.path)) if link.path else path
+            if repo == F and target == "docs/cedron-family.png" and attr == "src":
+                a[attr] = "assets/guides/cedron-family.png"
+                continue
             local=reverse.get((repo,target))
             if target==path and not link.path:
                 local=key
