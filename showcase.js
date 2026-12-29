@@ -4,6 +4,7 @@ const find = selector => demo.querySelector(selector)
 const status = find('.status')
 const controls = demo.querySelectorAll('button[data-value]')
 let active, timer
+const cue = name => window.cedronSound?.play(name)
 
 function evaluate(source, args, inspect, show) {
   active?.terminate()
@@ -18,6 +19,8 @@ function evaluate(source, args, inspect, show) {
     worker.terminate()
     active = null
     status.textContent = value
+    if (value.startsWith('Ran in this tab')) cue('run_success')
+    else if (value.startsWith('Error') || value.startsWith('Unexpected') || value.startsWith('Timed out') || value.startsWith('Runtime unavailable')) cue('error')
   }
   worker.onerror = () => finish('Runtime unavailable. Reload to try again.')
   worker.onmessage = ({data}) => {
@@ -100,6 +103,7 @@ const actions = {
 }
 function select(button) {
   for (const option of controls) option.setAttribute('aria-pressed', String(option === button))
+  cue('select')
   actions[demo.dataset.demo](button.dataset.value)
 }
 for (const button of controls) button.onclick = () => select(button)

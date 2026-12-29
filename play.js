@@ -105,6 +105,7 @@
 
   for (const [id, template] of Object.entries(templates)) picker.add(new Option(template.name, id))
 
+  const cue = name => window.cedronSound?.play(name)
   function finish(label, text) {
     clearTimeout(timer)
     worker?.terminate()
@@ -112,6 +113,8 @@
     run.textContent = '▶︎ Run'
     status.textContent = label
     result.textContent = text
+    if (label === 'Result' || label === 'Workflow tree') cue('run_success')
+    else if (['Error', 'Runtime unavailable', 'Load timed out', 'Stopped after 5 seconds', 'Check arguments'].includes(label)) cue('error')
   }
 
   function select(id) {
@@ -148,6 +151,7 @@
 
   function execute(inspectTree = false) {
     if (worker) return finish('Stopped', 'Run again to start over.')
+    cue('run_start')
     if (!source.value.trim()) return finish('Empty program', 'Enter a Cedron expression.')
     if (source.value.length + args.value.length > 65536) return finish('Input too long', 'Use fewer than 65,536 characters.')
     let input
@@ -179,7 +183,7 @@
     } catch (error) { finish('Runtime unavailable', String(error)) }
   }
 
-  picker.addEventListener('change', () => select(picker.value))
+  picker.addEventListener('change', () => { cue('select'); select(picker.value) })
   source.addEventListener('input', () => finish('Ready', 'Source changed. Run it to check the result.'))
   args.addEventListener('input', () => finish('Ready', 'Arguments changed. Run the program again.'))
   run.addEventListener('click', () => execute())

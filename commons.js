@@ -1,4 +1,13 @@
 (() => {
+  // Load the interface-sound module once (the same cues as Cedron Lab).
+  if (!document.querySelector('script[data-sound]')) {
+    const sound = document.createElement('script')
+    sound.src = new URL('assets/sound.js', document.currentScript.src).href
+    sound.defer = true
+    sound.dataset.sound = ''
+    document.head.append(sound)
+  }
+  const cue = name => window.cedronSound?.play(name)
   const page = location.pathname.split('/').pop() || 'index.html'
   // The same landmarks and link order apply to tools, guides and generated docs.
   const header = document.querySelector('body > header')
@@ -66,8 +75,9 @@
     <div><a class="lab-wordmark" href="./"><img src="assets/mark-white.svg" width="38" height="38" alt="">FMZBL Lab</a><p>Montevideo, Uruguay</p><a href="mailto:hello@fmzbl.com">hello@fmzbl.com</a></div>
     <div><strong>Products</strong>${products.map(([href,label])=>navLink(href,label)).join('')}<a href="versions.html">Downloads</a></div>
     <div><strong>Resources</strong><a href="wiki-library.html">Documentation index</a><a href="wiki-script-spec.html">Language specification</a><a href="playgrounds.html">Playgrounds</a><a href="plugins.html">Plugins</a><a href="handbook.html">Command handbook</a></div>
-    <div><strong>Lab</strong><a href="about.html">About us</a><a href="platform.html">Site map</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub <i class="lab-diagonal" aria-hidden="true"></i></a><a href="about.html#contact">Contact</a></div>
+    <div><strong>Lab</strong><a href="about.html">About us</a><a href="platform.html">Site map</a><a href="https://github.com/fmzbl-studio" target="_blank" rel="noopener">GitHub <i class="lab-diagonal" aria-hidden="true"></i></a><a href="about.html#contact">Contact</a><button type="button" class="lab-sound-toggle" aria-pressed="true">Sounds on</button></div>
   </div>`
+  document.dispatchEvent(new Event('fmzbl:chrome'))
   const dialog = document.createElement('dialog')
   dialog.className = 'lab-finder'
   dialog.setAttribute('aria-label','Search the lab')
@@ -120,12 +130,14 @@
     results.scrollTop=0
   }
   function show() {
+    cue('palette_open')
     dialog.showModal()
     input.focus()
     input.select()
     search()
   }
-  dialog.querySelector('button').onclick=()=>dialog.close()
+  dialog.querySelector('button').onclick=()=>{cue('palette_close');dialog.close()}
+  dialog.addEventListener('close', () => cue('palette_close'))
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
   input.oninput=search
   results.addEventListener('click',e=>{if(e.target.closest('a'))dialog.close()})
@@ -137,6 +149,11 @@
       else (e.target===input?results.firstElementChild:e.target.nextElementSibling)?.focus()
     }
   }
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[href]')
+    if (!link || link.host !== location.host || link.getAttribute('href').startsWith('#')) return
+    cue('nav')
+  })
   const finder=document.querySelector('.finder')
   if(finder) finder.onclick=show
   document.addEventListener('keydown',e=>{
