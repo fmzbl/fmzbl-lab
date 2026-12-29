@@ -2,17 +2,10 @@ import init, {run} from './assets/play/runtime.js'
 
 const el = id => document.getElementById(id)
 const art = el('art')
-const names = ['disc','leaf','crescent','triangle','sail']
-const colors = ['#eb4626','#182120','#164ac4','#ffb414','#006a59']
-const shapes = [
-  '<circle cy=".5" r=".5"/>',
-  '<path d="M0 0 Q1 .5 0 1 Q-1 .5 0 0"/>',
-  '<path d="M0 0 A.5 .5 0 1 1 -.48 .65 Q.38 .84 0 0"/>',
-  '<path d="M0 0 .59 .84H-.59Z"/>',
-  '<path d="M0 0 .65 .31 Q.4 1.18 -.65 .69Z"/>'
-]
+import {pieces as shapes} from './homeward-art.js'
+const names = ['bird','star','sun','boat','lighthouse']
 let weights = [5,3,4,6,3]
-let forms = [0,1,4,2,3]
+let forms = [0,1,2,3,4]
 let arms, points, nodes, frame, previous, time = 0
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -38,11 +31,11 @@ function solve() {
 }
 
 function build() {
-  art.innerHTML = '<rect width="640" height="494" fill="#e7e8df"/><g stroke="#172321" stroke-linecap="round">' +
+  art.innerHTML = '<rect width="640" height="494" fill="#131c20"/><g stroke="#dbdfcf" stroke-linecap="round">' +
     '<line stroke-width="1.5"/>'.repeat(9) +
-    '<line stroke-width="4"/>'.repeat(4) + '</g>' +
-    '<circle r="5" fill="#172321"/>'.repeat(4) +
-    forms.map((f,i)=>`<g fill="${colors[f]}"><g transform="scale(${38+weights[i]*10})">${shapes[f]}</g></g>`).join('')
+    '<line stroke-width="3"/>'.repeat(4) + '</g>' +
+    '<circle r="5" fill="#dbdfcf"/>'.repeat(4) +
+    forms.map((f,i)=>`<g><g transform="scale(${40+weights[i]*9})">${shapes[f]}</g></g>`).join('')
   // Frame the full span even when the rods turn edge-on.
   const [u,v,w,x] = points
   const left = -x-v-u-70
@@ -53,6 +46,12 @@ function build() {
   art.firstElementChild.setAttribute('width',width)
   art.firstElementChild.setAttribute('x',center-width/2)
   nodes = [art.firstElementChild, ...art.children[1].children, ...Array.from(art.children).slice(2)]
+  const stars = Array.from({length:31}, (_,i)=>{
+    const x = center-width/2+((i*.618034)%1)*width
+    const y = 25+(i*137)%418
+    return `<circle cx="${x}" cy="${y}" r="${i%3===0?2:1}" fill="#577578"/>`
+  })
+  art.firstElementChild.insertAdjacentHTML('afterend',stars.join(''))
   for (let i=0; i<5; i++) {
     const piece = nodes[18+i]
     piece.setAttribute('tabindex',0)
@@ -104,10 +103,10 @@ function draw() {
   const [c,d] = arm(0,a,170,300)
   const [e,f] = arm(2,r,76,218)
   hang(0,c,300,338)
-  hang(1,d,300,392)
-  hang(2,b,170,210)
-  hang(3,e,218,323)
-  hang(4,f,218,255)
+  hang(1,d,300,350)
+  hang(2,b,170,202)
+  hang(3,e,218,317)
+  hang(4,f,218,253)
 }
 function tick(now) {
   if (previous) time += Math.min(now-previous,50)/1000

@@ -24,6 +24,16 @@ editor. Company pages use `front.css`. Documentation navigation, search and foot
 `commons.css`. The application logos and interactive mosaic are
 local assets.
 
+## Homeward
+
+The homepage uses the web edition of Homeward and its poster from
+`~/fmzbl/Homeward/source/web.sh`. The checked-in files live in `assets/examples`.
+The interactive mobile uses vector drawings from the same renderer.
+To regenerate them from a local copy of the film project, use
+`python3 -B tools/homeward-art.py ~/fmzbl/Homeward/source` with the renderer’s
+Python dependencies installed. The website serves the generated
+`homeward-art.js` directly.
+
 ## Learning paths
 
 - [Validate an invoice batch](wiki-first-fix.html) follows an all-or-nothing validation fix through review and release.

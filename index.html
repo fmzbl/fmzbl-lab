@@ -17,19 +17,25 @@
 <div><div class="stamp"><img src="assets/cedron.svg" width="32" height="32" alt="">Cedron</div>
 <h1>Software as a <em>creative medium.</em></h1>
 <p>We believe the people closest to a problem should be able to shape the software that solves it. Cedron is our language for putting that idea into practice.</p>
-<a class="button" href="#work">Explore the idea ↓</a> <a class="link" href="script.html">The language</a>
+<a class="button" href="#film">Watch Homeward ↓</a> <a class="link" href="#work">How it works</a>
 </div>
 <figure id="studio">
-<figcaption><span>Study № 1 &nbsp; / &nbsp; Equilibrium</span><a href="#source" id="inspect">o[]o</a></figcaption>
-<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 494" role="group" aria-label="A mobile with four suspended arms and five painted shapes"></svg>
+<figcaption><span>Equilibrium</span><a href="#source" id="inspect">o[]o</a></figcaption>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 494" role="group" aria-label="A mobile of the bird, star, sun, boat and lighthouse from Homeward"></svg>
 <div class="controls"><button id="shuffle" disabled>Recompose ↻</button><button id="pause" disabled>Pause</button><button id="save" disabled>Save SVG ↓</button></div>
 <small id="state" role="status">Loading the Cedron interpreter…</small>
 <noscript>Enable JavaScript to compose a mobile.</noscript>
 </figure>
 </section>
-<section class="row" id="work"><h2>The art of leaving things open</h2>
-<div><p>Change the weight of a single piece and the balance shifts all the way up the sculpture. An artist working by hand might have to retie every thread above it.</p>
-<p>With Equilibrium, the artist chooses the shapes and weights. The program finds a way to keep every arm level.</p>
+<section class="row" id="film">
+<div><h2>Homeward</h2>
+<p>The leaf in Cedron’s emblem becomes a wing. A bird loses sight of its flock at sea. The light that guides it home comes from the lantern of Cedron Lab.</p>
+<a class="link" href="#work">From film to sculpture ↓</a></div>
+<div><video width="1280" height="720" style="height:auto" controls playsinline preload="none" poster="assets/examples/homeward.jpg" src="assets/examples/homeward.mp4" aria-label="Homeward, a short film by FMZBL Lab"></video></div>
+</section>
+<section class="row" id="work"><h2>A second life for the film</h2>
+<div><p>We took the bird, the star, the sun, the boat and the lighthouse out of the film and hung them from four rods. Change the weight of one piece and the balance shifts all the way up the sculpture.</p>
+<p>In the film, the animator decides where the bird lands. In <a href="#studio" class="link">Equilibrium</a>, you choose the pieces and the program finds a way to keep every arm level.</p>
 <p>Cedron’s Orbit operator, <a class="link" href="orbit.html">o[]o</a>, takes that rule and finds all four suspension points together. Each time you recompose the piece, Cedron solves a new set of equations in your browser.</p>
 <details id="source"><summary>The score for this composition</summary>
 <p>Each equation sets the left and right turning moments equal. The unknowns are distances from the left end of each rod. The model treats the rods and threads as weightless and each hanging piece as a point load.</p>

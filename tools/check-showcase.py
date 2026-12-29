@@ -22,6 +22,10 @@ with sync_playwright() as pw:
                 expect(page.locator('#contact a')).to_have_attribute('href', 'mailto:hello@fmzbl.com')
             if name == 'index':
                 expect(page.locator('#art [role="button"]')).to_have_count(5)
+                video = page.locator('#film video')
+                video.evaluate('(v) => { v.muted = true; return v.play() }')
+                assert abs(video.evaluate('v => v.duration') - 57.6) < .1
+                video.evaluate('v => v.pause()')
                 page.click('#shuffle')
                 expect(page.locator('#answer')).to_contain_text('Suspension points')
             if name == 'cedron':
