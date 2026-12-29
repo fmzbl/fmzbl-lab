@@ -40,7 +40,6 @@
 }
 </style>
 <link rel="stylesheet" href="showcase.css">
-<script type="module" src="showcase.js"></script>
 </head><body class="lab-home orbit">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
@@ -48,17 +47,10 @@
 <main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron.svg" width="70" height="70" alt="">Orbit</h1>
 <p class="intro">Usually a program goes one way: it takes inputs and computes an answer. Orbit, the symbolic operator inside Cedron, lets the same expression run in every direction. Given an unknown it follows it, solves it, differentiates it, or discovers the rule behind two examples.</p>
 <div class="actions"><a class="solid" href="cedron.html?example=discover#play">Cedron playground →</a><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#operators">Operators</a></div></div>
-<figure class="tryout" data-demo="orbit">
-<figcaption>Orbit · Discover a function</figcaption>
-<div aria-live="polite" aria-atomic="true">
-<pre><code>o[(= (?f 2) 4)
+<figure class="sample"><figcaption>Orbit · discover a function</figcaption><pre><code>o[(= (?f 2) 4)
   (= (?f 3) 9)]o[
-  (discover ?f)]o[(?f 5)]o</code></pre>
-<div class="readout"><strong>5 → 25</strong></div>
-<span class="status">Example output</span>
-</div>
-<div class="switch"><button type="button" aria-pressed="true" data-value="square">2 → 4, 3 → 9</button><button type="button" aria-pressed="false" data-value="cube">2 → 8, 3 → 27</button></div>
-</figure>
+  (discover ?f)]o[(?f 5)]o
+; 25</code></pre></figure>
 </section>
 
 <section class="band detail" id="idea">
@@ -93,7 +85,7 @@
 <div><p class="kicker">Why it matters</p><h2>Checks that prove, not guess.</h2></div>
 <div>
 <p>An agent can change one character and break a rule that holds for almost every input. Orbit compares the original and the patch over the whole domain and returns the first input where they differ — a runnable witness, not a sample.</p>
-<p>In <a href="cedron-lab.html">Cedron Lab</a> that becomes <code>cedron-lab orbit witness</code>: compare two budget rules across 65,536 inputs, download the failing test, and let a coding agent fix the rounding. In <a href="script.html">Cedron</a> the same operator powers the language itself.</p>
+<p>In <a href="cedron-lab.html">Cedron Lab</a> that becomes <code>cedron-lab orbit witness</code>: compare two rules across a range of inputs, download the failing test, and let a coding agent fix the rounding. In <a href="script.html">Cedron</a> the same operator powers the language itself.</p>
 <div class="story-steps">
 <div><h3>Exact</h3><p>Rational numbers, no floating-point drift, deterministic on every platform.</p></div>
 <div><h3>Offline</h3><p>No model or network call. It runs in the terminal, in the desktop app and in a browser WebAssembly tab.</p></div>

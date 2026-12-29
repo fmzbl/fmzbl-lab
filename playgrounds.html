@@ -62,7 +62,6 @@
 }
 </style>
 <link rel="stylesheet" href="showcase.css">
-<script type="module" src="showcase.js"></script>
 </head><body class="lab-home playgrounds">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
@@ -71,17 +70,10 @@
 <section class="mast showcase"><div><h1>Playgrounds</h1>
 <p class="intro">Cedron runs in the browser. From two examples Orbit discovers the rule that fits them; the source is editable and each change is evaluated in place.</p>
 <div class="actions"><a class="solid" href="cedron.html?example=discover#play">Playground →</a><a class="under" href="agent.html#workspace">Cedron Lab Lite</a></div></div>
-<figure class="tryout" data-demo="orbit">
-<figcaption>Orbit · Discover a function</figcaption>
-<div aria-live="polite" aria-atomic="true">
-<pre><code>o[(= (?f 2) 4)
+<figure class="sample"><figcaption>Orbit · discover a function</figcaption><pre><code>o[(= (?f 2) 4)
   (= (?f 3) 9)]o[
-  (discover ?f)]o[(?f 5)]o</code></pre>
-<div class="readout"><strong>5 → 25</strong></div>
-<span class="status">Example output</span>
-</div>
-<div class="switch"><button type="button" aria-pressed="true" data-value="square">2 → 4, 3 → 9</button><button type="button" aria-pressed="false" data-value="cube">2 → 8, 3 → 27</button></div>
-</figure>
+  (discover ?f)]o[(?f 5)]o
+; 25</code></pre></figure>
 </section>
 
 <section class="band"><h2>Choose a starting point</h2>

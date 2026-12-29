@@ -214,6 +214,14 @@
 <td>All read operations in the Core Script API catalog.</td>
 </tr>
 <tr>
+<td><code>sound</code></td>
+<td>Read interface sound through <code>sound/status</code> and <code>sound/cues</code>.</td>
+</tr>
+<tr>
+<td><code>sound-write</code> (alias <code>dj</code>)</td>
+<td>Control interface sound: <code>sound/play</code>, <code>sound/volume</code>, <code>sound/mute</code>, <code>sound/set</code>, <code>sound/reset</code>, <code>sound/theme</code>, <code>sound/ambient</code>, <code>sound/thinking</code>, <code>sound/render</code>. Every write also requires <code>core-write</code>.</td>
+</tr>
+<tr>
 <td><code>core-write</code></td>
 <td>All mutation operations in the catalog; every mutation also needs a domain write capability.</td>
 </tr>
@@ -771,6 +779,97 @@
 </tbody>
 </table>
 <p><code>workspace/status</code> reports the root layout derived from the explicit context. <code>workspace/tabs</code> and <code>app/state</code> read a window's <code>state.json</code> snapshot under the context process directory and never send a command. <code>workspace/scheduler</code> calls the existing <code>cedron-project::scheduler::state</code> snapshot and truncates at 64 KiB. Plugin operations inspect the layered registry built from the context's project and global plugin directories plus the current ephemeral session layer. The session layer comes from <code>CEDRON_PLUGIN_SESSION_DIR</code> when the host provides one; an isolated context uses its own <code>&lt;context&gt;/sessions/plugin-session</code> directory so tests and embedders never touch user state. Session plugins shadow project, global and bundled copies for this run and are never persisted into project or global registries. <code>plugins/check</code> parses and validates the manifest structure, name and at least one hook without installing or compiling the plugin; full hook compilation remains with the plugin registry and CLI. The <code>plugins/session-*</code> operations manage only the ephemeral session layer. Project and global mutations remain explicit CLI, app or Rust actions. <code>plugins/try</code> compiles and runs one hook from a supplied single-file or project bundle with fresh state, and <code>plugins/run</code> invokes a hook on the effective installed copy with session precedence. Both validate manifests, limits, unique names, paths and declared capabilities exactly like the registry and CLI. <code>storage/status</code> and <code>storage/plan</code> scan only the explicit context root areas with the default policy; cleanup is not exposed. Browser and Telegram status are read-only setting checks with no network call and no secret output. <code>updates/status</code> reads the update state cache file under the context home and the running package version without checking the network. <code>app/state</code> is a snapshot; all mutating app, approval, plugin administration, browser, Telegram and update install actions remain on the existing reviewed inbox, CLI or Rust paths.</p>
+<h3 id="sound-the-schedulers-dj-surface">Sound (the Scheduler's DJ surface)</h3>
+<p>The <code>sound/*</code> operations drive the same <code>cedron_core::sound::SoundDesk</code> engine as the visual window, so Scheduler (or any Cedron program with <code>sound-write</code>) can change the app's interface sound for the person. The <code>std/sound</code> module wraps them.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Access</th>
+<th>Arguments</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sound/status</code></td>
+<td>read</td>
+<td>—</td>
+<td>Settings (<code>enabled</code>, <code>muted</code>, <code>volume</code>, <code>ambient</code>, <code>ambient-volume</code>), <code>ambient-playing</code>, <code>thinking</code>, <code>track</code>, <code>cues</code>, <code>device</code>, <code>error</code>, <code>blocks</code>.</td>
+</tr>
+<tr>
+<td><code>sound/cues</code></td>
+<td>read</td>
+<td>—</td>
+<td>Every cue: <code>name</code>, <code>duration-ms</code>, <code>peak-db</code> (tenths of dB), <code>aliases</code>, <code>ambient</code>, <code>loop</code>, <code>replaced</code>.</td>
+</tr>
+<tr>
+<td><code>sound/play</code></td>
+<td>write</td>
+<td><code>cue</code></td>
+<td>Play a one-shot cue by name or alias.</td>
+</tr>
+<tr>
+<td><code>sound/volume</code></td>
+<td>write</td>
+<td><code>volume</code> 0..=100</td>
+<td>Set and persist the master cue volume.</td>
+</tr>
+<tr>
+<td><code>sound/mute</code></td>
+<td>write</td>
+<td><code>muted</code> bool</td>
+<td>Silence or restore this process without changing the saved setting.</td>
+</tr>
+<tr>
+<td><code>sound/set</code></td>
+<td>write</td>
+<td><code>cue</code>, <code>path</code>, <code>persist</code> bool</td>
+<td>Point a cue at a WAV (16-bit mono/stereo PCM, 44.1 kHz, at most 10 s); empty path restores the embedded default; <code>persist</code> keeps it for later windows.</td>
+</tr>
+<tr>
+<td><code>sound/reset</code></td>
+<td>write</td>
+<td><code>cue</code></td>
+<td>Restore one cue, or every cue when empty.</td>
+</tr>
+<tr>
+<td><code>sound/theme</code></td>
+<td>write</td>
+<td><code>folder</code></td>
+<td>Replace cues with the WAVs named after them in <code>folder</code> (<code>nav.wav</code>, <code>success.wav</code>, ...), or restore the embedded theme when empty.</td>
+</tr>
+<tr>
+<td><code>sound/ambient</code></td>
+<td>write</td>
+<td><code>action</code>, <code>path</code>, <code>volume</code></td>
+<td><code>""</code>/<code>on</code> starts the bed (a WAV at <code>path</code>, or the embedded loop) at optional <code>volume</code> 0..=100; <code>off</code> stops it; <code>volume</code> sets the ambient volume; <code>play</code> loops the WAV at <code>path</code>.</td>
+</tr>
+<tr>
+<td><code>sound/thinking</code></td>
+<td>write</td>
+<td><code>on</code> bool</td>
+<td>Turn the quiet thinking pulse loop on or off (audible only while the ambient layer is on).</td>
+</tr>
+<tr>
+<td><code>sound/render</code></td>
+<td>write</td>
+<td><code>cues</code>, <code>path</code>, <code>volume</code> 0..=100</td>
+<td>Mix the named cues, once each, into a WAV file with no device.</td>
+</tr>
+</tbody>
+</table>
+<p>The visual app API (<code>cedron-lab app call '{"op":"sound.play","cue":"success"}'</code>) exposes the same surface as <code>sound.status</code>, <code>sound.cues</code>, <code>sound.play</code>, <code>sound.volume</code>, <code>sound.enable</code>, <code>sound.mute</code>, <code>sound.set</code>, <code>sound.reset</code>, <code>sound.theme</code>, <code>sound.ambient</code>, <code>sound.thinking</code>, <code>sound.render</code>, plus <code>dj.intro</code> to show Scheduler's introduction again. These are distinct from the Sound tab's <code>sound.state</code>/<code>sound.control</code>, which read a program as music.</p>
+<h3 id="sound-example">Sound example</h3>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="lisp" tabindex="0"><code>(import "std/sound")
+
+(sound-play 'success)                         ; preview the success chime
+(sound-volume 0.4)                            ; quieter, persisted
+(sound-set 'error "my-thud.wav")              ; custom error cue, persisted
+(sound-ambient "pad.wav" 0.2)                 ; a track under the window
+(sound-cue-list)                              ; what exists
+(sound-render "success,notify" "preview.wav" 80)
+(sound-status)</code></pre></div>
 </section><section><h2 id="safety-model">Safety model</h2>
 <ul>
 <li>Rust owns the authoritative operations. The default backend calls existing <code>cedron-core</code> and <code>cedron-project</code> APIs; it does not bypass locks, approval flows, capability checks, planner typing or transactional writers.</li>

@@ -69,7 +69,7 @@
 <li>canceled, paused, completed, and orphaned runs remain resumable until deleted;</li>
 <li>transient provider failures retry on Fibonacci backoff without a default cap;</li>
 <li>Bash, terminal TUI, and Visual expose the same run/process/browser operations.</li>
-<li>a program's <code>config.cedr</code> (run options such as <code>(allow-tools)</code>, <code>(auto)</code>, <code>(think max)</code> and any UPPERCASE config/env variable) is applied to every run of it from every host, outranking the global config and inherited environment — see <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/blob/main/docs/CONFIGURATION.md#program-run-configuration-configfres">CONFIGURATION</a>;</li>
+<li>a program's <code>config.cedr</code> (run options such as <code>(allow-tools)</code>, <code>(auto)</code>, <code>(think max)</code> and any UPPERCASE config/env variable) is applied to every run of it from every host, outranking the global config and inherited environment — see <a href="wiki-settings.html#program-run-configuration-configcedr">CONFIGURATION</a>;</li>
 <li><code>CEDRON_AI_SHARED_PARALLEL=1</code> lets tool-using <code>[]</code> branches run concurrently in one working tree for programs that give each branch its own output directory and lock what branches share; otherwise tool-using squares run sequentially unless <code>CEDRON_AI_GIT_WORKTREES=1</code>.</li>
 </ul>
 <p>When a program needs particular run settings — tools, a model, concurrency, its own variables — write them in a <code>config.cedr</code> beside it rather than in a README or a wrapper script, so every host runs it the same way.</p>

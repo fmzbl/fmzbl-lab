@@ -2,8 +2,8 @@
 
 <div class="home-intro">
 <p class="eyebrow">Documentation</p>
-<p class="lead">What changes when a coding agent rounds a budget up?</p>
-<p>With 15 agents, a 4,096-token pool turns into an allowance of 4,110. <a href="cedron-lab.html">Compare 65,536 inputs</a>, download the failing test or <a href="script.html">discover a function with Orbit</a>.</p>
+<p class="lead">A language, a workspace and a runtime for working with coding agents.</p>
+<p>Compare a patch against the original rule in <a href="cedron-lab.html">Cedron Lab</a>, or <a href="script.html">discover a function with Orbit</a> in Cedron.</p>
 <div class="home-actions"><a class="action" href="wiki-library.html">Documentation index <span aria-hidden="true"><i class="lab-diagonal" aria-hidden="true"></i></span></a><a href="wiki-script-spec.html">Language specification <span aria-hidden="true"><i class="lab-diagonal" aria-hidden="true"></i></span></a></div>
 </div>
 
