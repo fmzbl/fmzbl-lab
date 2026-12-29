@@ -29,6 +29,8 @@ jobs:
           python3 tools/check-site.py http://127.0.0.1:8000
       - name: Product page demos
         run: python3 tools/check-showcase.py http://127.0.0.1:8000
+      - name: Folio and app bookmarks
+        run: python3 tools/check-folio.py http://127.0.0.1:8000
       - name: Proof receipts
         run: |
           cargo install --git https://github.com/fmzbl-studio/cedron.git --locked --bin cedr --root "$RUNNER_TEMP/cedr"

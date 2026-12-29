@@ -85,7 +85,7 @@
     app: {
       name: 'Visual app document', filename: 'app.cedr', args: '', lesson: '#app',
       about: 'Return a JSON interface document that Cedron Lab Lite can render as an interactive app.',
-      source: `(import (std json))
+      source: String.raw`(import (std json))
 
 (define report
   (json-parse
