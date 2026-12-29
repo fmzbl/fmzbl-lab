@@ -1,16 +1,25 @@
 (() => {
   const el = id => document.getElementById(id)
   const templates = {
+    double: {name:"Double an input", filename:"double.cedr", args:"21", lesson:"#play", about:"Change the input and run the expression.", source:"(define value (string->number (car args)))\n(* value 2)"},
+    'orbit-balance': {
+      name: 'Orbit · Equilibrium', filename: 'equilibrium.cedr', args: '', lesson: 'index.html#studio',
+      about: 'A mobile in balance. Edit the weights and lengths to explore a different arrangement.',
+      source: `o[(= (* 5 u) (* 3 (- 178 u)))
+  (= (* 8 v) (* 4 (- 204 v)))
+  (= (* 6 w) (* 3 (- 176 w)))
+  (= (* 12 x) (* 9 (- 320 x)))]o[(solve u v w x)]o[(!)]o[(list u v w x)]o`
+    },
     discover: {
       name: 'Orbit · discover a function', filename: 'discover.cedr', args: '', lesson: '#orbit',
-      about: 'Orbit tests powers 1 through 6 against the examples. Change 4 and 9 to 8 and 27, then run again.',
+      about: 'Change the example pairs and run the expression to explore how Orbit selects a rule.',
       source: `o[(= (?f 2) 4)
   (= (?f 3) 9)]o[
   (discover ?f)]o[(?f 5)]o`
     },
     restock: {
       name: 'Stock and pack sizes', filename: 'restock.cedr', args: '17 40 6',
-      about: 'A shop has 17 notebooks and needs 40. Each pack contains 6. Change the first argument to 34 to see how many packs the shop needs.',
+      about: 'Adjust the stock level, target and pack size to plan an order.',
       source: `(define stock (string->number (car args)))
 (define target (string->number (cadr args)))
 (define pack (string->number (caddr args)))
@@ -19,7 +28,7 @@
     },
     recovery: {
       name: 'Service recovery', filename: 'recovery.cedr', args: '80 1/2 3',
-      about: '80 services are offline. Half recover each hour. The output estimates how many remain offline after three hours. Change the middle argument to 3/4.',
+      about: 'Change the recovery rate and the duration of the disruption.',
       source: `(define offline (string->number (car args)))
 (define rate (string->number (cadr args)))
 (define hours (string->number (caddr args)))
@@ -27,17 +36,17 @@
     },
     orbit: {
       name: 'Orbit · follow a pipeline', filename: 'orbit.cedr', args: '', lesson: '#orbit',
-      about: 'Orbit keeps the transformation symbolic. This pipeline adds two, then multiplies by three.',
+      about: 'Follow a transformation through a sequence of operations.',
       source: 'o[(-> x (+ 2) (* 3))]o'
     },
     'orbit-solve': {
       name: 'Orbit · solve backward', filename: 'orbit-solve.cedr', args: '', lesson: '#orbit',
-      about: 'Reverse multiplication and addition to find the input that produces 21.',
+      about: 'Find the input that corresponds to a target.',
       source: 'o[(-> x (+ 2) (* 3))]o[(<- 21)]o'
     },
     'orbit-library': {
       name: 'Orbit · learn a function', filename: 'orbit-learn.cedr', args: '', lesson: '#orbit',
-      about: 'Each pair gives an input and its expected output. The library searches powers 1 to 6 and predicts the result for a new input.',
+      about: 'Explore how the library generalizes from paired examples.',
       source: `(import "std/orbit")
 (orbit-predict '((2 4) (3 9) (4 16)) 5)`
     },
@@ -80,10 +89,7 @@
 
 (define report
   (json-parse
-    "{\\"title\\":\\"Release checks\\",\\"subtitle\\":\\"payments-api 2.8.0\\",
-      \\"badge\\":{\\"text\\":\\"Ready\\",\\"tone\\":\\"ok\\"},
-      \\"metrics\\":[{\\"label\\":\\"Tests\\",\\"value\\":\\"42 / 42\\",\\"tone\\":\\"ok\\"}],
-      \\"actions\\":[{\\"id\\":\\"rerun\\",\\"label\\":\\"Run checks\\",\\"primary\\":true}]}"))
+    "{\"title\": \"The winter crossing\", \"subtitle\": \"Editorial notebook\", \"panels\": [{\"type\": \"log\", \"title\": \"Notes for revision\", \"lines\": [\"Check the names on the nautical chart.\", \"Read the opening aloud.\"]}]}"))
 
 (json-encode report)`
     }
@@ -101,6 +107,10 @@
   let worker = null
   let timer = null
   let current = 'discover'
+  el("open-app").onclick = () => {
+    try { window.openCedron("play."+(current.startsWith("local-")?templates[current].filename:current),templates[current].filename,source.value,parseArguments(args.value)) }
+    catch(error){ finish("Invalid arguments",error.message) }
+  }
   let fileNumber = 0
 
   for (const [id, template] of Object.entries(templates)) picker.add(new Option(template.name, id))

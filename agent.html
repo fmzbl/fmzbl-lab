@@ -5,7 +5,7 @@
 <meta name="description" content="Cedron Lab Lite is a browser agent workspace for Cedron: local model opt-in, project files, live WebAssembly execution, visual app previews, workflow inspection and project review.">
 <link rel="canonical" href="https://fmzbl.com/agent.html"><link rel="icon" href="assets/cedron-lite.svg"><link rel="stylesheet" href="studio.css?v=lab5"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="commons.css">
 <link rel="stylesheet" href="assets/play/visual-preview.css">
-<script defer src="commons.js"></script><script type="module" src="agent.js"></script>
+<script defer src="commons.js"></script><script defer src="launch.js"></script><script type="module" src="agent.js"></script>
 </head><body class="fl-body">
 <a class="skip" href="#main">Skip to content</a>
 <header class="labnav"><a class="lab-brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">FMZBL Lab</a><nav aria-label="Primary"><a href="wiki.html">Wiki</a><a href="agent.html">Cedron Lab Lite</a><a href="wiki-recipes.html">Examples</a><a href="versions.html">Releases</a></nav><button type="button" class="finder" aria-label="Search the lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search the lab</span><kbd>/</kbd></button></header>
@@ -13,7 +13,7 @@
 <main id="main">
 <section class="design-agent page-hero">
   <h1>Cedron Lab Lite</h1>
-  <p class="lede">Edit a file and run it to see the result beside the source. The sample project works without an AI model. For file imports, templates and review tools, switch to Full sandbox.</p>
+  <p class="lede">Develop Cedron projects alongside their live previews. The editor runs locally in the browser. Full sandbox adds file imports, templates and project review.</p>
   <div class="hero-actions">
     <a class="action" href="#workspace">Open workspace ↓</a>
     <a class="action action-quiet" href="#explore" id="hero-full">Full sandbox</a>
@@ -73,6 +73,7 @@
                 <button type="button" data-view="preview">Preview</button>
               </span>
               <button type="button" class="fl-btn" id="run-file">Run</button>
+              <button class="fl-btn" id="open-app">Open as app ↗</button>
               <button type="button" class="fl-btn" id="inspect-file">Inspect</button>
               <button type="button" class="fl-btn fl-btn-quiet" data-full hidden id="delete-file">Delete</button>
             </span>

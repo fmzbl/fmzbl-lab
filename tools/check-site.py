@@ -43,6 +43,7 @@ for name, doc in docs.items():
         if url.netloc != urlsplit(base).netloc:
             continue
         filename = unquote(url.path.lstrip('/')) or 'index.html'
+        if filename.endswith("/"): filename += "index.html"
         assert (root / filename).is_file(), (name, link)
         if url.fragment and filename in docs:
             assert unquote(url.fragment) in docs[filename].ids, (name, link)

@@ -5,7 +5,7 @@ body.support-page{background:var(--paper);color:var(--ink)}
 .support-page :is(.hero,.page-hero){width:min(88%,1280px);margin:0 auto;position:relative}
 .support-page .hero{min-height:0;display:block;padding:clamp(72px,12vw,168px) 0 clamp(48px,7vw,96px);border-bottom:1px solid var(--rule)}
 .support-page .hero>div{max-width:980px}
-.support-page .hero h1,.support-page .page-hero h1{font-size:clamp(56px,10.5vw,148px);line-height:.84;letter-spacing:-.085em;font-weight:500;margin:0 0 26px;max-width:11ch;text-wrap:balance}
+.support-page .hero h1,.support-page .page-hero h1{font-size:clamp(56px,10.5vw,148px);line-height:1.1;letter-spacing:-.035em;font-weight:500;margin:0 0 26px;max-width:11ch;text-wrap:balance}
 .support-page .hero p:not(.eyebrow),.support-page .page-hero .lede{max-width:64ch;font-size:clamp(18px,1.7vw,23px);line-height:1.45;color:#484741;margin:0}
 .support-page .eyebrow,.support-page .kicker{font:11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--action);margin:0 0 18px}
 .support-page .eyebrow:before,.support-page .kicker:before{content:"";display:inline-block;width:9px;height:9px;background:var(--coral);border-radius:50%;margin-right:10px}
@@ -16,7 +16,7 @@ body.support-page{background:var(--paper);color:var(--ink)}
 .support-page .layout aside a span{font:10px var(--mono);color:var(--action);margin-right:9px}
 .support-page .layout article{min-width:0}
 .support-page article section{padding:0 0 44px;margin:0 0 42px;border-bottom:1px solid var(--rule);scroll-margin-top:24px}
-.support-page article h2{font-size:clamp(32px,4.2vw,56px);line-height:.98;letter-spacing:-.055em;max-width:18ch;margin:0 0 18px}
+.support-page article h2{font-size:clamp(32px,4.2vw,56px);line-height:1.1;letter-spacing:-.035em;max-width:18ch;margin:0 0 18px}
 .support-page article h3{font-size:22px;letter-spacing:-.035em;margin:28px 0 10px}
 .support-page article p,.support-page article li,.support-page article dd{font-size:15px;line-height:1.7;color:#393832}
 .support-page article p{max-width:72ch}
@@ -44,7 +44,7 @@ body.support-page{background:var(--paper);color:var(--ink)}
 .support-page .page-hero h1{max-width:14ch}
 .support-page .section,.support-page .triage-section{width:min(88%,1280px);margin:0 auto;padding:clamp(52px,7vw,94px) 0;border-bottom:1px solid var(--rule)}
 .support-page .section-head{margin-bottom:34px}
-.support-page .section-head h2{font-size:clamp(36px,5.4vw,76px);line-height:.92;letter-spacing:-.07em}
+.support-page .section-head h2{font-size:clamp(36px,5.4vw,76px);line-height:1.1;letter-spacing:-.035em}
 .support-page .section-head .lede{font-size:16px;line-height:1.6;color:#514f48}
 .support-page .action{background:var(--coral);color:var(--ink);border-radius:2px;padding:12px 17px;font-size:13px}
 .support-page .action-quiet{background:transparent;border-color:var(--ink)}
@@ -57,6 +57,6 @@ body.support-page{background:var(--paper);color:var(--ink)}
 .support-page .read-card:last-child{border-right:0}
 @media(max-width:760px){.support-page .layout{grid-template-columns:1fr;gap:34px}.support-page .layout aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.support-page .layout aside>p{grid-column:1/-1}.support-page .hero h1,.support-page .page-hero h1{font-size:clamp(52px,15vw,94px)}.support-page .proof-meta div{grid-template-columns:1fr;gap:3px}}
 @media(max-width:480px){.support-page .layout aside{grid-template-columns:1fr}.support-page article table{font-size:12px}.support-page article :is(th,td){padding-right:6px}}
-.support-page .hero h1,.support-page .page-hero h1{font-size:clamp(44px,6.4vw,100px);line-height:1;letter-spacing:-.057em;max-width:16ch}
+.support-page .hero h1,.support-page .page-hero h1{font-size:clamp(44px,6.4vw,100px);line-height:1;letter-spacing:-.035em;max-width:16ch}
 .support-page .hero,.support-page .page-hero{padding-block:clamp(48px,6vw,100px)}
 @media(min-width:1024px){.support-page .hero::after{content:"";background:url(assets/lab-tiles.svg) center/contain no-repeat;position:absolute;top:50%;right:2%;transform:translateY(-50%) rotate(90deg);width:18%;aspect-ratio:1}.support-page .hero>div:first-child{max-width:75%}}

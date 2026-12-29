@@ -1006,3 +1006,5 @@ resetHint()
 selectFile(activePath)
 renderLedger()
 renderUsage()
+
+document.querySelector('#open-app').onclick = () => window.openCedron('lab.'+activePath,activePath,editor.value,[])

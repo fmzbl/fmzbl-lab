@@ -45,47 +45,45 @@
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main"><section class="mast showcase"><div><h1><img src="assets/cedron.svg" width="70" height="70" alt="">Orbit</h1>
-<p class="intro">Usually a program goes one way: it takes inputs and computes an answer. Orbit, the symbolic operator inside Cedron, lets the same expression run in every direction. Given an unknown it follows it, solves it, differentiates it, or discovers the rule behind two examples.</p>
-<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Cedron playground →</a><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#operators">Operators</a></div></div>
-<figure class="sample"><figcaption>Orbit · discover a function</figcaption><pre><code>o[(= (?f 2) 4)
-  (= (?f 3) 9)]o[
-  (discover ?f)]o[(?f 5)]o
-; 25</code></pre></figure>
+<p class="intro">Orbit lets a Cedron program express a relationship before every value is known. In Equilibrium, the artist chooses the pieces. Orbit finds the suspension points that balance them.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=orbit-balance#play">Cedron playground →</a><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#operators">Operators</a></div></div>
+<figure class="sample"><figcaption>Equilibrium · suspension point</figcaption><pre><code>o[(= (* 5 x) (* 3 (- 178 x)))]o[
+  (solve x)]o</code></pre></figure>
 </section>
 
 <section class="band detail" id="idea">
 <div><p class="kicker">The idea</p><h2>A language that can work backward.</h2></div>
 <div>
-<p>In most languages an expression is gone the moment it runs: you get a number and the structure is lost. In Cedron, <code>o[ ]o</code> opens a small world where values can stay symbolic. Each stage in the brackets is a step on the current expression. The stages share bindings and constraints, and every result is exact.</p>
-<p>That one idea unlocks things a normal formula cannot do. Write how to get from an input to an output, then ask for the input that produces a value. Describe two rules over a range, then ask for the first input where they disagree. Show two examples, then ask for the function that fits.</p>
-<p>Orbit never calls a model and never touches the network. It is deterministic, uses exact rational arithmetic, and every answer is checked before it is returned.</p>
+<p>In Cedron, <code>o[]o</code> keeps an expression available for further work. Each stage can reuse the relationships established by the previous stage.</p>
+<p>An artist can specify balance, a planner can set a target and an analyst can compare two policies. Each task begins with the relationships that matter and leaves an input open.</p>
+<p>Orbit evaluates expressions locally without calling an AI model.</p>
 </div>
 </section>
 
 <section class="band" id="operators">
 <p class="kicker">Every operator</p>
-<h2>What Orbit can do.</h2>
+<h2>Symbolic operations</h2>
 <div class="ops">
-<div class="op"><h3>Follow a pipeline <code>(-> x steps…)</code></h3><p>Build an expression from a value and a chain of operations. It stays symbolic.</p><pre>o[(-> x (+ 2) (* 3))]o</pre><span class="out">→ (* (+ x 2) 3)</span></div>
-<div class="op"><h3>Invert <code>(&lt;- target)</code></h3><p>Work backward from a result. Linear steps are undone directly; other expressions are solved for the unknown.</p><pre>o[(-> x (+ 2) (* 3))]o[(<- 21)]o</pre><span class="out">→ 5</span></div>
-<div class="op"><h3>Solve systems <code>(solve x y)</code></h3><p>Eliminate unknowns exactly over the rationals. A unique solution binds its variables for later stages.</p><pre>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o</pre><span class="out">→ ((x 7) (y 3))</span></div>
-<div class="op"><h3>Expand <code>(expand)</code></h3><p>Distribute products and powers into a canonical polynomial form.</p><pre>o[(-> x (+ 2) (* 3))]o[(expand)]o</pre><span class="out">→ (+ (* 3 x) 6)</span></div>
-<div class="op"><h3>Differentiate <code>(differentiate x)</code></h3><p>Symbolic derivative with the product, quotient, power, log and reciprocal rules.</p><pre>o[(expt x 3)]o[(differentiate x)]o</pre><span class="out">→ (* 3 (expt x 2))</span></div>
-<div class="op"><h3>Integrate <code>(integrate x)</code></h3><p>Antiderivatives for polynomials, sums, powers and simple rules; defers what it cannot reduce.</p><pre>o[(expt x 2)]o[(integrate x)]o</pre><span class="out">→ (/ (expt x 3) 3)</span></div>
-<div class="op"><h3>Substitute <code>(substitute x v)</code></h3><p>Replace a name with a value and reduce. Several substitutions compose in one run.</p><pre>o[(+ x y)]o[(substitute x 2)]o[(substitute y 3)]o</pre><span class="out">→ 5</span></div>
-<div class="op"><h3>Normalize <code>(normalize rule)</code></h3><p>Apply a rewrite rule, or a whole rule set, until the expression reaches a normal form.</p><pre>o[(not (and a b))]o[(normalize (=> (not (and ?a ?b)) (or (not ?a) (not ?b))))]o</pre><span class="out">→ (or (not a) (not b))</span></div>
-<div class="op"><h3>Discover <code>(discover ?f)</code></h3><p>From examples, search function families — powers, affine, quadratic, cubic, binary operators — and return the first that fits.</p><pre>o[(= (?f 2) 4) (= (?f 3) 9)]o[(discover ?f)]o[(?f 5)]o</pre><span class="out">→ 25</span></div>
-<div class="op"><h3>Witness <code>(witness domain…)</code></h3><p>Given two expressions and a domain, find the first input where they disagree, or prove they agree throughout the range.</p><pre>o[(witness ((x 0 10)) (<= x 5) (< x 5))]o</pre><span class="out">→ (((x 5)) #t #f)</span></div>
-<div class="op"><h3>Constraints <code>(inspect) (verify)</code></h3><p>Comparisons and logical forms accumulate as constraints; inequalities filter roots, and the result is verified before binding.</p><pre>o[(and (> x 0) (< x 10))]o[(= (square x) 25)]o[(solve x)]o</pre><span class="out">→ 5</span></div>
-<div class="op"><h3>Exact partial results</h3><p>An unresolved question stays visible instead of failing, and a contradiction returns the empty list.</p><pre>o[(= (+ x y) 10)]o[(solve x)]o</pre><span class="out">→ (solve x)</span></div>
+<div class="op"><h3>Follow a pipeline <code>(-> x steps…)</code></h3><p>Build an expression from a value and a chain of operations. It stays symbolic.</p><pre>o[(-> x (+ 2) (* 3))]o</pre></div>
+<div class="op"><h3>Invert <code>(&lt;- target)</code></h3><p>Work backward from a result. Linear steps are undone directly; other expressions are solved for the unknown.</p><pre>o[(-> x (+ 2) (* 3))]o[(<- 21)]o</pre></div>
+<div class="op"><h3>Solve systems <code>(solve x y)</code></h3><p>Eliminate unknowns exactly over the rationals. A unique solution binds its variables for later stages.</p><pre>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o</pre></div>
+<div class="op"><h3>Expand <code>(expand)</code></h3><p>Distribute products and powers into a canonical polynomial form.</p><pre>o[(-> x (+ 2) (* 3))]o[(expand)]o</pre></div>
+<div class="op"><h3>Differentiate <code>(differentiate x)</code></h3><p>Symbolic derivative with the product, quotient, power, log and reciprocal rules.</p><pre>o[(expt x 3)]o[(differentiate x)]o</pre></div>
+<div class="op"><h3>Integrate <code>(integrate x)</code></h3><p>Antiderivatives for polynomials, sums, powers and simple rules; defers what it cannot reduce.</p><pre>o[(expt x 2)]o[(integrate x)]o</pre></div>
+<div class="op"><h3>Substitute <code>(substitute x v)</code></h3><p>Replace a name with a value and reduce. Several substitutions compose in one run.</p><pre>o[(+ x y)]o[(substitute x 2)]o[(substitute y 3)]o</pre></div>
+<div class="op"><h3>Normalize <code>(normalize rule)</code></h3><p>Apply a rewrite rule, or a whole rule set, until the expression reaches a normal form.</p><pre>o[(not (and a b))]o[(normalize (=> (not (and ?a ?b)) (or (not ?a) (not ?b))))]o</pre></div>
+<div class="op"><h3>Discover <code>(discover ?f)</code></h3><p>From examples, search function families — powers, affine, quadratic, cubic, binary operators — and return the first that fits.</p><pre>o[(= (?f 2) 4) (= (?f 3) 9)]o[(discover ?f)]o[(?f 5)]o</pre></div>
+<div class="op"><h3>Witness <code>(witness domain…)</code></h3><p>Given two expressions and a domain, find the first input where they disagree, or prove they agree throughout the range.</p><pre>o[(witness ((x 0 10)) (<= x 5) (< x 5))]o</pre></div>
+<div class="op"><h3>Constraints <code>(inspect) (verify)</code></h3><p>Comparisons and logical forms accumulate as constraints; inequalities filter roots, and the result is verified before binding.</p><pre>o[(and (> x 0) (< x 10))]o[(= (square x) 25)]o[(solve x)]o</pre></div>
+<div class="op"><h3>Exact partial results</h3><p>An unresolved question stays visible instead of failing, and a contradiction returns the empty list.</p><pre>o[(= (+ x y) 10)]o[(solve x)]o</pre></div>
 </div>
 </section>
 
 <section class="band detail" id="why">
-<div><p class="kicker">Why it matters</p><h2>Checks that prove, not guess.</h2></div>
+<div><p class="kicker">Why it matters</p><h2>Comparing rules</h2></div>
 <div>
-<p>An agent can change one character and break a rule that holds for almost every input. Orbit compares the original and the patch over the whole domain and returns the first input where they differ — a runnable witness, not a sample.</p>
-<p>In <a href="cedron-lab.html">Cedron Lab</a> that becomes <code>cedron-lab orbit witness</code>: compare two rules across a range of inputs, download the failing test, and let a coding agent fix the rounding. In <a href="script.html">Cedron</a> the same operator powers the language itself.</p>
+<p>When an AI agent edits a rule, a reviewer needs to understand which decisions may change. Orbit Witness compares the versions across a specified range of inputs.</p>
+<p>The <a href="wiki-orbit.html">Orbit reference</a> covers the syntax and limits of the comparison.</p>
 <div class="story-steps">
 <div><h3>Exact</h3><p>Rational numbers, no floating-point drift, deterministic on every platform.</p></div>
 <div><h3>Offline</h3><p>No model or network call. It runs in the terminal, in the desktop app and in a browser WebAssembly tab.</p></div>

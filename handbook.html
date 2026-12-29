@@ -34,7 +34,7 @@ cedr --version</code></pre></div><p>If either command is missing, see <a href="v
 </section>
 <section id="args"><h2>Pass values to a script</h2>
 <p>Download <a download href="assets/guides/total.cedr">total.cedr</a> and open a terminal in its folder. The amounts represent cents.</p><div class="sample"><div class="bar">Two test cases</div><pre><code>cedr --safe total.cedr 125 75
-cedr --safe total.cedr 125 xx</code></pre></div><p>The first command returns <code>200</code>. The second asks for nonnegative amounts. The program converts the input strings to numbers and checks every value before summing. Silently skipping the invalid amount would give a plausible but incomplete total.</p>
+cedr --safe total.cedr 125 xx</code></pre></div><p>Compare the handling of valid and invalid amounts. The program converts the input strings to numbers and checks every value before summing. Silently skipping the invalid amount would give a plausible but incomplete total.</p>
 <p>For a second example, <a download href="assets/guides/commit-title.cedr">download commit-title.cedr</a> and pass a full commit title as one argument.</p><div class="sample"><div class="bar">Commit title rule</div><pre><code>cedr --safe commit-title.cedr APP-42 Fix login
 cedr --safe commit-title.cedr Fix login
 cedr --safe commit-title.cedr APP-42 Release readiness check</code></pre></div><p>Expect <code>OK</code>, <code>Start with APP-</code> and <code>Over limit by 10</code>. See <a href="plugins.html">the plugin workshop</a> to package the rule as a plugin with a panel.</p>
@@ -53,7 +53,7 @@ cedr --safe commit-title.cedr APP-42 Release readiness check</code></pre></div><
 <section id="orbit"><h2>Explore symbolic forms with Orbit</h2>
 <p>Orbit lets a Cedron Lab program manipulate expressions that contain unknown values or functions. It simplifies, solves supported constraints, and keeps unsupported calls as symbolic data rather than executing them. Orbit is available in Cedron 0.1.0 and in the browser editor.</p>
 <div class="sample"><div class="bar">Current source build</div><pre><code>cedr examples/orbit.cedr</code></pre></div>
-<p>The example prints <code>(((x 7) (y 3)) 5 25)</code>. Read the <a href="wiki-orbit.html">Orbit reference</a> for syntax, solving limits, rewrites and operator behavior.</p>
+<p>Read the <a href="wiki-orbit.html">Orbit reference</a> for syntax, solving limits, rewrites and operator behavior.</p>
 </section>
 <section id="errors"><h2>Troubleshooting</h2>
 <dl><dt><strong>Command not found</strong></dt><dd>Open a new terminal after installation. On macOS or Linux use <code>command -v cedron-lab</code>. In PowerShell use <code>Get-Command cedron-lab</code>. Check the path against the copy you installed.</dd>

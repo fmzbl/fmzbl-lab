@@ -10,8 +10,8 @@
 
 <main id="main">
 <section class="design-proofs page-hero">
-  <h1>Test Cedron examples.</h1>
-  <p class="lede">Each receipt pairs a real Cedron file and its SHA-256 hash with exact inputs and expected output. Run it in your browser through WebAssembly, or verify the same file locally with the <code>cedr</code> command.</p>
+  <h1>Reproducible examples</h1>
+  <p class="lede">Each example includes its source, file digest, input and expected output. Run the same program in the browser or with the standalone Cedron runner.</p>
   <div class="hero-actions">
     <a class="action" href="wiki-recipes.html">Browse code examples</a>
     <a class="action action-quiet" href="handbook.html">Command handbook</a>
@@ -26,10 +26,9 @@
   <div class="proof-grid">
     <article class="proof-card" data-proof="invoice-validation">
       <div class="proof-head"><span>Invoice validation</span></div>
-      <p class="proof-claim">One invalid line rejects the whole invoice batch.</p>
+      <p class="proof-claim">Validate invoice amounts as a batch.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>120 80</code></dd></div>
-        <div><dt>Expected output</dt><dd><code>200</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/total.cedr 120 80</code></dd></div>
       </dl>
@@ -47,10 +46,9 @@
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="invoice-rejection">
       <div class="proof-head"><span>Invoice rejection</span></div>
-      <p class="proof-claim">A malformed amount returns a validation message instead of a partial total.</p>
+      <p class="proof-claim">Check the handling of a malformed amount.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>120 bad 80</code></dd></div>
-        <div><dt>Expected output</dt><dd><code>Enter one or more nonnegative amounts in cents</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">b1fe836a1ffcebcd813a7bd5f72b4a74080c3c23766d92f335d0a3220873d7d9</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/total.cedr 120 bad 80</code></dd></div>
       </dl>
@@ -68,13 +66,12 @@
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="csv-summary">
       <div class="proof-head"><span>CSV summary</span></div>
-      <p class="proof-claim">A CSV score column produces row count, sum, mean and median.</p>
+      <p class="proof-claim">Explore a column of CSV data.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>name,score
 ana,4
 bo,8
 </code></dd></div>
-        <div><dt>Expected output</dt><dd><code>rows=2 sum=12 mean=6 median=6</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">74cc72798de4e6b803e108271e558cfe964c7ba53ad849f4d20991d2728843d7</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/csv_summary.cedr</code></dd></div>
       </dl>
@@ -103,10 +100,9 @@ bo,8
       <div class="proof-result" aria-live="polite"><span class="proof-status">Loading example…</span><pre class="proof-output"></pre></div>
     </article><article class="proof-card" data-proof="ai-workflow-gate">
       <div class="proof-head"><span>AI workflow gate</span></div>
-      <p class="proof-claim">A typed review workflow typechecks offline; ai-run executes the deterministic local body.</p>
+      <p class="proof-claim">Inspect and run a local review workflow.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd><code>40</code></dd></div>
-        <div><dt>Expected output</dt><dd><code>workflow=valid total=42</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">a63ef377779dd2fd14e9c8cc06ad88cbd8d62fde028b52931a9b3bc90e5557a9</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/release-ai-gate.cedr 40</code></dd></div>
       </dl>
@@ -131,10 +127,9 @@ bo,8
     </article>
     <article class="proof-card" data-proof="orbit">
       <div class="proof-head"><span>Symbolic discovery</span></div>
-      <p class="proof-claim">Orbit finds a power that fits three examples and predicts the result for 5.</p>
+      <p class="proof-claim">Infer a relationship from examples with Orbit.</p>
       <dl class="proof-meta">
         <div><dt>Input</dt><dd>Three pairs in the source</dd></div>
-        <div><dt>Expected output</dt><dd><code>25</code></dd></div>
         <div><dt>Source SHA-256</dt><dd><code class="hash">02e941c0d0e9f2a3406e47a828165d88be48c754a0a3bf194d4b9946455eb431</code></dd></div>
         <div><dt>CLI verification</dt><dd><code>cedr --safe assets/proofs/orbit.cedr</code></dd></div>
       </dl>

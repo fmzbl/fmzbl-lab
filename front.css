@@ -12,7 +12,7 @@ header{border-bottom:1px solid #cccfc7}
 header .button{padding:12px 20px;font-size:15px}
 .hero,.row{display:grid;grid-template-columns:46fr 54fr;gap:6%;align-items:center;padding:clamp(52px,6vw,96px) 0}
 h1,h2,h3,p{font-weight:400;margin:0}
-h1,h2{font-family:Georgia,serif;letter-spacing:-.055em;line-height:.94}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.15}
 h1{font-size:clamp(76px,8.6vw,124px);margin:26px 0}
 
 p{font-size:clamp(18px,1.5vw,22px);line-height:1.48;color:#444b49;max-width:43ch}
@@ -28,7 +28,7 @@ figcaption{border-bottom:1px solid #ffffff25}
 button{font:inherit;font-size:clamp(13px,1.3vw,16px);cursor:pointer;padding:10px clamp(8px,1.25vw,18px);border:1px solid #ffffff55;border-radius:30px;background:none;color:inherit}
 #shuffle,button:hover{color:#131c20;background:#ff876f}
 #state{display:block;text-align:center;padding:4px 10px 18px;color:#dbdfcf}
-.hero h1{font-size:clamp(58px,6.95vw,98px);line-height:.98}
+.hero h1{font-size:clamp(54px,6.6vw,94px);line-height:1.15}
 em{color:#b44431}
 .row p+p{margin-top:1em}
 .row p .link{margin:0;font-family:monospace}
@@ -37,7 +37,8 @@ details{margin-top:26px;border-top:1px solid #bbb;padding-top:20px}
 summary{font-size:20px;cursor:pointer;margin-bottom:14px}
 pre{overflow:auto;background:#172321;color:#fff;padding:20px;line-height:1.65}
 details p{font-size:17px}
-.row,footer{border-top:1px solid #bec0b8;align-items:start}
+.row,footer{align-items:start}
+.row+.row:not(#work){border-top:1px solid #dadad4}
 h2{font-size:clamp(42px,4.5vw,68px);max-width:12ch}
 h3{font-size:26px;letter-spacing:-.035em;margin-bottom:9px}
 .row a:has(h3){display:block;padding:26px 0;border-top:1px solid #ddd;text-decoration:none}
@@ -75,8 +76,8 @@ body{background:#f9f8f3}
 .coast,.tiles{width:100vw;margin-left:calc(50% - 50vw);background:center bottom/cover no-repeat}
 .coast{height:clamp(128px,19vw,340px);background-image:url(assets/coast.svg)}
 .tiles{height:clamp(54px,6.25vw,140px);background-image:url(assets/mosaic.svg)}
-#film{border:0;background:#ff876f;box-shadow:0 0 0 100vmax #ff876f;clip-path:inset(0 -100vmax)}
-#film video{box-shadow:9px 9px 0 #131c20}
+#film{border:0;background:#ff876f;width:100vw;margin-left:calc(50% - 50vw);padding-inline:calc(50vw - 50%);margin-top:-1px;position:relative}
+#film video{box-shadow:0 12px 36px #872a2026}
 .hero em{color:#cc3924}
 .hero .button{background:#b6ee72;color:#131c20}
 .hero .button:hover{background:#ff876f}
@@ -92,4 +93,8 @@ body{background:#f9f8f3}
 #products a:hover h3{color:inherit;text-decoration:underline}
 #products h2:after{content:"";display:block;width:72%;aspect-ratio:212/90;background:url(assets/flight.svg) center/contain no-repeat;margin-top:30px}
 @media(max-width:1050px){#products>div{grid-template-columns:1fr}}
-@media(max-width:800px){.hero{padding-bottom:18px}#film video{width:calc(100% - 8px)}#products h2:after{display:none}.coast{height:clamp(98px,24vw,160px)}}
+@media(max-width:800px){.hero{padding-bottom:18px}#film video{width:100%}#products h2:after{display:none}.coast{height:clamp(98px,24vw,160px)}}
+
+.hero>div,.row>*{min-width:0}
+.hero h1,.row h2{overflow-wrap:break-word}
+.controls,footer{flex-wrap:wrap}

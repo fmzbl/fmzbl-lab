@@ -68,12 +68,10 @@
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html" aria-current="page">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
 <main id="main">
 <section class="mast showcase"><div><h1>Playgrounds</h1>
-<p class="intro">Cedron runs in the browser. From two examples Orbit discovers the rule that fits them; the source is editable and each change is evaluated in place.</p>
-<div class="actions"><a class="solid" href="cedron.html?example=discover#play">Playground →</a><a class="under" href="agent.html#workspace">Cedron Lab Lite</a></div></div>
-<figure class="sample"><figcaption>Orbit · discover a function</figcaption><pre><code>o[(= (?f 2) 4)
-  (= (?f 3) 9)]o[
-  (discover ?f)]o[(?f 5)]o
-; 25</code></pre></figure>
+<p class="intro">Explore Cedron through editable programs. Start with the balance equations behind Equilibrium, or open a project in the browser studio.</p>
+<div class="actions"><a class="solid" href="cedron.html?example=orbit-balance#play">Playground →</a><a class="under" href="agent.html#workspace">Cedron Lab Lite</a></div></div>
+<figure class="sample"><figcaption>Equilibrium · suspension point</figcaption><pre><code>o[(= (* 5 x) (* 3 (- 178 x)))]o[
+  (solve x)]o</code></pre></figure>
 </section>
 
 <section class="band"><h2>Choose a starting point</h2>
@@ -87,6 +85,7 @@
 <section class="band"><h2>Things to run</h2>
 <div class="directory">
 <a href="orbit.html"><h3>Orbit</h3><p>The symbolic operator: follow, invert, solve, differentiate, discover and find a counterexample.</p></a>
+<a href="/folio/"><h3>Folio</h3><p>Write a manuscript and plan the remaining sessions with Orbit.</p></a>
 <a href="pantry.html"><h3>Pantry</h3><p>Split a delivery across food pantries and see how many boxes would cover every location.</p></a>
 <a href="proofs.html"><h3>Proof receipts</h3><p>Compare real outputs against saved expectations, in the browser and on the command line.</p></a>
 <a href="inspect.html"><h3>Plugin inspector</h3><p>Read a plugin manifest, its hooks and capabilities before you install it.</p></a>

@@ -85,6 +85,7 @@
   document.body.append(dialog)
   const input = dialog.querySelector('input'), results = dialog.querySelector('.lab-hits')
   const top = [
+    ["/folio/","Folio","Write a manuscript and plan editorial work"],
     ...products.map(([href,label,note])=>[href,label,note]),
     ['playgrounds.html','Playgrounds','Run scripts, inspect workflows or preview an app'],
     ['pantry.html','Pantry','Split a delivery across food pantries with Orbit'],

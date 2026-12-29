@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Build a plugin you can use on your next commit · FMZBL Lab wiki</title>
-<meta name="description" content="Build a plugin you can use on your next commit — FMZBL Lab wiki reference.">
+<title>A project plugin for Cedron Lab · FMZBL Lab wiki</title>
+<meta name="description" content="A project plugin for Cedron Lab — FMZBL Lab wiki reference.">
 <link rel="canonical" href="https://fmzbl.com/wiki-commit.html"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
@@ -56,8 +56,9 @@
 <a href="inspect.html">Plugin inspector</a>
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
-<article><h1 id="build-a-plugin-you-can-use-on-your-next-commit">Build a plugin you can use on your next commit</h1>
-<p class="lead">A practical guide to Cedron, from the first line of code to a team rollout. You do not need to know Cedron internals or Cedron beforehand; each step shows the exact file and command. For a shorter first look, read <a href="wiki-plugin-api.html">Plugins</a>. For installation scopes, events and host integration, read the <a href="wiki-plugin-framework-reference.html">framework guide</a>. The <a href="wiki-plugin-api.html#api-reference">API reference</a> lists every declaration, host procedure and management operation. This workshop uses plugin API 1.</p>
+<article><h1 id="a-project-plugin-for-cedron-lab">A project plugin for Cedron Lab</h1>
+<p class="lead">Build a Git title policy in Cedron, expose it as a workspace tool and share the configuration with a team. This workshop uses plugin API 1.</p>
+<p><a href="wiki-plugin-api.html">Plugin reference</a> · <a href="wiki-plugin-framework-reference.html">Framework</a> · <a href="wiki-plugin-api.html#api-reference">API</a></p>
 <section><h2 id="what-you-will-build">What you will build</h2>
 <p>Imagine a project where the first line of every Git commit starts with a ticket identifier. One team uses APP-, another uses OPS-, and you prefer no prefix on your own projects. Some review screens cut off long titles. A person should be able to change those rules without learning Cedron or editing the source.</p>
 <p>You will build <strong>Commit Check</strong>, a single file with three ways in.</p>

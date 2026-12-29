@@ -87,9 +87,9 @@ cedr --safe invoice-check.cedr 1250 300 75</code></pre></div>
     "Enter one or more nonnegative amounts in cents")</code></pre></div>
 <p>The corrected program validates every parsed amount before summing. A failed validation returns a message instead of a number, so the caller can tell the two outcomes apart. Save <a download="" href="assets/guides/check-invoice.sh">check-invoice.sh</a> beside the scripts and run the regression check.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>bash check-invoice.sh invoice-check.cedr</code></pre></div>
-<p>Expect a failure on the malformed batch. The script exits with status 1 so a build can catch the regression. Run it against the replacement.</p>
+<p>Compare the exit status with the replacement batch.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>bash check-invoice.sh invoice-batch.cedr</code></pre></div>
-<p>Expect three passing rows. Add another case such as <code>100 0 25</code> with expected total <code>125</code> before changing the implementation.</p>
+<p>Add a case of your own before changing the implementation.</p>
 </section><section><h2 id="put-the-fix-under-review">Put the fix under review</h2>
 <p>In a <strong>new empty Git project</strong> with the downloaded files and a configured Git identity, create a baseline and a separate change. These commands make local commits. Nothing is pushed.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>git init

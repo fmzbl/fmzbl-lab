@@ -25,7 +25,7 @@ a:hover,aside [aria-current]{color:var(--accent-text)}
 .hero p:not(.eyebrow){font-size:clamp(20px,2vw,27px);max-width:54ch;line-height:1.4;margin:18px 0 0}
 .eyebrow,.kicker,.label,aside>p:first-child{font:13px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent-text)}
 h1,h2,h3,h4{letter-spacing:-.045em;line-height:1.09;font-weight:500;text-wrap:balance}
-h1{font-size:clamp(48px,7.7vw,116px);margin:.2em 0;line-height:.99}
+h1{font-size:clamp(48px,7.7vw,116px);margin:.2em 0;line-height:1.1}
 h2{font-size:clamp(34px,3.8vw,58px);margin:.3em 0 .52em}
 h3{font-size:clamp(26px,2.2vw,34px);margin:1.5em 0 .5em}
 h4{font-size:22px}

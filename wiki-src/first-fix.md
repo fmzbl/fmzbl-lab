@@ -25,13 +25,13 @@ The corrected program validates every parsed amount before summing. A failed val
 bash check-invoice.sh invoice-check.cedr
 ```
 
-Expect a failure on the malformed batch. The script exits with status 1 so a build can catch the regression. Run it against the replacement.
+Compare the exit status with the replacement batch.
 
 ```sh
 bash check-invoice.sh invoice-batch.cedr
 ```
 
-Expect three passing rows. Add another case such as `100 0 25` with expected total `125` before changing the implementation.
+Add a case of your own before changing the implementation.
 
 ## Put the fix under review
 

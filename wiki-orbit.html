@@ -57,52 +57,45 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="orbit">Orbit</h1>
-<p class="lead">Orbit lets a Cedron program work with S-expressions that contain unknown values and functions. Try <code>cedr examples/orbit.cedr</code>. It prints <code>(((x 7) (y 3)) 5 25)</code>.</p>
+<p class="lead">Orbit is Cedron’s symbolic operator. It lets a program describe a relationship before all the values are known.</p>
+<p><a href="./#studio">Equilibrium</a> uses Orbit to compose a mobile. The artist selects the pieces. The program finds the suspension points. At the suspension point, the turning moments on either side of the arm must agree.</p>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (* 5 x) (* 3 (- 178 x)))]o[(solve x)]o</code></pre></div>
+<p>Here <code>x</code> measures the distance from the left end of the arm. The heavier piece hangs closer to the support. In the full composition, a lower arm contributes its entire weight to the arm above it.</p>
+<p>Run <code>cedr examples/orbit.cedr</code> for examples of systems of equations, inverse operations and function discovery.</p>
 <section><h2 id="follow-an-expression">Follow an expression</h2>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(-&gt; x (+ 2) (* 3))]o
-; (* (+ x 2) 3)
 
 o[(-&gt; x (+ 2) (* 3))]o[(expand)]o
-; (+ (* 3 x) 6)
 
-o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o
-; 5</code></pre></div>
+o[(-&gt; x (+ 2) (* 3))]o[(&lt;- 21)]o</code></pre></div>
 <p>The first form builds a pipeline. The second distributes multiplication. The third asks which input produces 21. You can also give the inverse steps directly in the order to undo them, as in <code>o[(&lt;- 21 (* 3) (+ 2))]o</code>.</p>
 <p>Write <code>o[</code>, <code>]o[</code> and <code>]o</code> without spaces inside the delimiters. Each stage holds zero or more forms. Forms run left to right and share bindings, constraints and the previous result. Use <code>(&amp;)</code> to insert that result into another expression. Empty stages keep it. A nested Orbit starts with a copy of the enclosing bindings and constraints and returns only its result.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(define x 4)
-  (+ x o[(define x 7) x]o)]o
-; 11</code></pre></div>
+  (+ x o[(define x 7) x]o)]o</code></pre></div>
 <p>All names inside the delimiters are symbolic. To supply a computed Scheme value, construct the stages as data and call the same interpreter directly.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(let ((n 21))
-  (orbit-run `(((= (-&gt; x (+ 2) (* 3)) ,n)) ((solve x)))))
-; 5</code></pre></div>
+  (orbit-run `(((= (-&gt; x (+ 2) (* 3)) ,n)) ((solve x)))))</code></pre></div>
 <p>The reader lowers <code>o[x]o[y]o</code> to <code>(orbit-run '((x) (y)))</code>. This also describes what <code>read_all</code> and quotation see. Outside Orbit, Scheme and workflow syntax keep their existing meanings.</p>
 </section><section><h2 id="solve-and-check-constraints">Solve and check constraints</h2>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o
-; ((x 7) (y 3))
 
-o[(and (&gt; x 0) (&lt; x 10))]o[(= (square x) 25)]o[(solve x)]o
-; 5</code></pre></div>
+o[(and (&gt; x 0) (&lt; x 10))]o[(= (square x) 25)]o[(solve x)]o</code></pre></div>
 <p>Top-level comparisons and logical forms accumulate as constraints. A single unknown yields a scalar for one verified solution, a list for several, or <code>()</code> for a detected contradiction. A unique solution binds its variables for later stages. An unresolved question stays visible, for example <code>o[(= (+ x y) 10)]o[(solve x)]o</code> yields <code>(solve x)</code>.</p>
 <p>The solver uses exact elimination for affine equalities over rational numbers. It also tests real roots of direct square equations with exact integer roots. Inequalities filter candidates. They do not generate an interval solution. Use <code>(inspect)</code> for the recorded constraints, <code>(verify)</code> to evaluate them under the current bindings, or <code>(!)</code> to require that all evaluate to true. Verification can return an unresolved expression. Both checks require at least one constraint.</p>
 <p>Orbit can also look up numeric facts about opaque calls using equalities between argument names. For example, <code>o[(= (foo x) 10)]o[(= x y)]o[(solve (foo y))]o</code> returns 10 without executing or defining <code>foo</code>. This lookup compares recorded facts and aliases only. It does not prove consistency of the entire system.</p>
 </section><section><h2 id="discover-an-operator">Discover an operator</h2>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(= (?f 2) 4)
   (= (?f 3) 9)]o[(discover ?f)]o[(!)]o[(?f 5)]o
-; 25
 
 o[(= (?op 2 3) 5)
-  (= (?op 4 6) 10)]o[(discover ?op)]o
-; +</code></pre></div>
+  (= (?op 4 6) 10)]o[(discover ?op)]o</code></pre></div>
 <p>Place the unknown call on one side of an equality. Discovery tries unary powers 1 through 6 or binary <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>expt</code> in that order. It returns and binds the first candidate satisfying all recorded constraints. A match establishes agreement with the examples only. An unsuccessful search returns the original discovery request. No model or external service runs.</p>
 </section><section><h2 id="teach-a-rewrite">Teach a rewrite</h2>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(pair a a)]o[(=&gt; (pair ?x ?x) (same ?x))]o
-; (same a)
 
 o[(match (point 2 3)
      ((point ?x ?y) (+ ?x ?y))
-     (_ 0))]o
-; 5</code></pre></div>
+     (_ 0))]o</code></pre></div>
 <p>Patterns match the whole reduced expression. A repeated capture must match the same structure. The wildcard <code>_</code> ignores one term. A rewrite applies once and leaves a nonmatch alone. A match tries clauses in order.</p>
 </section><section><h2 id="operator-reference">Operator reference</h2>
 <table>
@@ -176,8 +169,7 @@ o[(match (point 2 3)
   (slope-at '(expt x 3) 'x 2)
   (pipeline-input 21 '(+ 2) '(* 3))
   (orbit-normalize '(box (box item)) '(((box ?item) ?item)) 3)
-  (orbit-predict '((2 4) (3 9)) 5))
-; (((m 2) (b 3)) 12 5 item 25)</code></pre></div>
+  (orbit-predict '((2 4) (3 9)) 5))</code></pre></div>
 <table>
 <thead>
 <tr>

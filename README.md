@@ -1,6 +1,12 @@
 # FMZBL Lab
 
-[FMZBL Lab](https://fmzbl.com/) is based in Montevideo, Uruguay.
+[fmzbl.com](https://fmzbl.com/) is the public site for the Cedron suite, version 0.1.0. FMZBL Lab is a software and AI company in Montevideo, Uruguay.
+
+[![The flock from Homeward](assets/coast.svg)](https://fmzbl.com/#film)
+
+[Homeward](https://fmzbl.com/#film) and [Equilibrium](https://fmzbl.com/#studio) share the same artwork. The film follows a bird at sea. The interactive sculpture uses Cedron to balance the drawings as the composition changes.
+
+[**Folio**](https://fmzbl.com/folio/) is a writing workspace built with Cedron. The [standalone app and desktop plugin](https://github.com/fmzbl-studio/cedron-plugins/tree/main/folio) share the browser edition’s Orbit planner. Each browser project has a local bookmark. Export Markdown to take a manuscript and its checklist elsewhere.
 
 | Product | Guide |
 | --- | --- |
@@ -21,7 +27,7 @@ Run `python3 tools/check-showcase.py http://127.0.0.1:8000` against a local serv
 [About](about.html) covers the company and contact details. The
 [playground directory](playgrounds.html) routes readers to the appropriate
 editor. Company pages use `front.css`. Documentation navigation, search and footer live in `commons.js` and
-`commons.css`. The application logos and interactive mosaic are
+`commons.css`. The application logos and Homeward artwork are
 local assets.
 
 ## Homeward
@@ -36,17 +42,12 @@ Python dependencies installed. The website serves the generated
 
 ## Learning paths
 
-- [Validate an invoice batch](wiki-first-fix.html) follows an all-or-nothing validation fix through review and release.
-- [Code examples](wiki-recipes.html) provide downloadable programs. [Orbit](wiki-orbit.html) has seven live examples. The [review plugin builder](wiki-review-route.html#make-it-yours) exports a complete project hook.
-- [Learn Cedron](cedron.html) offers eleven editable examples and a source installation guide.
-- [Plugin workshop](plugins.html) opens with a live CI scheduler and continues with a plugin authoring tutorial.
-- [Handbook](handbook.html) and [releases](versions.html) cover commands, troubleshooting and platform selection.
-- [Wiki](wiki.html) collects the full reference and [language specification](wiki-script-spec.html) alongside the [documentation index](wiki-library.html) and plugin catalog.
-- [Cedron playground](cedron.html#play) runs Orbit examples, typed AI workflows and visual apps in the browser.
-- [Orbit](orbit.html) is the narrative page for the symbolic operator, with a live discovery demo in the hero.
-- [Cedron Lab Lite](agent.html) is the full browser agent workspace: project files, local folder access, WebAssembly runs, visual previews, workflow inspection, project review and repair loops. It offers Lite LFM2.5-350M (229 MB), Balanced Qwen2.5-0.5B (398 MB) and Full Qwen2.5-1.5B (986 MB) local model downloads. Full sandbox adds import/export, templates, view controls, workflow tree previews, Fix/Review modes, token usage and a persistent $0.00 local run ledger. Its reusable module lives in `~/code/cedron-lab/cedron-lab-lite`.
-- [Proof receipts](proofs.html) and the [plugin inspector](inspect.html) make claims runnable and plugins inspectable before install.
-- [Pantry](pantry.html) plans a delivery across food pantries with Orbit; [reparto](reparto.html) is the Spanish version with per-centre limits.
+- [Release workflow](wiki-first-fix.html) follows an invoice validator through review and release.
+- [Orbit](orbit.html) describes symbolic expressions and constraint solving. The [editor](cedron.html?example=orbit-balance#play) opens the original Equilibrium composition.
+- [Cedron Lab Lite](agent.html) supports local project files, live previews and optional on-device models. Its browser module lives in cedron-lab/cedron-lite.
+- [Plugin workshop](plugins.html) covers authoring and installation. The [inspector](inspect.html) reviews a manifest without executing it.
+- [Handbook](handbook.html), [downloads](versions.html) and [wiki](wiki.html) cover installation, reference material and troubleshooting.
+- [Pantry](pantry.html) and [Reparto](reparto.html) apply Cedron to distribution planning.
 
 ## Wiki build
 

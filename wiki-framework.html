@@ -57,8 +57,9 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Extend Cedron Lab</div>
 <article><h1 id="the-cedron-plugin-framework">The Cedron plugin framework</h1>
-<p class="lead">This page is the reference for how plugins fit into Cedron: installation scopes, hooks as extension points, event subscriptions, conversation routing, Cedron AI interop, live surfaces and the release checklist. If you have not built a plugin yet, start with <a href="wiki-plugin-api.html">Plugins</a> for the basic file and commands or the <a href="wiki-commit.html">workshop</a> for a guided build, then come back here for events, scopes and host integration.</p>
-<p>Write a Cedron file, check it, install it, and give it a job. A plugin can be as small as a filter or as involved as an interactive workspace. You can use the same code from the terminal, an app form, a scheduled task, or an Scheduler tool. Each of those entry points calls a function called a <strong>hook</strong>.</p>
+<p class="lead">The framework connects plugin code to Cedron Lab. Installation scope determines where a tool is available. Hooks define how it responds to events, and permissions determine which parts of the project it can access.</p>
+<p><a href="wiki-plugin-api.html">Plugin reference</a> · <a href="wiki-commit.html">Workshop</a></p>
+<p>A hook connects a plugin to an event. A terminal command, form submission, schedule or Scheduler action can call the same hook.</p>
 <table>
 <thead>
 <tr>

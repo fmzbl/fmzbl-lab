@@ -166,6 +166,7 @@ Read a manifest before installing it. For the difference between trying one hook
 
 '''
 families = {
+    "Writing and publishing": "folio",
     'Code review and releases': 'commit-check change-impact test-shards patch-review changelog-draft release-desk case-reducer workflow-lint',
     'Operations and handoffs': 'incident-desk log-alerts log-summary task-list work-requests shift-report fast-smart-reply notes-audit',
     'Files and business data': 'invoice-review csv-report json-inspect number-lines template-lab',

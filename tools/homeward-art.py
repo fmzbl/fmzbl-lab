@@ -67,11 +67,16 @@ def print_svg(name, width, height, draw):
     (root/'assets'/f'{name}.svg').write_text(drawing)
 
 def coast():
-    film.tr(720,0)
-    film.circle(342,118,96,film.R)
-    film.horizon(218,19,164,film.K,film.P,film.R,film.K)
-    film.horizon(273,116,218,film.R,film.K,film.P,film.R)
-    film.end()
+    # Draw whole overlapping discs. The frame crops the lower halves,
+    # avoiding fractional seams between adjacent semicircles.
+    film.circle(1062,118,96,film.R)
+    film.box(0,217,1440,58,film.K)
+    for x in range(-119,1600,164):
+        film.circle(x,218,82,film.K)
+    for x in range(-50,1660,218):
+        film.circle(x,278,110,film.R)
+    for x in range(4,1660,218):
+        film.circle(x,279,54,film.P)
     for x,y,r,u,j in [(70,101,36,1,1),(191,65,24,0,2),(323,98,51,.66,0),
                       (496,68,30,1,2),(632,109,25,0,0),(780,80,47,1,1),
                       (907,49,24,.45,0),(1183,106,43,1,0),(1350,62,33,0,2)]:
@@ -91,7 +96,7 @@ def mosaic():
         film.tr(i*90,0)
         bg,ink,accent=[(film.G,film.D,film.R),(film.A,film.K,film.P),
                        (film.D,film.G,film.A),(film.P,film.D,film.R)][i%4]
-        film.box(0,0,90,90,bg)
+        film.box(-.6,-1,91.2,92,bg)
         if i in (2,7,12):
             film.bird(46,48,26,.15*i,-.2,i%3,i==2)
         else:

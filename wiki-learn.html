@@ -58,30 +58,30 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="learn-cedron-by-batching-ci-tests">Learn Cedron by batching CI tests</h1>
 <p class="lead">A CI runner has six workers per batch. Twenty-four tests fit exactly. The twenty-fifth needs another batch. Write a small program that reports how many batches a pipeline should allocate and how many worker slots remain.</p>
-<p>By the end you’ll have a reusable <code>batches.cedr</code> file, a few test cases and a way to turn the calculation into a <a href="cedron.html#play">Cedron desktop panel</a>. All calculations run locally. You won’t need an account, a model or the desktop app.</p>
+<p>By the end you’ll have a reusable <code>batches.cedr</code> file, a few test cases and a way to turn the calculation into a <a href="cedron.html#play">Cedron Lab desktop panel</a>. All calculations run locally. You won’t need an account, a model or the desktop app.</p>
 <section><h2 id="start-in-the-browser">Start in the browser</h2>
 <p>Open <a href="cedron.html?example=double#play">Double a number</a>. Press <strong>Run</strong> to see what it does with <code>21</code>. Inside <strong>Edit double.cedr</strong>, replace both lines with this expression. You can ignore the Arguments field for now.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(* 4 6)</code></pre></div>
-<p>Run again. You should see <code>24</code>. The parentheses group an operation with its inputs. The first item tells Cedron what to do, in this case multiply. Put that expression inside another one.</p>
+<p>Run again. The parentheses group an operation with its inputs. The first item tells Cedron what to do, in this case multiply. Put that expression inside another one.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(- 25 (* 4 6))</code></pre></div>
-<p>You should see <code>1</code>. The inner expression counts the worker slots in four batches. The outer expression subtracts that capacity from the test count. You’ve just described the problem in Scheme, the language at the heart of Cedron.</p>
+<p>The inner expression counts the worker slots in four batches. The outer expression subtracts that capacity from the test count. You’ve just described the problem in Scheme, the language at the heart of Cedron.</p>
 <p>Stay in the editor for the next few sections or <a href="wiki-learn.html#install-the-command-line-runner">set up a terminal</a>. Replace the editor contents at each step. Every browser run starts with a fresh set of definitions. Save a copy before refreshing the page.</p>
 </section><section><h2 id="turn-one-calculation-into-a-rule">Turn one calculation into a rule</h2>
 <p>Try dividing the test count by the worker count.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(quotient 25 6)</code></pre></div>
-<p>The result is <code>4</code>. The integer quotient discards the remainder. That’s useful for counting full batches, but the pipeline still needs capacity for the tests left over.</p>
+<p>The integer quotient discards the remainder. That’s useful for counting full batches, but the pipeline still needs capacity for the tests left over.</p>
 <p>For six workers, add five before dividing. If the test count fits exactly, the extra five cannot create another batch. If even one test is left over, those five bring the count up to the next batch.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list (quotient (+ 24 5) 6)
       (quotient (+ 25 5) 6)
       (quotient (+ 30 5) 6))</code></pre></div>
-<p>Expect <code>(4 5 5)</code>. The parentheses in this result display a list of three answers. In the program, <code>list</code> collects the answers in the same order as the inputs.</p>
+<p>The parentheses in this result display a list of three answers. In the program, <code>list</code> collects the answers in the same order as the inputs.</p>
 <p>What if your CI runner has eight workers per batch? Give those quantities names. The allowance is always one less than the worker count.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define (batches-needed tests workers)
   (quotient (+ tests (- workers 1)) workers))
 
 (list (batches-needed 25 6)
       (batches-needed 25 8))</code></pre></div>
-<p>Expect <code>(5 4)</code>. The first expression defines a function. Each time you call it, <code>tests</code> and <code>workers</code> take their values from that call.</p>
+<p>The first expression defines a function. Each time you call it, <code>tests</code> and <code>workers</code> take their values from that call.</p>
 </section><section><h2 id="check-a-row-of-test-counts">Check a row of test counts</h2>
 <p>A pipeline engineer may want to compare several suite sizes. Start with the counts around one full batch and the empty suite.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(define (batches-needed tests workers)
@@ -89,7 +89,7 @@
 
 (define counts (list 0 1 5 6 7 24 25 30))
 (map (lambda (n) (batches-needed n 6)) counts)</code></pre></div>
-<p>Expect <code>(0 1 1 1 2 4 5 5)</code>. The <code>lambda</code> creates a one-input function that fixes the worker count at six. <code>map</code> calls it once per suite size and returns a list of answers.</p>
+<p>The <code>lambda</code> creates a one-input function that fixes the worker count at six. <code>map</code> calls it once per suite size and returns a list of answers.</p>
 <p><strong>Your turn.</strong> Change the worker count to eight. Work out which suite sizes fit in exactly one batch before you run it.</p>
 <details>
 <summary>Compare your answer</summary>
@@ -98,7 +98,7 @@
 </section><section><h2 id="read-the-pipeline-input">Read the pipeline input</h2>
 <p>Type <code>25 6</code> in <strong>Arguments</strong>. Replace the program with the following.</p>
 <div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>(list args (map string-&gt;number args))</code></pre></div>
-<p>You should see <code>(("25" "6") (25 6))</code>. Arguments arrive as strings, including the ones that look like numbers. Try <code>25 six</code>. The second list now contains <code>#f</code>, the false value, in place of the worker count.</p>
+<p>Arguments arrive as strings, including the ones that look like numbers. Try <code>25 six</code>. The second list now contains <code>#f</code>, the false value, in place of the worker count.</p>
 <p>A second problem is easier to miss. <code>0</code> converts to a number successfully but is not a valid worker count. Checking that the supplied values are whole counts, then checking their ranges, catches both mistakes.</p>
 </section><section><h2 id="save-a-complete-program">Save a complete program</h2>
 <p>Replace the editor contents with the following program. Restore the arguments to <code>25 6</code>, run it and look for <code>(batches 5 idle-slots 5)</code>.</p>
@@ -130,7 +130,7 @@
 <p>The estimate assumes all tests take comparable resources and workers can run independently. Real CI pipelines may also be limited by memory, service quotas, test ordering or shared fixtures.</p>
 </section><section><h2 id="install-the-command-line-runner">Install the command-line runner</h2>
 <p>Open Terminal on macOS or Linux, or PowerShell on Windows. Enter <code>cedr --version</code>. If that prints a version, you can already run the file. Otherwise follow the build steps below.</p>
-<p>The 0.1.0 release assets predate the new command name. For this course, build the current version. Install Git, stable Rust with Cargo and your operating system’s C or C++ build tools. Run the following command from a terminal.</p>
+<p>Download the <a href="versions.html">Cedron 0.1.0 runner</a> or build it from source. For a source build, install Git, stable Rust with Cargo and your operating system’s C or C++ build tools. Run the following command from a terminal.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cargo install --git https://github.com/fmzbl-studio/cedron.git --locked --bin cedr</code></pre></div>
 <p>Check the installation.</p>
 <div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr --version

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · FMZBL Lab wiki</title>
+<meta name="description" content="Folio — FMZBL Lab wiki reference.">
+<link rel="canonical" href="https://fmzbl.com/wiki-example-folio.html"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="wiki.css"><link rel="stylesheet" href="commons.css"><script defer src="commons.js"></script><script defer src="inline.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FMZBL Lab</a>
+<nav><a href="agent.html">Cedron Lab Lite</a><a href="wiki.html" aria-current="page">Wiki</a><a href="wiki-recipes.html">Examples</a><a href="cedron.html#play">Playground</a></nav>
+<button type="button" class="menu" aria-controls="sidebar" aria-expanded="false">Browse</button></header>
+<div class="wiki"><aside class="sidebar" id="sidebar">
+<div class="search"><label for="wiki-search">Search the wiki</label><div class="searchbox"><input id="wiki-search" type="search" placeholder="Search pages" aria-label="Search the wiki"><kbd>/</kbd></div><div class="results" aria-live="polite" aria-label="Search results" hidden></div></div>
+<nav aria-label="Wiki pages"><h2>Start here</h2>
+<a href="wiki.html">Wiki home</a>
+<a href="wiki-library.html">Full documentation index</a>
+<a href="wiki-recipes.html">Code examples</a>
+<a href="wiki-first-fix.html">01 · Validate the invoice</a>
+<a href="wiki-review-route.html">02 · Route the review</a>
+<a href="wiki-release-desk.html">03 · Build a release panel</a>
+<a href="wiki-release-notes.html">04 · Draft release notes</a>
+<h2>Cedron Lab</h2>
+<a href="wiki-workspace.html">Working in Cedron Lab</a>
+<a href="wiki-project.html">Projects and agents</a>
+<a href="wiki-portfolio.html">Portfolio</a>
+<a href="wiki-settings.html">Settings</a>
+<a href="wiki-runs.html">Detached runs</a>
+<a href="wiki-storage.html">Storage</a>
+<a href="wiki-updates.html">Updates</a>
+<h2>Cedron</h2>
+<a href="wiki-learn.html">Your first program</a>
+<a href="wiki-script-spec.html">Language specification</a>
+<a href="wiki-script-reference-complete.html">Full reference</a>
+<a href="wiki-orbit.html">Orbit expressions</a>
+<a href="wiki-cli.html">Command line</a>
+<a href="wiki-values.html">Values and forms</a>
+<a href="wiki-modules.html">Imports and modules</a>
+<a href="wiki-stdlib.html">Standard library</a>
+<a href="wiki-cookbook.html">Cookbook</a>
+<a href="wiki-workflows.html">Typed workflows</a>
+<a href="wiki-embedding.html">Embed in Rust</a>
+<a href="wiki-limits.html">Runtime limits</a>
+<h2>Extend Cedron Lab</h2>
+<a href="wiki-catalog.html" aria-current="page">Plugin catalog</a>
+<a href="wiki-commit.html">Commit title workshop</a>
+<a href="wiki-plugin-api.html">Plugin API</a>
+<a href="wiki-framework.html">Hooks and events</a>
+<a href="wiki-panels.html">Native panels</a>
+<a href="wiki-config-script.html">Script configuration</a>
+<a href="wiki-core.html">Core API</a>
+<a href="wiki-graphics.html">Graphics</a>
+<h2>Quick links</h2>
+<a href="agent.html">Cedron Lab Lite</a>
+<a href="handbook.html">Command handbook</a>
+<a href="cedron.html#play">Playground</a>
+<a href="plugins.html">Plugin workshop</a>
+<a href="wiki-recipes.html">Examples</a>
+<a href="inspect.html">Plugin inspector</a>
+<a href="versions.html">Releases</a></nav></aside>
+<main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Plugin catalog</div>
+<article><h1 id="folio">Folio</h1><p class="note">Run these examples from the <a href="wiki-catalog.html#set-up-the-examples">plugin catalog checkout</a>. The complete manifest is at the end of this page.</p>
+<p class="lead">Write a manuscript, manage editorial tasks and plan the remaining sessions in Folio. Each revision changes the schedule for the work ahead.</p>
+<p><a href="folio/">Open Folio in the browser</a>. Each project has a local bookmark. Export Markdown to keep a copy outside the browser.</p>
+<section><h2 id="in-cedron-lab">In Cedron Lab</h2>
+<p>From the plugin repository, run the following commands.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedron-lab plugin install folio
+cedron-lab visual</code></pre></div>
+<p>Open <strong>Folio</strong> in the application strip. <strong>Draft</strong> accepts new passages. For a full edit, open <strong>Revise</strong>, copy the draft and paste it into the revision field. Replace the text when ready. <strong>Undo last change</strong> restores the previous value of the last field saved.</p>
+<p>Use <strong>Tasks</strong> to record decisions, sources to check and edits to make. In <strong>Sessions</strong>, set the word goal and update the number of sittings left as the project advances. <strong>Copy Markdown</strong> takes the manuscript and checklist together.</p>
+<p>Each installation stores one project in local plugin state. The desktop and browser keep separate copies.</p>
+</section><section><h2 id="standalone">Standalone</h2>
+<p>Run from this directory with the Cedron runtime. Choose a new folder for each manuscript.</p>
+<div class="sample"><div class="bar">sh<button type="button">Copy</button></div><pre class="sh" tabindex="0"><code>cedr write.cedr coast new "A field guide to the coast"
+cedr write.cedr coast write "The path along the estuary disappears at high tide."
+cedr write.cedr coast task "Confirm the local name for the inlet"
+cedr write.cedr coast status
+cedr write.cedr coast plan 2400 6
+cedr write.cedr coast export &gt; coast.md</code></pre></div>
+<p>Edit <code>draft.md</code>, <code>title.md</code> and <code>tasks.md</code> directly in the project folder. Mark completed items with <code>- [x]</code>. The plan takes the total word goal and the remaining sessions. Try a different schedule without changing the manuscript.</p>
+</section><section><h2 id="orbit">Orbit</h2>
+<div class="sample"><div class="bar">Cedron<button type="button">Copy</button></div><pre class="scheme" tabindex="0"><code>o[(+ written (* sittings pace))]o</code></pre></div>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/folio/lib/project.cedr">The shared project code</a> sets this expression equal to the word goal and asks Orbit to solve for pace. Folio rounds cumulative milestones to keep the final session aligned with the goal. The word count uses whitespace boundaries.</p>
+<p>The browser runs <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/folio/folio.cedr">folio.cedr</a> with the title, draft, Markdown checklist, word goal and session count as strings. It returns JSON with the plan, task status and Markdown export. Run <code>sh build.sh</code> after editing the shared code or <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/folio/command.cedr">command.cedr</a>.</p>
+</section><section><h2 id="plugin-source">Plugin source</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/folio">All files</a> · <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/folio/plugin.cedr">Open folio/plugin.cedr</a></p>
+<div class="sample"><div class="bar">cedron<button type="button">Copy</button></div><pre class="cedron" tabindex="0"><code>(import "lib/project")
+(plugin "folio"
+  (version "0.1.0")
+  (capability state)
+  (page "Folio" ui)
+  (hook ui (event value)
+    (define (read-key k) (cedron-lab/get k ""))
+    (define (save k text)
+      (cedron-lab/put "before" (read-key k))
+      (cedron-lab/put "changed" k)
+      (cedron-lab/put k text))
+    (define (undo)
+      (let ((k (read-key "changed")))
+        (if (not (string-empty? k))
+            (begin (cedron-lab/put k (read-key "before"))
+                   (cedron-lab/put "changed" "")) #f)))
+    (define (join old sep new)
+      (if (string-empty? old) new (string-append old sep new)))
+    (define (toggle line i)
+      (if (equal? event (string-append "task-" (number-&gt;string i)))
+          (string-append (if (equal? value "true") "- [x] " "- [ ] ")
+                         (folio-task line)) line))
+    (define (rows lines row-fn)
+      (let loop ((left lines) (i 0) (out '()))
+        (if (null? left) (reverse out)
+            (loop (cdr left) (+ i 1) (cons (row-fn (car left) i) out)))))
+    (define (box line i)
+      (list "checkbox" (string-append "task-" (number-&gt;string i))
+            (folio-task line) (folio-done? line)))
+    (define (change)
+      (cond
+        ((equal? event "undo") (undo))
+        ((and (equal? event "goal") (folio-limit value 1000000)) (save "goal" value))
+        ((and (equal? event "sessions") (folio-limit value 365)) (save "sessions" value))
+        ((string-prefix? event "task-")
+         (save "tasks" (string-join (rows (folio-lines (read-key "tasks")) toggle) "\n")))
+        ((and (equal? event "add") (not (string-blank? value)))
+         (save "tasks" (join (read-key "tasks") "\n" (string-append "- [ ] " (trim value)))))
+        ((equal? event "tasks") (save "tasks" value))
+        ((string-blank? value) #f)
+        ((equal? event "append") (save "draft" (join (read-key "draft") "\n\n" value)))
+        ((member event '("title" "draft")) (save event value))
+        (else #f)))
+    (change)
+    (let* ((title (read-key "title"))
+           (name (if (string-empty? title) "Untitled" title))
+           (draft (read-key "draft"))
+           (tasks (read-key "tasks"))
+           (lines (folio-lines tasks))
+           (words (length (string-words draft)))
+           (goal (or (folio-limit (read-key "goal") 1000000) 1500))
+           (sessions (or (folio-limit (read-key "sessions") 365) 5))
+           (plan (folio-plan words goal sessions)))
+      (list "desktop"
+        (list "heading" name)
+        (list "progress" (min 100 (quotient (* words 100) goal))
+              (string-append (number-&gt;string words) " of " (number-&gt;string goal) " words"))
+        (list "row" (list "copy" "Copy Markdown" (folio-markdown name draft tasks))
+              (list "button" "undo" "Undo last change"))
+        (list "tabs"
+          (list "tab" "Draft"
+            (list "markdown" draft)
+            (list "multiline" "append" "Continue the draft" "Add passage")
+            (list "collapsible" "Revise"
+              (list "input" "title" "Project title" "Rename")
+              (list "copy" "Copy draft" draft)
+              (list "multiline" "draft" "Revised draft" "Replace draft")))
+          (list "tab" "Tasks"
+            (list "input" "add" "New task" "Add")
+            (cons "group" (rows lines box))
+            (list "collapsible" "Edit checklist"
+              (list "copy" "Copy checklist" tasks)
+              (list "multiline" "tasks" "Markdown checklist" "Replace checklist")))
+          (list "tab" "Sessions"
+            (list "strong" (if (&gt;= words goal) "Word goal reached"
+              (string-append "Next session · " (number-&gt;string (car plan)) (if (= (car plan) 1) " word" " words"))))
+            (list "label" (string-append (number-&gt;string sessions) (if (= sessions 1) " session remaining" " sessions remaining")))
+            (list "input" "goal" "Words (1–1000000)" "Set goal")
+            (list "input" "sessions" "Sessions (1–365)" "Set remaining")
+            (list "label" (string-append "Words per session · "
+              (string-join (map number-&gt;string plan) " · ")))))))))</code></pre></div>
+</section></article>
+<nav class="pager" aria-label="Continue reading"><a href="wiki-example-commit-check.html"><small>Next</small>Commit Check</a></nav>
+<footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-plugins/blob/main/folio/README.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
+<aside class="toc"><h2>On this page</h2><a href="#in-cedron-lab">In Cedron Lab</a><a href="#standalone">Standalone</a><a href="#orbit">Orbit</a><a href="#plugin-source">Plugin source</a></aside></div></body></html>

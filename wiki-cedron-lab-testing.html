@@ -57,7 +57,7 @@
 <a href="versions.html">Releases</a></nav></aside>
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron Lab</div>
 <article><h1 id="testing-cedron-lab-in-a-disposable-sandbox">Testing Cedron Lab in a disposable sandbox</h1>
-<p class="lead">Cedron Lab has live state: an Scheduler portfolio, sessions, process records, saved credentials, <code>cedron.cedr</code>/<code>config.cedr</code> scripts, and a Telegram bot that polls <code>getUpdates</code>. Tests, agent sessions, screenshots and audits must never touch that live state, a live installed <code>cedron-lab</code> binary, or <code>api.telegram.org</code>.</p>
+<p class="lead">Cedron Lab has live state: a Scheduler portfolio, sessions, process records, saved credentials, <code>cedron.cedr</code>/<code>config.cedr</code> scripts, and a Telegram bot that polls <code>getUpdates</code>. Tests, agent sessions, screenshots and audits must never touch that live state, a live installed <code>cedron-lab</code> binary, or <code>api.telegram.org</code>.</p>
 <p>The testing stack is Rust-only (plus declarative scenarios in Cedron AI and Cedron Lab Script). There is no Python test or audit tooling in the repository.</p>
 <section><h2 id="single-entry-point">Single entry point</h2>
 <p><code>cedron-qa</code> is the Rust QA binary and the one entry point for test orchestration, scenario execution, documentation audits and coverage status:</p>

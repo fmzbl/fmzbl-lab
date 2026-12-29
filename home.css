@@ -11,9 +11,9 @@ a:hover,button:hover{color:var(--action)}
 .skip{position:fixed;top:-70px}.skip:focus{top:10px;left:10px;background:white;padding:12px}
 main{width:min(89%,1440px);margin:auto}
 h1,h2,h3{font-weight:500;text-wrap:balance}
-h1{font-size:clamp(56px,5.95vw,98px);line-height:.99;letter-spacing:-.063em}
+h1{font-size:clamp(56px,5.95vw,98px);line-height:1.1;letter-spacing:-.035em}
 h1 span{color:var(--coral)}
-h2{font-size:clamp(40px,4.05vw,68px);line-height:1.04;letter-spacing:-.052em}
+h2{font-size:clamp(40px,4.05vw,68px);line-height:1.04;letter-spacing:-.035em}
 h3{font-size:clamp(26px,2.2vw,38px);line-height:1.12;letter-spacing:-.04em}
 main p{color:#494944;letter-spacing:-.01em;text-wrap:pretty}
 .front,.mast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4%;align-items:center;padding:clamp(64px,6vw,112px) 0}

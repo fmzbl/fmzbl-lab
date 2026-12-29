@@ -1,0 +1,7 @@
+#folio{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:5%;padding:clamp(22px,4vw,64px);border-radius:24px;margin:clamp(32px,6vw,96px) auto;background:#d3ead9;color:#172f29;max-width:1240px;box-sizing:border-box}
+#folio>*{min-width:0}
+#folio h2{font:clamp(42px,6vw,84px)/1 Georgia;letter-spacing:-.055em;margin:0 0 18px;color:inherit}
+#folio p{font:clamp(17px,1.4vw,22px)/1.48 Arial,sans-serif;letter-spacing:normal;margin:0 0 18px;color:inherit}
+#folio a{color:inherit;text-decoration:underline;text-underline-offset:5px}
+#folio img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 36px #12352515}
+@media(max-width:800px){#folio{grid-template-columns:100%;gap:26px}}

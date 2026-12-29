@@ -174,7 +174,7 @@ body:has(.guide-shell) :focus-visible, body:has(.script-guide) :focus-visible {
 }
 .script-guide .fs-example pre { max-width: 100%; overflow: auto; }
 .script-guide p code, .script-guide li code { overflow-wrap: anywhere; }
-.guide-masthead h1,.script-hero h1{font-size:clamp(50px,7vw,104px);line-height:.98;letter-spacing:-.06em;max-width:15ch}
+.guide-masthead h1,.script-hero h1{font-size:clamp(50px,7vw,104px);line-height:1.1;letter-spacing:-.035em;max-width:15ch}
 .script-hero,.guide-masthead{padding-block:clamp(56px,6vw,96px);min-height:0}
 .script-hero .action:not(.action-quiet){background:#191918;color:#f9f8f3}
 .script-hero .action:not(.action-quiet):hover{background:#ff5135;color:#191918}

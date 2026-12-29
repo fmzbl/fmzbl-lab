@@ -78,7 +78,7 @@ sudo apt install build-essential git curl pkg-config libssl-dev libgtk-3-dev lib
 cat install-cedron-lab.sh</code></pre></div>
 <p>After reading it, run <code>sh install-cedron-lab.sh</code>. Allow time for a full build.</p>
 <h3 id="windows-x64">Windows x64</h3>
-<p>The original 0.1.0 release contains a Windows executable but no bundled installer. Use the PowerShell build below to get the current desktop and runner together.</p>
+<p>The <a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron-lab/releases/tag/v0.1.0">Windows release</a> includes an installer. The PowerShell steps below build the desktop application and runner from source.</p>
 <p>Install <a target="_blank" rel="noopener" href="https://git-scm.com/downloads/win">Git</a> and the <a target="_blank" rel="noopener" href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">C++ Build Tools</a> including Desktop development with C++ and a Windows SDK. In a new PowerShell window, download and inspect the source installer.</p>
 <div class="sample"><div class="bar">powershell<button type="button">Copy</button></div><pre class="powershell" tabindex="0"><code>Invoke-WebRequest https://fmzbl.com/install/cedron-lab.ps1 -OutFile install-cedron-lab.ps1
 Get-Content .\install-cedron-lab.ps1</code></pre></div>

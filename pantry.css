@@ -1,5 +1,5 @@
 #main{width:min(90%,860px);margin:5vw auto 10vh;font:500 18px/1.45 InterTight,sans-serif}
-#main h1{font-size:clamp(62px,9vw,120px);line-height:1;letter-spacing:-.065em}
+#main h1{font-size:clamp(62px,9vw,120px);line-height:1;letter-spacing:-.035em}
 #main .lead,#main h2{font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:22px 0}
 #delivery,details{border-top:1px solid;margin-top:32px;padding-top:20px}
 .settings,#sites>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;align-items:end}

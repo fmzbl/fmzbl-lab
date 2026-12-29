@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · Cedron</title>
+<meta name="description" content="Write a manuscript, plan the sessions left before publication and track editorial work in Folio.">
+<link rel="icon" href="/assets/cedron.svg"><link rel="stylesheet" href="desk.css">
+<script defer src="/launch.js"></script><script type="module" src="desk.js"></script>
+</head><body>
+<header><a class="brand" href="/script.html"><img src="/assets/cedron.svg" width="36" alt="Cedron"> Folio</a>
+<select aria-label="Projects" id="projects"></select><button id="create">+ New project</button>
+<nav><button id="copy" title="Works in this browser only">Copy link</button><button id="fullscreen">Full screen</button><button class="primary" id="export">Export Markdown</button></nav></header>
+<main>
+<article>
+<div class="meta"><span>Manuscript</span><span id="status" role="status"></span></div>
+<textarea id="title" rows="1" placeholder="Untitled" aria-label="Project title"></textarea>
+<textarea id="draft" placeholder="Begin writing…" aria-label="Manuscript"></textarea>
+</article>
+<aside>
+<section class="plan">
+<img src="/assets/flight.svg" alt="">
+<h2>Writing plan</h2>
+<p id="count"></p><progress value="0" id="progress" aria-label="Draft progress"></progress>
+<div class="pair"><label>Word goal<input type="number" id="goal" min="1" max="1000000" required></label>
+<label>Sessions left<input type="number" id="sessions" min="1" max="365" required></label></div>
+<div class="orbit"><b>o[ ]o</b><span id="pace" role="status"></span></div>
+</section>
+<section><h2>Editorial tasks</h2><div id="tasks"></div>
+<form><input aria-label="New task" id="task" placeholder="Add a task" required><button aria-label="Add task">+</button></form></section>
+</aside>
+</main>
+<footer><span>Projects and bookmarks stay in this browser.</span><a href="/script.html">About Cedron</a><a href="folio.zip" download>Standalone app and plugin ↓</a><a href="https://github.com/fmzbl-studio/cedron-plugins/tree/main/folio">Plugin and installation ↗</a></footer>
+</body></html>

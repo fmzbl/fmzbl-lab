@@ -58,12 +58,13 @@
 <main id="main"><div class="crumbs"><a href="wiki.html">Wiki</a> / Cedron</div>
 <article><h1 id="changelog">Changelog</h1>
 <p class="lead">All notable changes to Cedron are documented here. The crate and embedded Cedron standard modules follow <a target="_blank" rel="noopener" href="https://semver.org/">Semantic Versioning</a>: <code>PACKAGE_VERSION</code> and <code>STDLIB_VERSION</code> are exported from <code>cedron::version</code> and both are <code>0.1.0</code> (first public release). Renames or removals from the portable surface are major changes; additive modules/procedures are minor; compatible fixes and documentation are patch changes.</p>
-<section><h2 id="unreleased">Unreleased</h2>
+<section><h2 id="010---2026-12-23">[0.1.0] - 2026-12-23</h2>
+<h3 id="orbit">Orbit</h3>
 <ul>
 <li><p>Added <a href="wiki-orbit.html">Orbit</a> symbolic S-expressions and <code>orbit-run</code> for bounded arithmetic, pipeline inversion, constraint solving, pattern rewrites and operator discovery. See <code>examples/orbit.cedr</code>.</p></li>
 <li><p>Added <code>std/orbit</code> with algebra, rules and search modules, symbolic pipeline helpers in <code>std/flow</code> and <code>slope-at</code> in <code>std/math</code>. The Scheme module limit is now 96 so the complete standard library fits.</p></li>
 </ul>
-</section><section><h2 id="010---2026-12-23">[0.1.0] - 2026-12-23</h2>
+<h3 id="language-and-runtime">Language and runtime</h3>
 <p>Run scripts and workflows with <code>cedr FILE.cedr</code>. The same entry rules apply to stdin, <code>--eval</code>, the REPL and <code>--typecheck</code>. Cedron is one unified language: Scheme forms, typed AI workflows and embedded typed regions are recognised automatically and run with one command.</p>
 <ul>
 <li>Write workflow prompts as <code>p"…"</code> and literal text as <code>s"…"</code>. Use triple quotes after the prefix for multiline text, JSON and backslashes. Scheme strings and apostrophe quotation retain their usual meaning.</li>
@@ -103,4 +104,4 @@
 </section></article>
 <nav class="pager" aria-label="Continue reading"><a href="wiki-script-compatibility.html"><small>Previous</small>Compatibility and testing</a><a href="wiki-script-licensing.html"><small>Next</small>Licensing</a></nav>
 <footer><a target="_blank" rel="noopener" href="https://github.com/fmzbl-studio/cedron/blob/main/CHANGELOG.md">Source · main</a><a href="index.html#company">FMZBL Lab · Montevideo, Uruguay</a></footer></main>
-<aside class="toc"><h2>On this page</h2><a href="#unreleased">Unreleased</a><a href="#010---2026-12-23">[0.1.0] - 2026-12-23</a></aside></div></body></html>
+<aside class="toc"><h2>On this page</h2><a href="#010---2026-12-23">[0.1.0] - 2026-12-23</a></aside></div></body></html>

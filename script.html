@@ -31,7 +31,7 @@
 }
 </style>
 <link rel="stylesheet" href="showcase.css">
-</head><body class="lab-home script">
+<link rel="stylesheet" href="folio/feature.css"></head><body class="lab-home script">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lab-shell"><div class="lab-inner"><a class="lab-wordmark" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="index.html#products">Products</a><a href="playgrounds.html">Playgrounds</a><a href="wiki.html">Wiki</a><a href="about.html">About</a></nav></div></header>
@@ -43,36 +43,35 @@
 </section>
 <div class="product-art" aria-hidden="true"></div>
 
+<section id="folio" aria-labelledby="folio-heading"><div><h2 id="folio-heading">Folio</h2><p>A writer knows the length of a commission and the mornings still free to write. How much work belongs to each morning?</p><p>In Folio, Cedron’s <strong>o[ ]o</strong> operator solves that question from the draft itself. Revise a passage or set aside a morning for research and the plan changes with it.</p><p>Folio runs in the browser, as a standalone Cedron program and as a Cedron Lab plugin.</p><a href="/folio/">Open Folio →</a></div>
+<a href="/folio/"><img src="assets/folio.png" width="1370" height="850" loading="lazy" alt="Open Folio, shown with a manuscript and editorial tasks"></a></section>
 <nav class="bites script-bites" aria-label="Start here">
 <ol>
 <li><details class="bite" id="orbit">
 <summary><span class="num">01</span><span class="bite-title">Solve backward.</span><span class="bite-note">Orbit</span><i class="plus" aria-hidden="true"></i></summary>
 <div class="bite-body">
 <p>Most programs start with an input and calculate an answer. Orbit runs the same expression the other way. Inside <code>o[ ]o</code> an unknown stays symbolic: the engine follows the pipeline, simplifies it, differentiates it, or solves it and hands back the input.</p>
-<div class="sample"><figcaption>Orbit · solve backward</figcaption><pre><code>o[(-> x (+ 2) (* 3))]o[(<- 21)]o
-; 5</code></pre></div>
-<p>That is the smallest example. The same interpreter discovers an operator from two examples (<code>o[(discover ?f)]o</code>), keeps systems of equations exact as rationals, checks a proposed answer with <code>(!)</code> and teaches rewrites with <code>(=&gt; pattern replacement)</code>. <code>std/orbit</code> exposes all of it to ordinary functions.</p>
+<div class="sample"><figcaption>Orbit · solve backward</figcaption><pre><code>o[(-> x (+ 2) (* 3))]o[(<- 21)]o</code></pre></div>
+<p>The interpreter discovers an operator from two examples (<code>o[(discover ?f)]o</code>), keeps systems of equations exact as rationals, checks a proposed answer with <code>(!)</code> and teaches rewrites with <code>(=&gt; pattern replacement)</code>. <code>std/orbit</code> exposes all of it to ordinary functions.</p>
 <p class="bite-more"><span>Harder questions</span><a class="under" href="wiki-orbit.html">Orbit guide</a><a class="under" href="#beyond">Constraints, discovery, derivatives</a></p>
 </div>
 </details></li>
 
 <li><details class="bite" id="beyond">
-<summary><span class="num">02</span><span class="bite-title">What else the engine does.</span><span class="bite-note">Three more reach</span><i class="plus" aria-hidden="true"></i></summary>
+<summary><span class="num">02</span><span class="bite-title">What else the engine does.</span><span class="bite-note">Symbolic operations</span><i class="plus" aria-hidden="true"></i></summary>
 <div class="bite-body">
 <p>Orbit does more than invert one pipeline. It works on systems of equations, on unknown functions and on derivatives:</p>
 <pre><code>o[(= (+ x y) 10)]o[(= (- x y) 4)]o[(solve x y)]o
-; ((x 7) (y 3))
 
 o[(= (?f 2) 4)
   (= (?f 3) 9)]o[(discover ?f)]o[(!)]o[(?f 5)]o
-; 25
 
 (import "std/orbit")
 (import "std/math")
-(orbit-line-through 1 5 3 9)     ; line through two points: ((m 2) (b 3))
-(slope-at '(expt x 3) 'x 2)      ; derivative at a value: 12
-(orbit-predict '((2 4) (3 9)) 5) ; examples to answer: 25</code></pre>
-<p>Three distinct mechanisms. <code>(solve x y)</code> eliminates unknowns exactly over the rationals and verifies the solution before binding it. <code>(discover ?f)</code> searches for a rule that satisfies every example, then <code>(?f 5)</code> applies it. <code>std/orbit</code> and the <code>std/math</code> derivative expose the same algebra to ordinary functions: a line through two points, a slope, a prediction from examples.</p>
+(orbit-line-through 1 5 3 9)
+(slope-at '(expt x 3) 'x 2)
+(orbit-predict '((2 4) (3 9)) 5)</code></pre>
+<p><code>(solve x y)</code> eliminates unknowns exactly over the rationals and verifies the solution before binding it. <code>(discover ?f)</code> searches for a rule that satisfies every example, then <code>(?f 5)</code> applies it. <code>std/orbit</code> and the <code>std/math</code> derivative expose the same algebra to ordinary functions: a line through two points, a slope, a prediction from examples.</p>
 <p class="bite-more"><span>Read the vocabulary</span><a class="under" href="wiki-script-reference-complete.html">Complete reference</a></p>
 </div>
 </details></li>
