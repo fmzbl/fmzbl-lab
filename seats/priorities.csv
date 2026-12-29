@@ -1,0 +1,396 @@
+rank,state,seat
+51,California,2
+52,Texas,2
+53,California,3
+54,Florida,2
+55,New York,2
+56,Texas,3
+57,California,4
+58,Pennsylvania,2
+59,Illinois,2
+60,California,5
+61,Florida,3
+62,Texas,4
+63,Ohio,2
+64,New York,3
+65,Georgia,2
+66,North Carolina,2
+67,California,6
+68,Michigan,2
+69,New Jersey,2
+70,Texas,5
+71,Florida,4
+72,Virginia,2
+73,California,7
+74,New York,4
+75,Washington,2
+76,Texas,6
+77,Pennsylvania,3
+78,California,8
+79,Illinois,3
+80,Arizona,2
+81,Massachusetts,2
+82,Tennessee,2
+83,Florida,5
+84,Ohio,3
+85,Indiana,2
+86,California,9
+87,New York,5
+88,Texas,7
+89,Georgia,3
+90,Maryland,2
+91,Missouri,2
+92,North Carolina,3
+93,California,10
+94,Wisconsin,2
+95,Michigan,3
+96,Colorado,2
+97,Minnesota,2
+98,Florida,6
+99,Texas,8
+100,New Jersey,3
+101,California,11
+102,Pennsylvania,4
+103,Illinois,4
+104,New York,6
+105,South Carolina,2
+106,Alabama,2
+107,Virginia,3
+108,California,12
+109,Texas,9
+110,Ohio,4
+111,Florida,7
+112,Louisiana,2
+113,Kentucky,2
+114,California,13
+115,Washington,3
+116,New York,7
+117,Georgia,4
+118,Texas,10
+119,North Carolina,4
+120,Oregon,2
+121,California,14
+122,Arizona,3
+123,Michigan,4
+124,Pennsylvania,5
+125,Florida,8
+126,Massachusetts,3
+127,Illinois,5
+128,Tennessee,3
+129,Oklahoma,2
+130,Texas,11
+131,Indiana,3
+132,California,15
+133,New York,8
+134,New Jersey,4
+135,Ohio,5
+136,California,16
+137,Connecticut,2
+138,Florida,9
+139,Texas,12
+140,Maryland,3
+141,Missouri,3
+142,Virginia,4
+143,Wisconsin,3
+144,California,17
+145,Georgia,5
+146,New York,9
+147,Pennsylvania,6
+148,Colorado,3
+149,Illinois,6
+150,North Carolina,5
+151,Texas,13
+152,Minnesota,3
+153,Utah,2
+154,Florida,10
+155,California,18
+156,Iowa,2
+157,Michigan,5
+158,Washington,4
+159,Nevada,2
+160,Texas,14
+161,Ohio,6
+162,California,19
+163,Arkansas,2
+164,New York,10
+165,Mississippi,2
+166,South Carolina,3
+167,Kansas,2
+168,New Jersey,5
+169,Arizona,4
+170,Florida,11
+171,Alabama,3
+172,Massachusetts,4
+173,California,20
+174,Texas,15
+175,Pennsylvania,7
+176,Tennessee,4
+177,Illinois,7
+178,Indiana,4
+179,Georgia,6
+180,Virginia,5
+181,California,21
+182,New York,11
+183,North Carolina,6
+184,Louisiana,3
+185,Texas,16
+186,Florida,12
+187,California,22
+188,Michigan,6
+189,Kentucky,3
+190,Ohio,7
+191,Maryland,4
+192,Missouri,4
+193,Texas,17
+194,New York,12
+195,California,23
+196,Pennsylvania,8
+197,Oregon,3
+198,Florida,13
+199,Washington,5
+200,Illinois,8
+201,Wisconsin,4
+202,New Jersey,6
+203,California,24
+204,Colorado,4
+205,Texas,18
+206,Georgia,7
+207,Minnesota,4
+208,New York,13
+209,Oklahoma,3
+210,California,25
+211,North Carolina,7
+212,Arizona,5
+213,Florida,14
+214,Virginia,6
+215,Texas,19
+216,Ohio,8
+217,Massachusetts,5
+218,Michigan,7
+219,California,26
+220,Tennessee,5
+221,Pennsylvania,9
+222,Indiana,5
+223,Illinois,9
+224,New Mexico,2
+225,New York,14
+226,Texas,20
+227,California,27
+228,Florida,15
+229,South Carolina,4
+230,Connecticut,3
+231,Alabama,4
+232,California,28
+233,New Jersey,7
+234,Georgia,8
+235,Texas,21
+236,Washington,6
+237,North Carolina,8
+238,New York,15
+239,Florida,16
+240,Ohio,9
+241,California,29
+242,Nebraska,2
+243,Maryland,5
+244,Missouri,5
+245,Pennsylvania,10
+246,Texas,22
+247,Illinois,10
+248,Michigan,8
+249,Louisiana,4
+250,California,30
+251,Utah,3
+252,Virginia,7
+253,Wisconsin,5
+254,Florida,17
+255,Arizona,6
+256,New York,16
+257,Iowa,3
+258,Idaho,2
+259,Kentucky,4
+260,California,31
+261,Texas,23
+262,Colorado,5
+263,Massachusetts,6
+264,Minnesota,5
+265,West Virginia,2
+266,Nevada,3
+267,Georgia,9
+268,Tennessee,6
+269,California,32
+270,Ohio,10
+271,Texas,24
+272,New Jersey,8
+273,Pennsylvania,11
+274,Indiana,6
+275,Florida,18
+276,North Carolina,9
+277,Arkansas,3
+278,New York,17
+279,Oregon,4
+280,Illinois,11
+281,California,33
+282,Mississippi,3
+283,Kansas,3
+284,Texas,25
+285,Washington,7
+286,Michigan,9
+287,California,34
+288,Florida,19
+289,Virginia,8
+290,New York,18
+291,California,35
+292,South Carolina,5
+293,Texas,26
+294,Oklahoma,4
+295,Pennsylvania,12
+296,Georgia,10
+297,Maryland,6
+298,Ohio,11
+299,Alabama,5
+300,Missouri,6
+301,Illinois,12
+302,California,36
+303,Florida,20
+304,Arizona,7
+305,North Carolina,10
+306,Texas,27
+307,New Jersey,9
+308,New York,19
+309,Massachusetts,7
+310,California,37
+311,Wisconsin,6
+312,Tennessee,7
+313,Michigan,10
+314,Texas,28
+315,Colorado,6
+316,California,38
+317,Florida,21
+318,Indiana,7
+319,Minnesota,6
+320,Louisiana,5
+321,Pennsylvania,13
+322,Connecticut,4
+323,New York,20
+324,Hawaii,2
+325,Washington,8
+326,California,39
+327,Ohio,12
+328,Illinois,13
+329,Texas,29
+330,Georgia,11
+331,Virginia,9
+332,Kentucky,5
+333,Florida,22
+334,California,40
+335,North Carolina,11
+336,Texas,30
+337,New York,21
+338,New Jersey,10
+339,California,41
+340,New Hampshire,2
+341,Pennsylvania,14
+342,Maine,2
+343,Michigan,11
+344,Florida,23
+345,Texas,31
+346,Arizona,8
+347,Maryland,7
+348,California,42
+349,Missouri,7
+350,Illinois,14
+351,Oregon,5
+352,Utah,4
+353,Ohio,13
+354,New York,22
+355,Massachusetts,8
+356,South Carolina,6
+357,Georgia,12
+358,California,43
+359,Texas,32
+360,Tennessee,8
+361,Iowa,4
+362,Alabama,6
+363,Florida,24
+364,Virginia,10
+365,Wisconsin,7
+366,North Carolina,12
+367,California,44
+368,Washington,9
+369,Indiana,8
+370,New York,23
+371,Texas,33
+372,Pennsylvania,15
+373,Nevada,4
+374,Colorado,7
+375,California,45
+376,Oklahoma,5
+377,New Jersey,11
+378,Illinois,15
+379,Minnesota,7
+380,Florida,25
+381,Michigan,12
+382,Ohio,14
+383,Texas,34
+384,Arkansas,4
+385,California,46
+386,New Mexico,3
+387,New York,24
+388,Georgia,13
+389,Mississippi,4
+390,California,47
+391,Louisiana,6
+392,Kansas,4
+393,Florida,26
+394,Texas,35
+395,Arizona,9
+396,Pennsylvania,16
+397,North Carolina,13
+398,California,48
+399,Massachusetts,9
+400,Illinois,16
+401,Maryland,8
+402,New York,25
+403,Virginia,11
+404,Kentucky,6
+405,Missouri,8
+406,Texas,36
+407,California,49
+408,Tennessee,9
+409,Ohio,15
+410,Florida,27
+411,Washington,10
+412,New Jersey,12
+413,Michigan,13
+414,Connecticut,5
+415,Nebraska,3
+416,Indiana,9
+417,Texas,37
+418,California,50
+419,Georgia,14
+420,New York,26
+421,South Carolina,7
+422,Pennsylvania,17
+423,Wisconsin,8
+424,Florida,28
+425,California,51
+426,Texas,38
+427,Illinois,17
+428,Rhode Island,2
+429,Alabama,7
+430,North Carolina,14
+431,Oregon,6
+432,Colorado,8
+433,California,52
+434,Montana,2
+435,Minnesota,8
+436,New York,27
+437,Ohio,16
+438,Texas,39
+439,Florida,29
+440,Arizona,10
+441,California,53
+442,Virginia,12
+443,Idaho,3
+444,Michigan,14
+445,New Jersey,13

@@ -35,3 +35,5 @@ jobs:
         run: |
           cargo install --git https://github.com/fmzbl-studio/cedron.git --locked --bin cedr --root "$RUNNER_TEMP/cedr"
           python3 tools/check-proofs.py "$RUNNER_TEMP/cedr/bin/cedr"
+      - name: Apportionment model
+        run: node tools/check-seats.mjs

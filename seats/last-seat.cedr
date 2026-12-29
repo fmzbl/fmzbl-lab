@@ -1,0 +1,118 @@
+; The last seat | FMZBL Lab
+; Run with cedr --safe last-seat.cedr
+; Data and verification: seats/ and tools/check-seats.mjs
+; State indexes start at zero. Output: all seat counts, ranks 51-445
+; as (index seat), additional population for each state's next seat,
+; then the three New York / Minnesota thresholds.
+(define (indices n)
+  (let loop ((i n) (result '()))
+    (if (= i 0) result (loop (- i 1) (cons (- i 1) result)))))
+(define (divisor seat) (* seat (- seat 1)))
+(define (square x) (* x x))
+
+; Compare squared priorities by cross multiplication. The order never
+; depends on a displayed decimal. Stop if an exact tie needs a rule.
+(define (ahead a b)
+  (let ((x (* (list-ref a 2) (list-ref b 3)))
+        (y (* (list-ref b 2) (list-ref a 3))))
+    (if (= x y) (error "Exact priority tie") (> x y))))
+(define (candidate i seat pop2) (list i seat pop2 (divisor seat)))
+(define (award populations)
+  (let loop ((remaining 395)
+             (queue (map (lambda (i p) (candidate i 2 (square p)))
+                         (indices (length populations)) populations))
+             (result '()))
+    (if (= remaining 0) (reverse result)
+        (let* ((ordered (sort queue ahead))
+               (top (car ordered))
+               (next (candidate (car top) (+ 1 (list-ref top 1)) (list-ref top 2))))
+          (loop (- remaining 1) (cons next (cdr ordered))
+                (cons (list (car top) (list-ref top 1)) result))))))
+
+; Solve the ratio of squared populations at which the priorities tie.
+; For NY 27 vs MN 8 this is o[(-> x (* 56) (/ 702))]o[(<- 1)]o.
+(define (tie-ratio challenger incumbent)
+  (orbit-run (list (list (list '-> 'x (list '* (divisor incumbent))
+                               (list '/ (divisor challenger)))) '((<- 1)))))
+(define (threshold p q ratio add remove)
+  (define (wins n)
+    (> (* (denominator ratio) (square (+ p (* add n))))
+       (* (numerator ratio) (square (- q (* remove n))))))
+  (let loop ((low 0) (high (if (= remove 1) q 100000000)))
+    (if (= (+ low 1) high)
+        (if (and (wins high) (not (wins low))) high (error "Unbracketed threshold"))
+        (let ((mid (quotient (+ low high) 2)))
+          (if (wins mid) (loop low mid) (loop mid high))))))
+
+(define (report populations)
+  (define order (award populations))
+  (define winners (reverse (take order 385)))
+  (define ids (indices 50))
+  (define counts
+    (map (lambda (i) (+ 1 (length (filter (lambda (row) (= (car row) i)) winners)))) ids))
+  (define (gain i)
+    (let* ((other (car (filter (lambda (row) (not (= (car row) i))) winners)))
+           (ratio (tie-ratio (+ 1 (list-ref counts i)) (list-ref other 1))))
+      (threshold (list-ref populations i) (list-ref populations (car other)) ratio 1 0)))
+  (define last-row (car winners))
+  (define first-out (list-ref order 385))
+  (define ratio (tie-ratio (list-ref first-out 1) (list-ref last-row 1)))
+  (define p (list-ref populations (car first-out)))
+  (define q (list-ref populations (car last-row)))
+  (list counts order (map gain ids)
+        (list (threshold p q ratio 1 0) (threshold p q ratio 0 1) (threshold p q ratio 1 1))))
+
+; Census Table 1, alphabetical order. Only the population column enters the calculation.
+(define populations '(
+  5030053 ; Alabama
+  736081 ; Alaska
+  7158923 ; Arizona
+  3013756 ; Arkansas
+  39576757 ; California
+  5782171 ; Colorado
+  3608298 ; Connecticut
+  990837 ; Delaware
+  21570527 ; Florida
+  10725274 ; Georgia
+  1460137 ; Hawaii
+  1841377 ; Idaho
+  12822739 ; Illinois
+  6790280 ; Indiana
+  3192406 ; Iowa
+  2940865 ; Kansas
+  4509342 ; Kentucky
+  4661468 ; Louisiana
+  1363582 ; Maine
+  6185278 ; Maryland
+  7033469 ; Massachusetts
+  10084442 ; Michigan
+  5709752 ; Minnesota
+  2963914 ; Mississippi
+  6160281 ; Missouri
+  1085407 ; Montana
+  1963333 ; Nebraska
+  3108462 ; Nevada
+  1379089 ; New Hampshire
+  9294493 ; New Jersey
+  2120220 ; New Mexico
+  20215751 ; New York
+  10453948 ; North Carolina
+  779702 ; North Dakota
+  11808848 ; Ohio
+  3963516 ; Oklahoma
+  4241500 ; Oregon
+  13011844 ; Pennsylvania
+  1098163 ; Rhode Island
+  5124712 ; South Carolina
+  887770 ; South Dakota
+  6916897 ; Tennessee
+  29183290 ; Texas
+  3275252 ; Utah
+  643503 ; Vermont
+  8654542 ; Virginia
+  7715946 ; Washington
+  1795045 ; West Virginia
+  5897473 ; Wisconsin
+  577719 ; Wyoming
+))
+(report populations)
