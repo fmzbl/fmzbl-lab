@@ -19,20 +19,24 @@ p{font-size:clamp(18px,1.5vw,22px);line-height:1.48;color:#444b49;max-width:43ch
 .hero p,#clients p{margin-bottom:32px}
 .link{display:inline-block;margin:14px 0}
 .hero .link{margin-left:20px}
-.poster{container-type:inline-size;border-radius:22px;overflow:hidden;background:#172f85;color:white}
-.art{display:grid;place-items:center;height:68cqw;position:relative;overflow:hidden;background:repeating-conic-gradient(from 14deg at 71% 31%,#355acb 0 9deg,#2949bd 9deg 18deg)}
-.art:before{content:"";position:absolute;width:45%;aspect-ratio:1;border-radius:50%;background:#ff856c;top:6%;right:7%}
-.ticket{position:relative;transform:rotate(-10deg);display:flex;background:#fff6df;color:#182541;width:79%;border-radius:2cqw;box-shadow:0 2cqw #131f55,0 5cqw 7cqw #07153766;font:italic 4cqw Georgia,serif}
-.ticket>div{padding:4cqw 5cqw;flex:1}
-small,.stub span{display:block;font:600 2.2cqw Tight,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-output{display:block;font:19cqw/.98 Georgia,serif;letter-spacing:-.08em}
-.ticket .stub{flex:none;border-left:.45cqw dashed;padding:4cqw 3cqw;text-align:center;font:7cqw Georgia,serif}
-.stub span{font-size:1.8cqw;margin:1cqw 0 3cqw}
-i{display:block;height:12cqw;background:repeating-linear-gradient(90deg,currentColor 0 .35cqw,transparent .35cqw .8cqw,currentColor .8cqw 1.6cqw,transparent 1.6cqw 2cqw,currentColor 2cqw 2.2cqw,transparent 2.2cqw 2.8cqw)}
-.control{padding:5cqw 6cqw}
-label{display:flex;justify-content:space-between;font-size:clamp(18px,4cqw,26px)}
-input{width:100%;margin:16px 0;accent-color:#ff947e;cursor:pointer}
-#status{font-size:14px;color:#dbe4ff}
+figure{margin:0;background:#142529;color:#faf9f4;border-radius:14px;padding:clamp(22px,3.5vw,54px)}
+figcaption{display:flex;justify-content:space-between;color:#dce8e5;border-bottom:1px solid #ffffff38;padding-bottom:22px;margin-bottom:32px}
+figcaption span,small{color:#bbcdce}
+figure h2{font-size:clamp(32px,3.4vw,50px);max-width:none}
+figure p{font-size:18px;color:#dce8e5;margin:18px 0 26px}
+fieldset{position:relative;border:0;padding:0;margin:0;min-width:0}
+legend,input{position:absolute;clip-path:inset(50%);overflow:hidden;opacity:0;width:1px;height:1px}
+label{display:inline-block;padding:9px 12px;font-size:14px;border-radius:6px;cursor:pointer;color:#dce8e5}
+input:checked+label{background:#faf9f4;color:#142529}
+input:focus-visible+label{outline:3px solid #ff957d;outline-offset:2px}
+fieldset div{margin:20px 0}
+strong{font:52px Georgia,serif;color:#ff957d;vertical-align:middle;margin-right:10px}
+.after strong{color:#b8ec99}
+.bar{height:7px;background:repeating-linear-gradient(90deg,#ff957d 0 8%,transparent 8% 9.1%)}
+.after .bar{background:#b8ec99}
+fieldset a{text-decoration:underline;text-underline-offset:4px}
+#patch:checked~.after,#repair:checked~.before{display:none}
+.hero h1{font-size:clamp(54px,7vw,100px)}
 .row,footer{border-top:1px solid #bec0b8;align-items:start}
 h2{font-size:clamp(42px,4.5vw,68px);max-width:12ch}
 h3{font-size:26px;letter-spacing:-.035em;margin-bottom:9px}
@@ -43,6 +47,7 @@ h3{font-size:26px;letter-spacing:-.035em;margin-bottom:9px}
 #products p{margin-left:64px;font-size:18px}
 footer{padding:30px 0 48px}
 @media(max-width:800px){
+label{font-size:13px;padding:8px}
 header{flex-wrap:wrap;gap:20px 6px}
 nav{order:3;width:100%;justify-content:space-between}
 .brand{font-size:19px;gap:6px}

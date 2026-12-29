@@ -2,46 +2,49 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cedron by FMZBL Lab — Tools for everyday decisions</title>
-<meta name="description" content="Build a calculator, check invoices or plan a delivery with Cedron. Try a live example in your browser.">
+<title>Cedron Lab — AI software development and review | FMZBL Lab</title>
+<meta name="description" content="Direct AI agents, inspect their changes and test whether a proposed fix preserves the rules your software depends on.">
 <link rel="canonical" href="https://fmzbl.com/">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="front.css">
-<script defer src="ticket.js"></script>
+
 </head><body>
 <header><a class="brand" href="./"><img src="assets/mark.svg" width="38" height="38" alt="">FMZBL Lab</a>
 <nav><a href="#products">Products</a><a href="about.html">Company</a><a href="wiki.html">Docs</a></nav>
 <a class="button" href="agent.html#workspace">Open Lab Lite ↗</a></header>
 <main id="main">
 <section class="hero">
-<div><div class="stamp"><img src="assets/cedron.svg" width="32" height="32" alt="">Cedron</div>
-<h1>Start with<br>the <em>goal.</em></h1>
-<p>How many tickets will cover the venue? How much stock will last the week? With Cedron, you can write a calculation once and work it in either direction.</p>
-<a class="button" href="script.html">Explore Cedron →</a> <a class="link" href="#examples">See examples</a>
+<div><div class="stamp"><img src="assets/cedron-lab.svg" width="32" height="32" alt="">Cedron Lab</div>
+<h1>Review what<br>AI <em>changes.</em></h1>
+<p>Cedron Lab is a desktop workspace for teams building software with AI agents. Inspect the commands an agent ran, review its edits and test where the new version behaves differently.</p>
+<a class="button" href="versions.html">Cedron Lab releases</a> <a class="link" href="cedron-lab.html">Product overview</a>
 </div>
-<div class="poster">
-<div class="art">
-<div class="ticket">
-<div><small>Community concert</small>
-<output for="goal" aria-live="polite">120</output> tickets needed
-</div><div class="stub">$25<span>ADMIT ONE</span><i></i></div>
-</div>
-</div>
-<div class="control">
-<label for="goal">Venue cost <b id="cost">$3,000</b></label>
-<input type="range" id="goal" min="500" max="6000" step="250" value="3000" aria-describedby="status">
-<div id="status">Move the slider to try Cedron at $25 per ticket.</div>
-</div></div>
+<figure>
+<figcaption>Orbit Witness <span>Budget review</span></figcaption>
+<h2>Shared token limit</h2>
+<p>The proposed rule rounded up each agent’s allowance. With 15 agents, it permitted 4,110 tokens against a limit of 4,096.</p>
+<fieldset><legend>Comparison reports</legend>
+<input type="radio" name="version" id="patch" checked><label for="patch">Proposed change</label>
+<input type="radio" name="version" id="repair"><label for="repair">Correction</label>
+<div class="before"><strong>11</strong> cases over budget
+<div class="bar"></div>
+<a href="assets/examples/ceiling.json">View original report ↗</a></div>
+<div class="after"><strong>0</strong> cases over budget
+<div class="bar"></div>
+<a href="assets/examples/floor.json">View corrected report ↗</a></div>
+</fieldset>
+<small>65,536 cases tested · 1–16 agents · 1–4,096 tokens each</small>
+</figure>
 </section>
-<section id="examples" class="row"><h2>Made with Cedron</h2>
-<div><a href="pantry.html"><h3>Plan a food delivery ↗</h3><p>Enter what each pantry has and how much it uses per day. See where to send each box and which locations could still run short.</p></a>
-<a href="wiki-example-invoice-review.html"><h3>Review invoices ↗</h3><p>Send an invoice to accounting for review. If someone submits the same reference twice, both submissions point to one request.</p></a></div></section>
-<section id="products" class="row"><h2>Build your own tool</h2>
+<section id="examples" class="row"><h2>Applied work</h2>
+<div><a href="pantry.html?case=texas"><h3>Food distribution ↗</h3><p>Could June’s lunch counts have predicted demand in July? Compare delivery plans using public records from 28 summer meal sites in Texas.</p></a>
+<a href="cedron-lab.html#reproduce"><h3>AI spending controls ↗</h3><p>Examine the rounding error behind the budget review. Cedron Lab turns the first discrepancy into a test that can catch the same error in future releases.</p></a></div></section>
+<section id="products" class="row"><h2>Products</h2>
 <div>
-<a href="lite.html"><img src="assets/cedron-lite.svg" alt=""><h3>Cedron Lab Lite →</h3><p>Open a sample project in your browser. Edit a rule and see the result without installing anything.</p></a>
-<a href="cedron-lab.html"><img src="assets/cedron-lab.svg" alt=""><h3>Cedron Lab →</h3><p>Work with AI on your desktop. Review the files it changed and see which tests passed before you accept a fix.</p></a>
-<a href="script.html"><img src="assets/cedron.svg" alt=""><h3>Cedron →</h3><p>The programming language behind these tools. Use it to turn a calculation or a recurring check into a program you can share.</p></a>
-<a href="plugins.html"><img src="assets/cedron-plugins.svg" alt=""><h3>Plugins →</h3><p>Save a check as a reusable action so everyone on your team follows the same rules.</p></a>
+<a href="lite.html"><img src="assets/cedron-lite.svg" alt=""><h3>Cedron Lab Lite →</h3><p>A browser workspace for Cedron projects. Optional AI models run locally on your device.</p></a>
+<a href="cedron-lab.html"><img src="assets/cedron-lab.svg" alt=""><h3>Cedron Lab →</h3><p>A desktop and terminal workspace for managing AI agents across software projects.</p></a>
+<a href="script.html"><img src="assets/cedron.svg" alt=""><h3>Cedron →</h3><p>A programming language for automation. Its Orbit engine can solve for unknown inputs and infer rules from examples.</p></a>
+<a href="plugins.html"><img src="assets/cedron-plugins.svg" alt=""><h3>Plugins →</h3><p>Shared review and automation tools that people and AI agents can run in Cedron Lab.</p></a>
 </div></section>
 <section id="clients" class="row"><h2>Work with us</h2><div><p>FMZBL Lab is a software and AI company in Montevideo, Uruguay. We build Cedron and develop custom software for teams.</p><a class="link" href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a></div></section>
 </main>

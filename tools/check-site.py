@@ -65,11 +65,10 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width': width, 'height': 850})
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (name,width)
         if name == 'index.html':
-            page.wait_for_function("document.querySelector('output').value === '120'")
-            page.locator('#goal').press('End')
-            page.wait_for_function("document.querySelector('output').value === '240'")
-            page.locator('#goal').press('Home')
-            page.wait_for_function("document.querySelector('output').value === '20'")
+            page.click('label[for="repair"]')
+            assert page.locator('.after').is_visible()
+            page.click('label[for="patch"]')
+            assert page.locator('.before').is_visible()
         if name == 'cedron-start.html':
             page.fill('#trial input','APP-42 Round up')
             assert 'OK' in page.inner_text('#trial output')
